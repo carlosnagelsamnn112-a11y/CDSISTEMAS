@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El Corte — App de turnos para barbería</title>
+<title>El Corte · Turnos de barbería</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -306,7 +306,7 @@
         <div class="avatar-circle" id="next-avatar">K</div>
       </div>
 
-      <div class="guide-hint" id="guideHint">👆 Toca un servicio para comenzar</div>
+      <div class="guide-hint" id="guideHint">Toca un servicio para comenzar</div>
       <div class="section-label"><h2>Servicios</h2></div>
       <div class="services-scroll" id="services-scroll"></div>
 
@@ -565,17 +565,17 @@ function actualizarPasos() {
     s1.classList.add('done');
     s2.classList.add('done');
     s3.classList.add('active');
-    hint.textContent = '👆 Paso 3: elige un horario disponible';
+    hint.textContent = 'Paso 3: elige un horario disponible';
     hint.style.color = 'var(--gold)';
     hint.style.borderColor = 'rgba(201,162,39,0.2)';
     hint.style.background = 'rgba(201,162,39,0.08)';
   } else if (state.service) {
     s1.classList.add('done');
     s2.classList.add('active');
-    hint.textContent = '👆 Paso 2: selecciona tu barbero';
+    hint.textContent = 'Paso 2: selecciona tu barbero';
   } else {
     s1.classList.add('active');
-    hint.textContent = '👆 Toca un servicio para comenzar';
+    hint.textContent = 'Toca un servicio para comenzar';
   }
 }
 

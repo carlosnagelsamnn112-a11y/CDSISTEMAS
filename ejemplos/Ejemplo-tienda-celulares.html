@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celumundo Cabecera · Celulares, accesorios y servicio técnico</title>
+<meta name="description" content="Venta de celulares nuevos y reacondicionados, accesorios y reparación de pantallas y baterías. Centro Comercial Cabecera, local 214, Bucaramanga.">
+<meta name="theme-color" content="#F5F5F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#F5F5F2;
+  --blanco:#FFFFFF;
+  --tinta:#141414;
+  --gris:#6B6B66;
+  --linea:#DEDDD7;
+  --azul:#2347D9;
+  --rojo:#D93A2B;
+  --ok:#1F8A4C;
+  --tit:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid var(--tinta);border-radius:999px;background:var(--tinta);color:#fff;font:600 15px/1 var(--body);text-decoration:none}
+.btn:hover{background:var(--azul);border-color:var(--azul)}
+.btn-line{background:transparent;color:var(--tinta)}
+.btn-line:hover{color:#fff}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px}
+
+.aviso{background:var(--tinta);color:#fff;font-size:13.5px;text-align:center;padding:8px 16px}
+.aviso b{color:#9FB2FF}
+.top{position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:62px}
+.logo{font:700 22px/1 var(--tit);letter-spacing:-.02em;text-decoration:none}
+.logo small{font:500 12px var(--mono);color:var(--gris);margin-left:6px}
+.menu{display:flex;gap:22px;margin-left:auto}
+.menu a{text-decoration:none;font-weight:500;font-size:15px;color:var(--gris)}
+.menu a:hover{color:var(--tinta)}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:40px 0}
+.hero-a{padding:36px;border-radius:14px;background:var(--blanco);border:1px solid var(--linea);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.hero-a h1{font:700 clamp(36px,5vw,58px)/1.02 var(--tit);letter-spacing:-.03em}
+.hero-a p{color:var(--gris);max-width:40ch;font-size:17px}
+.hero-a .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero-b{display:grid;grid-template-rows:1fr 1fr;gap:20px}
+.cajita{padding:24px;border-radius:14px;border:1px solid var(--linea);background:var(--blanco);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.cajita.azul{background:var(--azul);color:#fff;border-color:var(--azul)}
+.cajita small{font:500 12.5px/1 var(--mono);text-transform:uppercase;opacity:.75}
+.cajita b{font:700 28px/1.1 var(--tit);letter-spacing:-.02em}
+.cajita span{font-size:14.5px;opacity:.85}
+
+section.sec{padding:56px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.sec-h h2{font:700 clamp(28px,3.6vw,40px)/1.05 var(--tit);letter-spacing:-.02em}
+.sec-h p{max-width:46ch;color:var(--gris)}
+
+/* Cotizador de reparación */
+.cotiza{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+.cotiza-f{padding:26px;border-radius:14px;background:var(--blanco);border:1px solid var(--linea);display:grid;gap:20px}
+.cotiza-f label{display:grid;gap:6px;font-size:13px;color:var(--gris)}
+.cotiza-f select{height:46px;padding:0 12px;border:1.5px solid var(--linea);border-radius:10px;background:var(--fondo);font-size:15px;color:var(--tinta)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fallas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.falla{padding:12px;border:1.5px solid var(--linea);border-radius:10px;background:transparent;text-align:left;font-size:14.5px;font-weight:500}
+.falla small{display:block;font-weight:400;color:var(--gris);font-size:12.5px}
+.falla.on{border-color:var(--azul);background:#EEF1FD}
+.calidad{display:flex;gap:8px;flex-wrap:wrap}
+.calidad button{padding:10px 14px;border:1.5px solid var(--linea);border-radius:999px;background:transparent;font-size:14px}
+.calidad button.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.recibo{padding:24px;border-radius:14px;background:var(--blanco);border:1px dashed var(--tinta);font:500 14px/1.6 var(--mono)}
+.recibo h3{font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.recibo .l{display:flex;justify-content:space-between;gap:12px}
+.recibo .l span:first-child{color:var(--gris)}
+.recibo hr{border:0;border-top:1px dashed var(--linea);margin:12px 0}
+.recibo .tot{font-size:22px;font-weight:500}
+.recibo .nota{margin-top:12px;font:400 13px/1.5 var(--body);color:var(--gris)}
+.recibo .btn{width:100%;margin-top:14px;font-family:var(--body)}
+
+/* Celulares */
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tab{height:38px;padding:0 16px;border:1.5px solid var(--linea);border-radius:999px;background:transparent;font-size:14.5px;font-weight:500}
+.tab.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.celus{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.celu{padding:18px;border-radius:14px;background:var(--blanco);border:1px solid var(--linea);display:flex;flex-direction:column;gap:10px}
+.celu .foto{aspect-ratio:1/1.05;border-radius:10px;background:var(--fondo);display:grid;place-items:center}
+.celu .foto i{display:block;width:38%;aspect-ratio:9/19;border:3px solid var(--tinta);border-radius:12px;position:relative;background:var(--c,#ccc)}
+.celu .foto i::after{content:"";position:absolute;top:6px;left:50%;width:22%;height:4px;margin-left:-11%;border-radius:4px;background:var(--tinta)}
+.celu .tag{align-self:flex-start;font:500 11.5px/1 var(--mono);text-transform:uppercase;padding:5px 7px;border-radius:4px;background:var(--fondo);color:var(--gris)}
+.celu .tag.re{background:#FFF1D6;color:#8A5A00}
+.celu b{font:600 17px/1.2 var(--tit)}
+.celu small{color:var(--gris);font-size:13px}
+.celu .val{font:700 21px/1 var(--tit)}
+.celu .cuota{font-size:13px;color:var(--azul);font-weight:500}
+.celu .acts{display:flex;gap:6px;margin-top:auto}
+.celu .acts .btn{flex:1}
+
+/* Financiación */
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:28px;border-radius:14px;background:var(--tinta);color:#fff}
+.fin h3{font:700 28px/1.1 var(--tit);letter-spacing:-.02em}
+.fin p{color:#B5B5AE;margin-top:10px}
+.fin label{display:grid;gap:8px;font-size:13px;color:#B5B5AE;margin-bottom:14px}
+.fin select{height:44px;padding:0 10px;border-radius:10px;border:1px solid #3A3A36;background:#1F1F1D;color:#fff}
+.fin input[type=range]{width:100%;accent-color:#9FB2FF}
+.fin .res{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;border-top:1px solid #3A3A36}
+.fin .res b{font:700 34px/1 var(--tit)}
+.fin small{display:block;color:#8E8E87;font-size:12.5px;margin-top:8px}
+
+/* Estado de reparación */
+.estado{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
+.estado form{display:grid;gap:10px;padding:22px;border-radius:14px;background:var(--blanco);border:1px solid var(--linea)}
+.estado input{height:48px;padding:0 14px;border:1.5px solid var(--linea);border-radius:10px;font:500 18px var(--mono);text-transform:uppercase}
+.estado .pista{font-size:13.5px;color:var(--gris)}
+.estado .pista button{background:none;border:0;padding:0;color:var(--azul);text-decoration:underline;font:500 13px var(--mono)}
+.linea-t{padding:22px;border-radius:14px;background:var(--blanco);border:1px solid var(--linea)}
+.linea-t h3{font:600 20px/1.2 var(--tit)}
+.linea-t .sub{color:var(--gris);font-size:14px;margin-top:4px}
+.ev{display:grid;grid-template-columns:18px 1fr;gap:12px;margin-top:16px}
+.ev i{width:12px;height:12px;margin-top:5px;border-radius:50%;border:2px solid var(--linea);background:var(--blanco)}
+.ev.hecho i{background:var(--ok);border-color:var(--ok)}
+.ev.ahora i{background:var(--azul);border-color:var(--azul);box-shadow:0 0 0 4px #DDE3FB}
+.ev b{font-weight:600;font-size:15px}
+.ev small{display:block;color:var(--gris);font-size:13px}
+.ev.pend{opacity:.5}
+.vacio{padding:22px;border-radius:14px;border:1px dashed var(--linea);color:var(--gris)}
+
+.ubica{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.ubica div{padding:20px;border-radius:14px;background:var(--blanco);border:1px solid var(--linea)}
+.ubica small{font:500 12px/1 var(--mono);color:var(--gris);text-transform:uppercase}
+.ubica p{margin-top:8px;font-weight:500}
+
+footer{border-top:1px solid var(--linea);margin-top:40px;padding:24px 0 70px;font-size:13.5px;color:var(--gris)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.adm-link{background:none;border:0;padding:0;color:var(--gris);text-decoration:underline;font-size:13.5px}
+
+/* Mostrador (admin) */
+.mostrador{padding:36px 0 80px}
+.mostrador-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.mostrador-h h2{font:700 38px/1 var(--tit);letter-spacing:-.02em}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{padding:16px;border-radius:12px;background:var(--blanco);border:1px solid var(--linea)}
+.kpi small{color:var(--gris);font-size:13px}
+.kpi b{display:block;font:700 28px/1.2 var(--tit)}
+table.ord{width:100%;border-collapse:collapse;background:var(--blanco);border:1px solid var(--linea);border-radius:12px;overflow:hidden;font-size:14.5px}
+table.ord th{text-align:left;font:500 12px var(--mono);text-transform:uppercase;color:var(--gris);padding:12px 14px;border-bottom:1px solid var(--linea)}
+table.ord td{padding:12px 14px;border-bottom:1px solid var(--linea);vertical-align:middle}
+table.ord tr:last-child td{border-bottom:0}
+table.ord select{height:34px;border:1px solid var(--linea);border-radius:8px;background:var(--fondo);padding:0 8px}
+.mono{font-family:var(--mono);font-size:13px}
+.tabla-scroll{overflow-x:auto}
+
+@media (max-width:960px){
+  .hero,.cotiza,.fin,.estado{grid-template-columns:1fr}
+  .celus{grid-template-columns:1fr 1fr}
+  .kpis,.ubica{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .menu{display:none}
+  .fallas{grid-template-columns:1fr 1fr}
+  .dos{grid-template-columns:1fr}
+  .celus{grid-template-columns:1fr}
+  .ubica{grid-template-columns:1fr}
+  .hero-a{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="aviso">Pantallas originales y genéricas con <b>garantía de 3 meses</b> · revisión gratis en 20 minutos</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" data-ir="sitio">celumundo<small>cabecera · local 214</small></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#reparar">Reparar</a>
+      <a href="#celulares">Celulares</a>
+      <a href="#estado">Estado de mi equipo</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="sitio">
+  <div class="wrap hero">
+    <div class="hero-a">
+      <h1>Se te cayó el celular. Lo arreglamos hoy.</h1>
+      <p>Cambiamos pantallas, baterías y puertos de carga mientras te tomas un café en la plazoleta. También vendemos equipos nuevos y reacondicionados con factura.</p>
+      <div class="acts">
+        <a class="btn" href="#reparar">Cotizar reparación</a>
+        <a class="btn btn-line" href="#celulares">Ver celulares</a>
+      </div>
+    </div>
+    <div class="hero-b">
+      <div class="cajita azul"><small>Batería en</small><b>40 minutos</b><span>Para la mayoría de modelos, si tenemos la pieza en el local.</span></div>
+      <div class="cajita"><small>Equipos reacondicionados</small><b>Revisados en 32 puntos</b><span>Batería por encima del 85 % y garantía de 6 meses.</span></div>
+    </div>
+  </div>
+
+  <section class="sec" id="reparar">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>¿Cuánto cuesta arreglarlo?</h2>
+        <p>Elige tu equipo y la falla. El precio es con mano de obra incluida; si al revisarlo encontramos otra cosa, te avisamos antes.</p>
+      </div>
+      <div class="cotiza">
+        <div class="cotiza-f">
+          <div class="dos">
+            <label>Marca<select id="q-marca"></select></label>
+            <label>Modelo<select id="q-modelo"></select></label>
+          </div>
+          <div>
+            <p style="font-size:13px;color:var(--gris);margin-bottom:8px">¿Qué le pasa?</p>
+            <div class="fallas" id="q-fallas"></div>
+          </div>
+          <div id="q-calidad-box">
+            <p style="font-size:13px;color:var(--gris);margin-bottom:8px">Calidad del repuesto</p>
+            <div class="calidad" id="q-calidad">
+              <button type="button" data-c="gen" class="on">Genérica</button>
+              <button type="button" data-c="ori">Original</button>
+            </div>
+          </div>
+        </div>
+        <div class="recibo" aria-live="polite">
+          <h3>Cotización</h3>
+          <div id="q-lineas"></div>
+          <hr>
+          <div class="l tot"><span>Total</span><span id="q-total">$0</span></div>
+          <p class="nota" id="q-nota"></p>
+          <a class="btn" id="q-enviar" target="_blank" rel="noopener" href="#">Apartar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="celulares">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Celulares en el local</h2>
+        <p>Precios de contado. Lo que ves aquí lo tenemos físico; si quieres apartarlo, escríbenos y te lo guardamos 24 horas.</p>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div class="celus" id="celus"></div>
+      <div class="fin" style="margin-top:24px">
+        <div>
+          <h3>¿Lo quieres a cuotas?</h3>
+          <p>Financiamos con tu cédula, sin codeudor, con una cuota inicial desde el 20 %. La aprobación sale en unos 15 minutos en el local.</p>
+          <small>Simulación con tasa de ejemplo del 2,1 % mensual. El valor real depende del estudio de crédito.</small>
+        </div>
+        <div>
+          <label>Equipo<select id="f-equipo"></select></label>
+          <label>Cuota inicial: <span id="f-ini-t"></span><input type="range" id="f-ini" min="20" max="60" step="5" value="30"></label>
+          <label>Plazo: <span id="f-plazo-t"></span><input type="range" id="f-plazo" min="3" max="18" step="3" value="12"></label>
+          <div class="res"><span>Cuota mensual</span><b id="f-cuota">$0</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="estado">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>¿Ya está mi equipo?</h2>
+        <p>Escribe el código que está en tu recibo.</p>
+      </div>
+      <div class="estado">
+        <form id="form-estado">
+          <input id="e-cod" maxlength="8" placeholder="ST-0000" aria-label="Código de reparación">
+          <button class="btn" type="submit">Consultar</button>
+          <p class="pista">Ejemplos: <button type="button" data-e="ST-1187">ST-1187</button> · <button type="button" data-e="ST-1190">ST-1190</button></p>
+        </form>
+        <div id="e-res"><p class="vacio">Aquí verás en qué va tu reparación.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visitanos">
+    <div class="wrap">
+      <div class="sec-h"><h2>Visítanos</h2></div>
+      <div class="ubica">
+        <div><small>Dónde</small><p>Centro Comercial Cabecera, etapa IV, local 214 (segundo piso, junto a las escaleras eléctricas)</p></div>
+        <div><small>Horario</small><p>Lunes a sábado 10:00 a. m. – 8:00 p. m.<br>Domingos y festivos 11:00 a. m. – 6:00 p. m.</p></div>
+        <div><small>Contacto</small><p>WhatsApp 318 552 0741<br>Pagos: efectivo, tarjetas, Nequi y Daviplata</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="mostrador" class="wrap mostrador" hidden>
+  <div class="mostrador-h">
+    <h2>Mostrador · reparaciones</h2>
+    <button class="btn btn-line btn-sm" type="button" data-ir="sitio">Volver al sitio</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><small>En el taller</small><b id="k-taller">0</b></div>
+    <div class="kpi"><small>Listos para entregar</small><b id="k-listos">0</b></div>
+    <div class="kpi"><small>Esperando repuesto</small><b id="k-repuesto">0</b></div>
+    <div class="kpi"><small>Por cobrar</small><b id="k-cobrar">$0</b></div>
+  </div>
+  <div class="tabla-scroll">
+    <table class="ord">
+      <thead><tr><th>Código</th><th>Equipo</th><th>Cliente</th><th>Trabajo</th><th>Valor</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="m-filas"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Celumundo Cabecera · Bucaramanga · Negocio ficticio: ejemplo hecho por CD Sistemas. Las marcas mencionadas pertenecen a sus dueños.</span>
+    <button type="button" class="adm-link" data-ir="mostrador">Entrar como tienda</button>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var WA = '573185520741';
+  var KEY = 'celumundo_reparaciones_v1';
+  var pesos = function (n) { return '$' + (Math.round(n / 100) * 100).toLocaleString('es-CO'); };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* Precio base de pantalla genérica por modelo; el resto de fallas se calcula con factores. */
+  var MODELOS = {
+    Samsung: [['Galaxy A15', 180000], ['Galaxy A25', 230000], ['Galaxy A35', 320000], ['Galaxy A55', 390000], ['Galaxy S23', 620000]],
+    Xiaomi: [['Redmi 13C', 150000], ['Redmi Note 12', 210000], ['Redmi Note 13', 240000], ['Poco X6', 300000]],
+    Motorola: [['Moto G24', 160000], ['Moto G54', 210000], ['Moto G84', 280000], ['Edge 40', 420000]],
+    iPhone: [['iPhone 11', 230000], ['iPhone 12', 340000], ['iPhone 13', 420000], ['iPhone 14', 520000]]
+  };
+  var FALLAS = [
+    { id: 'pantalla', nombre: 'Pantalla rota', det: 'vidrio o táctil', f: 1, calidad: true, tiempo: '1 a 2 horas' },
+    { id: 'bateria', nombre: 'Batería', det: 'dura poco o se infla', f: .42, calidad: true, tiempo: '40 minutos' },
+    { id: 'carga', nombre: 'No carga', det: 'puerto o flex', f: .3, calidad: false, tiempo: '1 hora' },
+    { id: 'camara', nombre: 'Cámara', det: 'borrosa o no abre', f: .5, calidad: false, tiempo: '1 hora' },
+    { id: 'agua', nombre: 'Se mojó', det: 'limpieza y diagnóstico', f: 0, fijo: 60000, calidad: false, tiempo: '24 a 48 horas' },
+    { id: 'software', nombre: 'Software', det: 'lento, bloqueado, cuenta', f: 0, fijo: 45000, calidad: false, tiempo: '2 horas' }
+  ];
+  var CELULARES = [
+    { id: 1, marca: 'Samsung', nombre: 'Galaxy A15', det: '128 GB · 4 GB RAM', val: 649900, tipo: 'nuevo', color: '#3C4A6B' },
+    { id: 2, marca: 'Samsung', nombre: 'Galaxy A35', det: '256 GB · 8 GB RAM', val: 1399900, tipo: 'nuevo', color: '#BFD3E6' },
+    { id: 3, marca: 'Xiaomi', nombre: 'Redmi Note 13', det: '256 GB · 8 GB RAM', val: 899900, tipo: 'nuevo', color: '#2C2C2C' },
+    { id: 4, marca: 'Xiaomi', nombre: 'Redmi 13C', det: '128 GB · 6 GB RAM', val: 499900, tipo: 'nuevo', color: '#7FA88A' },
+    { id: 5, marca: 'Motorola', nombre: 'Moto G54', det: '256 GB · 8 GB RAM', val: 759900, tipo: 'nuevo', color: '#1F3D5C' },
+    { id: 6, marca: 'Motorola', nombre: 'Edge 40', det: '256 GB · batería 91 %', val: 1049900, tipo: 'reacondicionado', color: '#6B4E7A' },
+    { id: 7, marca: 'iPhone', nombre: 'iPhone 12', det: '128 GB · batería 88 %', val: 1259900, tipo: 'reacondicionado', color: '#E8E4DA' },
+    { id: 8, marca: 'iPhone', nombre: 'iPhone 13', det: '128 GB · batería 90 %', val: 1689900, tipo: 'reacondicionado', color: '#C84B4B' }
+  ];
+
+  /* ---------- Cotizador ---------- */
+  var q = { marca: 'Samsung', modelo: 0, falla: 'pantalla', calidad: 'gen' };
+  $('q-marca').innerHTML = Object.keys(MODELOS).map(function (m) { return '<option>' + m + '</option>'; }).join('');
+  $('q-fallas').innerHTML = FALLAS.map(function (f) { return '<button type="button" class="falla" data-f="' + f.id + '">' + f.nombre + '<small>' + f.det + '</small></button>'; }).join('');
+  function modelos() {
+    $('q-modelo').innerHTML = MODELOS[q.marca].map(function (m, i) { return '<option value="' + i + '">' + m[0] + '</option>'; }).join('');
+    $('q-modelo').value = q.modelo;
+  }
+  function precioReparacion(marca, idx, fallaId, calidad) {
+    var f = FALLAS.filter(function (x) { return x.id === fallaId; })[0];
+    var base = MODELOS[marca][idx][1];
+    var p = f.fijo || base * f.f;
+    if (f.calidad && calidad === 'ori') p *= 1.55;
+    return { valor: p, falla: f };
+  }
+  function cotizar() {
+    var r = precioReparacion(q.marca, q.modelo, q.falla, q.calidad);
+    var mo = r.falla.fijo ? r.valor : Math.max(35000, r.valor * .3);
+    var rep = r.falla.fijo ? 0 : r.valor - mo;
+    document.querySelectorAll('#q-fallas .falla').forEach(function (b) { b.classList.toggle('on', b.dataset.f === q.falla); });
+    document.querySelectorAll('#q-calidad button').forEach(function (b) { b.classList.toggle('on', b.dataset.c === q.calidad); });
+    $('q-calidad-box').hidden = !r.falla.calidad;
+    var modelo = MODELOS[q.marca][q.modelo][0];
+    $('q-lineas').innerHTML =
+      '<div class="l"><span>Equipo</span><span>' + modelo + '</span></div>' +
+      '<div class="l"><span>Trabajo</span><span>' + r.falla.nombre + '</span></div>' +
+      (rep ? '<div class="l"><span>Repuesto ' + (r.falla.calidad ? (q.calidad === 'ori' ? 'original' : 'genérico') : '') + '</span><span>' + pesos(rep) + '</span></div>' : '') +
+      '<div class="l"><span>' + (rep ? 'Mano de obra' : 'Servicio') + '</span><span>' + pesos(mo) + '</span></div>' +
+      '<div class="l"><span>Tiempo</span><span>' + r.falla.tiempo + '</span></div>';
+    $('q-total').textContent = pesos(r.valor);
+    $('q-nota').textContent = r.falla.id === 'agua' ? 'Ese valor es la limpieza. Si después hay que cambiar una pieza, te la cotizamos aparte.' :
+      r.falla.calidad ? (q.calidad === 'ori' ? 'Original: mismos colores y brillo de fábrica. Garantía 3 meses.' : 'Genérica: buena calidad, un poco menos de brillo. Garantía 3 meses.') : 'Garantía de 3 meses en la reparación.';
+    var msg = 'Hola, Celumundo. Quiero apartar una reparación: ' + modelo + ' · ' + r.falla.nombre.toLowerCase() + (r.falla.calidad ? ' (' + (q.calidad === 'ori' ? 'original' : 'genérica') + ')' : '') + '. Me salió en ' + pesos(r.valor) + '. ¿A qué hora lo puedo llevar?';
+    $('q-enviar').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  }
+  $('q-marca').addEventListener('change', function () { q.marca = this.value; q.modelo = 0; modelos(); cotizar(); });
+  $('q-modelo').addEventListener('change', function () { q.modelo = Number(this.value); cotizar(); });
+  $('q-fallas').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { q.falla = b.dataset.f; cotizar(); } });
+  $('q-calidad').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b) { q.calidad = b.dataset.c; cotizar(); } });
+
+  /* ---------- Celulares ---------- */
+  var tab = 'Todos';
+  var TABS = ['Todos', 'Nuevos', 'Reacondicionados'];
+  function cuota(valor, ini, plazo) {
+    var i = .021; var cap = valor * (1 - ini / 100);
+    return cap * i / (1 - Math.pow(1 + i, -plazo));
+  }
+  function pintarCelus() {
+    $('tabs').innerHTML = TABS.map(function (t) { return '<button type="button" class="tab' + (t === tab ? ' on' : '') + '" data-t="' + t + '">' + t + '</button>'; }).join('');
+    $('celus').innerHTML = CELULARES.filter(function (c) {
+      return tab === 'Todos' || (tab === 'Nuevos' ? c.tipo === 'nuevo' : c.tipo !== 'nuevo');
+    }).map(function (c) {
+      var msg = 'Hola, Celumundo. ¿Me pueden apartar el ' + c.nombre + ' (' + c.det + ') de ' + pesos(c.val) + '?';
+      return '<article class="celu"><div class="foto"><i style="--c:' + c.color + '"></i></div><span class="tag' + (c.tipo === 'nuevo' ? '' : ' re') + '">' + c.tipo + '</span><div><b>' + c.nombre + '</b><br><small>' + c.det + '</small></div><div class="val">' + pesos(c.val) + '</div><span class="cuota">o 12 cuotas de ' + pesos(cuota(c.val, 30, 12)) + '</span>' +
+        '<div class="acts"><a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '">Apartar</a><button type="button" class="btn btn-line btn-sm" data-fin="' + c.id + '">Cuotas</button></div></article>';
+    }).join('');
+  }
+  $('tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; pintarCelus(); } });
+  $('celus').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fin]'); if (!b) return;
+    $('f-equipo').value = b.dataset.fin; financiar();
+    $('f-equipo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  $('f-equipo').innerHTML = CELULARES.map(function (c) { return '<option value="' + c.id + '">' + c.nombre + ' · ' + pesos(c.val) + '</option>'; }).join('');
+  function financiar() {
+    var c = CELULARES.filter(function (x) { return String(x.id) === $('f-equipo').value; })[0];
+    var ini = Number($('f-ini').value); var plazo = Number($('f-plazo').value);
+    $('f-ini-t').textContent = ini + ' % (' + pesos(c.val * ini / 100) + ')';
+    $('f-plazo-t').textContent = plazo + ' meses';
+    $('f-cuota').textContent = pesos(cuota(c.val, ini, plazo));
+  }
+  ['f-equipo', 'f-ini', 'f-plazo'].forEach(function (id) { $(id).addEventListener('input', financiar); });
+
+  /* ---------- Reparaciones (estado y mostrador) ---------- */
+  var ESTADOS = ['Recibido', 'En revisión', 'Esperando repuesto', 'Reparando', 'Listo', 'Entregado'];
+  function base() {
+    return [
+      { cod: 'ST-1185', equipo: 'Galaxy A25', cliente: 'Paola Serrano', cel: '3002219854', trabajo: 'Pantalla genérica', valor: 230000, estado: 4, hora: '9:20 a. m.' },
+      { cod: 'ST-1186', equipo: 'Redmi Note 12', cliente: 'Jhon Ramírez', cel: '3157784410', trabajo: 'Puerto de carga', valor: 63000, estado: 3, hora: '10:05 a. m.' },
+      { cod: 'ST-1187', equipo: 'iPhone 12', cliente: 'Valentina Duarte', cel: '3205536677', trabajo: 'Batería original', valor: 221400, estado: 2, hora: '10:40 a. m.' },
+      { cod: 'ST-1188', equipo: 'Moto G54', cliente: 'Hernán Castro', cel: '3116604420', trabajo: 'Se mojó', valor: 60000, estado: 1, hora: '11:15 a. m.' },
+      { cod: 'ST-1189', equipo: 'Galaxy S23', cliente: 'Sofía León', cel: '3013348890', trabajo: 'Pantalla original', valor: 961000, estado: 2, hora: '12:30 p. m.' },
+      { cod: 'ST-1190', equipo: 'Redmi 13C', cliente: 'Carlos Pinto', cel: '3189901122', trabajo: 'Software', valor: 45000, estado: 0, hora: '1:10 p. m.' }
+    ];
+  }
+  function reparaciones() {
+    try { var l = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(l)) return l; } catch (e) { /* nada */ }
+    return base();
+  }
+  function guardar(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ } }
+
+  function verEstado(cod) {
+    cod = String(cod || '').trim().toUpperCase().replace(/^ST-?/, 'ST-');
+    var r = reparaciones().filter(function (x) { return x.cod === cod; })[0];
+    if (!r) { $('e-res').innerHTML = '<p class="vacio">No encontramos ese código. Revisa tu recibo o escríbenos al 318 552 0741.</p>'; return; }
+    var pasos = ESTADOS.filter(function (e, i) { return i !== 2 || r.estado === 2; });
+    var actual = ESTADOS[r.estado];
+    var idx = pasos.indexOf(actual);
+    $('e-res').innerHTML = '<div class="linea-t"><h3>' + esc(r.equipo) + ' · ' + esc(r.trabajo) + '</h3><p class="sub">' + r.cod + ' · recibido hoy a las ' + r.hora + ' · ' + pesos(r.valor) + '</p>' +
+      pasos.map(function (p, i) {
+        var cls = i < idx ? 'hecho' : i === idx ? 'ahora' : 'pend';
+        var txt = p === 'Esperando repuesto' ? 'Pedimos la pieza al proveedor; suele llegar en 1 o 2 días.' : p === 'Listo' ? 'Puedes pasar a recogerlo con tu recibo.' : '';
+        return '<div class="ev ' + cls + '"><i></i><div><b>' + p + '</b>' + (i === idx && txt ? '<small>' + txt + '</small>' : '') + '</div></div>';
+      }).join('') + '</div>';
+  }
+  $('form-estado').addEventListener('submit', function (e) { e.preventDefault(); verEstado($('e-cod').value); });
+  document.querySelectorAll('[data-e]').forEach(function (b) { b.addEventListener('click', function () { $('e-cod').value = b.dataset.e; verEstado(b.dataset.e); }); });
+
+  function pintarMostrador() {
+    var l = reparaciones();
+    var activos = l.filter(function (r) { return r.estado < 5; });
+    $('k-taller').textContent = l.filter(function (r) { return r.estado < 4; }).length;
+    $('k-listos').textContent = l.filter(function (r) { return r.estado === 4; }).length;
+    $('k-repuesto').textContent = l.filter(function (r) { return r.estado === 2; }).length;
+    $('k-cobrar').textContent = pesos(activos.reduce(function (t, r) { return t + r.valor; }, 0));
+    $('m-filas').innerHTML = l.map(function (r) {
+      var aviso = 'Hola ' + r.cliente.split(' ')[0] + ', te escribimos de Celumundo. Tu ' + r.equipo + ' (' + r.cod + ') ya está listo. Total ' + pesos(r.valor) + '. Te esperamos en el local 214.';
+      return '<tr><td class="mono">' + r.cod + '</td><td>' + esc(r.equipo) + '</td><td>' + esc(r.cliente) + '</td><td>' + esc(r.trabajo) + '</td><td>' + pesos(r.valor) + '</td>' +
+        '<td><select data-cod="' + r.cod + '" aria-label="Estado de ' + r.cod + '">' + ESTADOS.map(function (e, i) { return '<option value="' + i + '"' + (i === r.estado ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select></td>' +
+        '<td>' + (r.estado === 4 ? '<a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/57' + r.cel + '?text=' + encodeURIComponent(aviso) + '">Avisar</a>' : '') + '</td></tr>';
+    }).join('');
+  }
+  $('m-filas').addEventListener('change', function (e) {
+    var s = e.target.closest('select[data-cod]'); if (!s) return;
+    var l = reparaciones();
+    l.forEach(function (r) { if (r.cod === s.dataset.cod) r.estado = Number(s.value); });
+    guardar(l); pintarMostrador();
+  });
+
+  function ir(v) {
+    var m = v === 'mostrador';
+    $('sitio').hidden = m; $('mostrador').hidden = !m;
+    if (m) { pintarMostrador(); if (location.hash !== '#mostrador') history.replaceState(null, '', '#mostrador'); }
+    else if (location.hash === '#mostrador') history.replaceState(null, '', location.pathname);
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-ir]'); if (b) { e.preventDefault(); ir(b.dataset.ir); } });
+
+  modelos(); cotizar(); pintarCelus(); financiar();
+  if (location.hash === '#mostrador') ir('mostrador');
+})();
+</script>
+</body>
+</html>

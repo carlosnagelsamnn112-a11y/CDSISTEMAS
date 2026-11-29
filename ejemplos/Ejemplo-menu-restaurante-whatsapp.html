@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Café & Aroma — Menú Digital Interactivo</title>
+  <title>Café & Aroma · Menú y pedidos</title>
   <meta name="description" content="Ejemplo interactivo de menú digital para restaurantes y cafeterías con sistema de pedidos por WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -981,7 +981,7 @@
     const notes = orderNotes.value.trim() || 'Ninguna';
     const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
     
-    let msg = `*☕ ¡NUEVO PEDIDO - CAFÉ & AROMA!* ☕\n\n`;
+    let msg = `*Nuevo pedido · Café & Aroma*\n\n`;
     msg += `*Cliente:* ${name}\n`;
     msg += `*Tipo:* ${type}\n`;
     msg += `*Mesa/Dirección:* ${place}\n`;

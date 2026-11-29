@@ -309,7 +309,7 @@
     const filteredExamples = ejemplosData.filter(item => {
       if (filter === 'TODOS') return true;
       // Comprobar si la categoría del ejemplo contiene la palabra del filtro (ej. "SISTEMA" en "SISTEMA DE INVENTARIO")
-      return item.categoria.toUpperCase().includes(filter.toUpperCase());
+      return (item.tipo || item.categoria).toUpperCase().includes(filter.toUpperCase());
     });
 
     if (filteredExamples.length === 0) {

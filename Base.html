@@ -241,7 +241,8 @@
       margin: 0;
     }
 
-    #detalle-propuesta {
+    #detalle-propuesta,
+    #detalle-links {
       font-family: var(--font-body);
       font-size: 14px;
       color: var(--ink);
@@ -1028,7 +1029,15 @@
         clave: 'propuesta',
         titulo: 'Propuesta',
         texto: String(r.propuesta || '').trim(),
-        editable: true
+        editable: true,
+        placeholder: 'Campo vacío listo para llenar (propuesta según el tipo de negocio).'
+      });
+      bloques.push({
+        clave: 'links',
+        titulo: 'Links',
+        texto: String(r.links || '').trim(),
+        editable: true,
+        placeholder: 'Pega aquí los links para este negocio (ejemplos, catálogo, ubicación…), uno por línea.'
       });
       bloques.push({ clave: 'prueba', titulo: 'Prueba', texto: TEXTOS.prueba });
       bloques.push({
@@ -1183,6 +1192,7 @@
            si la hoja todavía usa el script antiguo (que reescribe todo). */
         oferta:        registro.oferta === 'no' ? 'no' : (registro.oferta === 'si' ? 'si' : ''),
         propuesta:     String(registro.propuesta || '').trim(),
+        links:         String(registro.links || '').trim(),
         estado:        est.estado,
         enviado:       est.enviado,
         creado:        String(registro.creado || '').trim(),
@@ -1479,7 +1489,9 @@
             ? 'Conectado a Google Sheets · el script publicado es antiguo: el estado y la fecha de creación no se guardan en la hoja. Publica el script actualizado en Apps Script.'
             : (nubeVersion >= 4 && !claveConfigurada
                 ? 'Guardando en Google Sheets · la base aún no tiene clave: ejecuta generarClave en Apps Script.'
-                : 'Guardando en Google Sheets'))
+                : (nubeVersion < 5
+                    ? 'Guardando en Google Sheets · los links aún no se guardan en la hoja: publica el script versión 5.'
+                    : 'Guardando en Google Sheets')))
         : 'Sin conexión a la hoja · guardado local');
       if (!textoFijo && pendientes.length) {
         texto += ' · ' + pendientes.length + (pendientes.length === 1 ? ' cambio por enviar' : ' cambios por enviar');
@@ -2030,17 +2042,17 @@
         card.appendChild(tit);
         if (bloque.editable) {
           const area = document.createElement('textarea');
-          area.id = 'detalle-propuesta';
+          area.id = 'detalle-' + bloque.clave;
           area.rows = 4;
           area.style.width = '100%';
-          area.placeholder = 'Campo vacío listo para llenar (propuesta según el tipo de negocio).';
+          area.placeholder = bloque.placeholder || '';
           area.value = bloque.texto || '';
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'btn btn-ghost';
           btn.style.marginTop = '10px';
-          btn.textContent = 'Guardar propuesta';
-          btn.addEventListener('click', guardarPropuestaDetalle);
+          btn.textContent = 'Guardar ' + bloque.titulo.toLowerCase();
+          btn.addEventListener('click', () => guardarCampoDetalle(bloque.clave));
           card.append(area, btn);
           botonCopiarBloque(card, () => area.value);
         } else {
@@ -2228,6 +2240,7 @@
         const previo = datos[categoriaActual].find(c => c.id === idActual);
         if (previo) {
           registro.propuesta = previo.propuesta || '';
+          registro.links = previo.links || '';
           registro.oferta = previo.oferta || '';
         }
       }
@@ -2304,18 +2317,32 @@
       }
     }
 
-    function guardarPropuestaDetalle() {
+    /* Campos de texto libre del detalle: "propuesta" y "links". */
+    const CAMPOS_TEXTO = { propuesta: 'Propuesta guardada.', links: 'Links guardados.' };
+
+    function guardarCampoDetalle(campo) {
+      if (!CAMPOS_TEXTO[campo]) return;
       const cliente = datos[categoriaActual].find(c => c.id === idActual);
-      const area = $('detalle-propuesta');
+      const area = $('detalle-' + campo);
       if (!cliente || !area) return;
-      cliente.propuesta = area.value.trim();
+      /* Conserva lo escrito y aún no guardado en el otro campo. */
+      const borradores = {};
+      Object.keys(CAMPOS_TEXTO).forEach(k => {
+        const a = $('detalle-' + k);
+        if (k !== campo && a) borradores[k] = a.value;
+      });
+      cliente[campo] = area.value.trim();
       guardarDatos(opGuardar(categoriaActual, cliente));
       abrirDetalle(cliente.id, { scroll: false });
+      Object.keys(borradores).forEach(k => { const a = $('detalle-' + k); if (a) a.value = borradores[k]; });
       const msg = $('mensaje-detalle');
       if (msg) {
         msg.classList.remove('error');
         msg.classList.add('ok');
-        msg.textContent = 'Propuesta guardada.';
+        msg.textContent = CAMPOS_TEXTO[campo] +
+          (campo === 'links' && nubeConfigurada() && nubeActiva && nubeVersion < 5
+            ? ' Ojo: el script publicado en Google aún no guarda los links; publica la versión 5.'
+            : '');
       }
     }
 
@@ -2402,12 +2429,11 @@
       if (p === 'pantalla-potenciales' || p === 'pantalla-clientes') pintarResumenCategoria();
       if (p === 'pantalla-detalle') {
         if (!registroAbierto()) { abrirGuardados(); return; }
-        /* Conserva una propuesta escrita y aún no guardada. */
-        const area = $('detalle-propuesta');
-        const borrador = area ? area.value : null;
+        /* Conserva la propuesta y los links escritos y aún no guardados. */
+        const borradores = {};
+        ['propuesta', 'links'].forEach(k => { const a = $('detalle-' + k); if (a) borradores[k] = a.value; });
         abrirDetalle(idActual, { scroll: false, conservarMensaje: true });
-        const nueva = $('detalle-propuesta');
-        if (nueva && borrador !== null) nueva.value = borrador;
+        Object.keys(borradores).forEach(k => { const a = $('detalle-' + k); if (a) a.value = borradores[k]; });
       }
     }
 

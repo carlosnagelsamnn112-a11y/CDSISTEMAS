@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biciteca Provenza · Taller y repuestos de bicicleta, Bucaramanga</title>
+<meta name="description" content="Mantenimiento, ajuste y repuestos para bicicletas de ruta, MTB y urbanas. Carrera 23 #105-12, Provenza, Bucaramanga.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#111111;
+  --gris:#1C1C1C;
+  --linea:#2E2E2E;
+  --tenue:#8A8A85;
+  --claro:#ECEAE3;
+  --amarillo:#FFC21A;
+  --verde:#5CC28A;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--negro);color:var(--claro);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--amarillo);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:0;border-radius:2px;background:var(--amarillo);color:var(--negro);font:700 16px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.btn:hover{background:#fff}
+.btn-line{background:transparent;color:var(--claro);box-shadow:inset 0 0 0 1.5px var(--claro)}
+.btn-line:hover{background:var(--claro);color:var(--negro)}
+.btn-sm{min-height:34px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+.top{position:sticky;top:0;z-index:20;background:var(--negro);border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.logo{font:800 24px/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amarillo)}
+.menu{display:flex;gap:24px;margin-left:auto}
+.menu a{font:600 15px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--tenue)}
+.menu a:hover{color:var(--claro)}
+.carro-btn{background:transparent;border:1.5px solid var(--linea);border-radius:2px;height:38px;padding:0 12px;font:700 14px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.carro-btn b{display:inline-block;min-width:20px;margin-left:6px;padding:3px 5px;background:var(--amarillo);color:var(--negro);border-radius:2px}
+
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--linea)}
+.hero small{font:500 13px/1 var(--mono);color:var(--amarillo)}
+.hero h1{margin-top:18px;font:800 clamp(52px,9vw,124px)/.86 var(--cond);text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 span{color:var(--amarillo)}
+.hero-pie{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-top:32px}
+.hero-pie p{max-width:52ch;color:var(--tenue);font-size:18px}
+.hero-pie .acts{display:flex;gap:10px;flex-wrap:wrap}
+.datos{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--linea)}
+.datos div{padding:18px 20px;border-left:1px solid var(--linea)}
+.datos div:first-child{border-left:0;padding-left:0}
+.datos small{display:block;font:500 12px/1 var(--mono);color:var(--tenue);text-transform:uppercase}
+.datos b{display:block;margin-top:8px;font:700 22px/1.1 var(--cond);text-transform:uppercase}
+
+section.sec{padding:72px 0;border-bottom:1px solid var(--linea)}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.sec-h h2{font:800 clamp(36px,5vw,60px)/.9 var(--cond);text-transform:uppercase}
+.sec-h h2 small{display:block;margin-bottom:10px;font:500 13px/1 var(--mono);color:var(--amarillo);text-transform:none}
+.sec-h p{max-width:46ch;color:var(--tenue)}
+
+/* Paquetes */
+.paquetes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--linea)}
+.paq{padding:26px;display:flex;flex-direction:column;gap:14px}
+.paq+.paq{border-left:1px solid var(--linea)}
+.paq h3{font:800 30px/1 var(--cond);text-transform:uppercase}
+.paq .val{font:700 40px/1 var(--cond);color:var(--amarillo)}
+.paq .val small{font:500 14px var(--body);color:var(--tenue)}
+.paq ul{display:grid;gap:6px;font-size:15px;color:var(--tenue)}
+.paq li::before{content:"— ";color:var(--amarillo)}
+.paq .t{font:500 12.5px/1 var(--mono);color:var(--tenue);margin-top:auto}
+.paq.destacado{background:var(--gris)}
+.sueltos{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.suelto{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--linea);font-size:15px}
+.suelto b{font:600 18px/1 var(--cond)}
+
+/* Seguimiento */
+.seg{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
+.seg form{display:grid;gap:10px}
+.seg label{font:500 12px/1 var(--mono);color:var(--tenue);text-transform:uppercase}
+.seg input{height:52px;padding:0 14px;border:1.5px solid var(--linea);border-radius:2px;background:var(--gris);font:500 20px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.seg input:focus{border-color:var(--amarillo);outline:none}
+.seg .pista{font-size:14px;color:var(--tenue)}
+.seg .pista button{background:none;border:0;padding:0;color:var(--amarillo);text-decoration:underline;font:500 13px var(--mono)}
+.orden{border:1px solid var(--linea);background:var(--gris)}
+.orden-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid var(--linea)}
+.orden-h b{font:800 28px/1 var(--cond);text-transform:uppercase}
+.orden-h span{font:500 13px/1.4 var(--mono);color:var(--tenue)}
+.pasos{display:grid;grid-template-columns:repeat(5,1fr);padding:22px}
+.p{position:relative;padding-top:22px;font:600 15px/1.2 var(--cond);text-transform:uppercase;letter-spacing:.04em;color:var(--tenue)}
+.p::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--linea)}
+.p+.p::before{left:4px}
+.p small{display:block;margin-top:4px;font:500 12px/1.3 var(--mono);text-transform:none;letter-spacing:0}
+.p.ok{color:var(--claro)}
+.p.ok::before{background:var(--amarillo)}
+.p.ahora{color:var(--amarillo)}
+.p.ahora::before{background:repeating-linear-gradient(90deg,var(--amarillo) 0 10px,transparent 10px 16px)}
+.notas{padding:0 22px 22px;display:grid;gap:8px}
+.nota{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:14.5px;padding-top:8px;border-top:1px dashed var(--linea)}
+.nota span{font:500 12.5px/1.6 var(--mono);color:var(--tenue)}
+.orden-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px;border-top:1px solid var(--linea)}
+.orden-pie b{font:700 24px/1 var(--cond)}
+.vacio{padding:22px;color:var(--tenue);border:1px dashed var(--linea)}
+
+/* Repuestos */
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.filtro{height:36px;padding:0 14px;border:1.5px solid var(--linea);border-radius:2px;background:transparent;font:600 14px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.filtro.on{border-color:var(--amarillo);color:var(--amarillo)}
+.repuestos{border-top:1px solid var(--linea)}
+.rep{display:grid;grid-template-columns:110px 1fr 110px 120px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.rep .ref{font:500 12.5px/1 var(--mono);color:var(--tenue)}
+.rep b{font-weight:600}
+.rep small{display:block;color:var(--tenue);font-size:13.5px}
+.rep .val{font:700 20px/1 var(--cond);text-align:right}
+.rep .agotado{font:500 12px var(--mono);color:#E0694B;text-align:right}
+
+/* Carrito */
+.panel{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(400px,100%);background:var(--gris);border-left:1px solid var(--linea);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .2s}
+.panel.abierto{transform:none}
+.velo{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.6)}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--linea)}
+.panel-h b{font:800 24px/1 var(--cond);text-transform:uppercase}
+.x{background:none;border:0;font-size:22px;color:var(--tenue)}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 0;border-bottom:1px dashed var(--linea);font-size:14.5px}
+.item small{color:var(--tenue)}
+.cant{display:flex;align-items:center;gap:8px}
+.cant button{width:28px;height:28px;border:1px solid var(--linea);border-radius:2px;background:transparent}
+.panel-pie{padding:18px 20px;border-top:1px solid var(--linea);display:grid;gap:12px}
+.panel-pie .tot{display:flex;justify-content:space-between;font:700 26px/1 var(--cond)}
+.panel-pie select{height:44px;padding:0 10px;border:1.5px solid var(--linea);border-radius:2px;background:var(--negro)}
+
+footer{padding:28px 0 60px;font-size:14px;color:var(--tenue)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.adm-link{background:none;border:0;padding:0;color:var(--tenue);text-decoration:underline;font-size:14px}
+
+/* Taller (administración) */
+.taller{padding:40px 0 80px}
+.taller-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.taller-h h2{font:800 52px/.9 var(--cond);text-transform:uppercase}
+.taller-h h2 small{display:block;font:500 13px/1 var(--mono);color:var(--amarillo);text-transform:none;margin-bottom:10px}
+.tablero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.col{background:var(--gris);border:1px solid var(--linea);min-height:240px}
+.col h3{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--linea);font:700 16px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.col h3 span{color:var(--amarillo)}
+.tarj{margin:10px;padding:12px;background:var(--negro);border:1px solid var(--linea);font-size:14px}
+.tarj .cod{font:500 12px/1 var(--mono);color:var(--amarillo)}
+.tarj b{display:block;margin-top:6px;font:700 18px/1.1 var(--cond);text-transform:uppercase}
+.tarj small{display:block;color:var(--tenue)}
+.tarj .acts{display:flex;gap:6px;margin-top:10px}
+.tarj .acts button{flex:1;height:30px;border:1px solid var(--linea);border-radius:2px;background:transparent;font:600 13px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.tarj .acts button:hover{border-color:var(--amarillo);color:var(--amarillo)}
+.nueva{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end;padding:18px;border:1px dashed var(--linea)}
+.nueva label{display:grid;gap:6px;font:500 12px/1 var(--mono);color:var(--tenue);text-transform:uppercase}
+.nueva input,.nueva select{height:42px;padding:0 10px;border:1.5px solid var(--linea);border-radius:2px;background:var(--gris);font:400 15px var(--body);text-transform:none}
+
+.toast{position:fixed;left:50%;bottom:20px;z-index:50;transform:translateX(-50%);padding:12px 18px;background:var(--amarillo);color:var(--negro);font:700 15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase}
+
+@media (max-width:900px){
+  .paquetes,.tablero{grid-template-columns:1fr}
+  .paq+.paq{border-left:0;border-top:1px solid var(--linea)}
+  .seg,.hero-pie,.sueltos{grid-template-columns:1fr}
+  .datos{grid-template-columns:1fr 1fr}
+  .datos div:nth-child(3){border-left:0;padding-left:0}
+  .datos div:nth-child(n+3){border-top:1px solid var(--linea)}
+  .pasos{grid-template-columns:1fr;gap:14px}
+  .p+.p::before{left:0}
+  .nueva{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .menu{display:none}
+  .carro-btn{margin-left:auto}
+  .rep{grid-template-columns:1fr auto;gap:6px 12px}
+  .rep .ref{grid-column:1/-1}
+  .rep .val{text-align:left}
+  .nueva{grid-template-columns:1fr}
+  .taller-h h2{font-size:40px}
+}
+.nueva>*,.tablero>*{min-width:0}
+.nueva input,.nueva select{width:100%}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" data-ir="sitio">Biciteca<span>.</span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#mantenimiento">Mantenimiento</a>
+      <a href="#seguimiento">Mi bici</a>
+      <a href="#repuestos">Repuestos</a>
+    </nav>
+    <button class="carro-btn" type="button" id="abrir-carro">Pedido<b id="n-carro">0</b></button>
+  </div>
+</header>
+
+<main id="sitio">
+  <div class="wrap hero">
+    <small>Provenza · Bucaramanga · desde 2014</small>
+    <h1>Tu bici, <span>bien</span><br>ajustada.</h1>
+    <div class="hero-pie">
+      <p>Taller de barrio para ruta, montaña y urbana. Recibimos la bici, te mandamos fotos de lo que encontramos y no tocamos nada sin que lo apruebes.</p>
+      <div class="acts">
+        <a class="btn" href="https://wa.me/573176610284?text=Hola%2C%20quiero%20llevar%20mi%20bici%20a%20mantenimiento." target="_blank" rel="noopener">Reservar turno</a>
+        <a class="btn btn-line" href="#seguimiento">¿Cómo va mi bici?</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap datos">
+    <div><small>Dirección</small><b>Cra. 23 #105-12</b></div>
+    <div><small>Horario</small><b>Lun–sáb 8 a 6</b></div>
+    <div><small>Entrega promedio</small><b>2 días hábiles</b></div>
+    <div><small>Garantía</small><b>30 días en mano de obra</b></div>
+  </div>
+
+  <section class="sec" id="mantenimiento">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2><small>01 / mantenimiento</small>Lo que más pedimos</h2>
+        <p>Precios de mano de obra. Los repuestos que se necesiten se cotizan aparte y te los mostramos antes de cambiarlos.</p>
+      </div>
+      <div class="paquetes">
+        <div class="paq">
+          <h3>Ajuste</h3>
+          <div class="val">$45.000</div>
+          <ul><li>Cambios y frenos</li><li>Presión y revisión de llantas</li><li>Lubricación de cadena</li><li>Apriete general</li></ul>
+          <span class="t">≈ 1 hora · el mismo día</span>
+        </div>
+        <div class="paq destacado">
+          <h3>General</h3>
+          <div class="val">$95.000</div>
+          <ul><li>Todo lo del ajuste</li><li>Desarme y limpieza de transmisión</li><li>Engrase de ejes y dirección</li><li>Centrado de ruedas</li></ul>
+          <span class="t">≈ 1 día · lo más pedido</span>
+        </div>
+        <div class="paq">
+          <h3>Completo</h3>
+          <div class="val">$160.000</div>
+          <ul><li>Bici desarmada por completo</li><li>Lavado de cuadro y piezas</li><li>Purga de frenos hidráulicos</li><li>Mantenimiento de suspensión básica</li></ul>
+          <span class="t">≈ 2 a 3 días</span>
+        </div>
+      </div>
+      <ul class="sueltos" id="sueltos"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="seguimiento">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2><small>02 / seguimiento</small>¿Cómo va mi bici?</h2>
+        <p>Con el número de orden que te dimos al recibir la bici puedes ver en qué va, sin tener que llamar.</p>
+      </div>
+      <div class="seg">
+        <form id="form-orden">
+          <label for="orden-cod">Número de orden</label>
+          <input id="orden-cod" maxlength="8" placeholder="BT-0000" autocomplete="off">
+          <button class="btn" type="submit">Consultar</button>
+          <p class="pista">Prueba con <button type="button" data-cod="BT-2318">BT-2318</button> o <button type="button" data-cod="BT-2321">BT-2321</button></p>
+        </form>
+        <div id="orden-res"><p class="vacio">Escribe tu número de orden para ver el estado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="repuestos">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2><small>03 / repuestos</small>Lo que tenemos en mostrador</h2>
+        <p>Arma el pedido y nos llega por WhatsApp. Puedes recogerlo o pedir que te lo instalemos.</p>
+      </div>
+      <div class="filtros" id="filtros"></div>
+      <ul class="repuestos" id="lista-rep"></ul>
+    </div>
+  </section>
+</main>
+
+<main id="taller" class="wrap taller" hidden>
+  <div class="taller-h">
+    <h2><small>uso interno</small>Tablero del taller</h2>
+    <button class="btn btn-line btn-sm" type="button" data-ir="sitio">Volver al sitio</button>
+  </div>
+  <div class="tablero" id="tablero"></div>
+  <form class="nueva" id="form-nueva">
+    <label>Cliente<input id="n-cliente" maxlength="30" placeholder="Nombre"></label>
+    <label>Bici<input id="n-bici" maxlength="34" placeholder="Marca y modelo"></label>
+    <label>Celular<input id="n-cel" inputmode="numeric" maxlength="13" placeholder="300 000 0000"></label>
+    <label>Servicio<select id="n-serv"><option>Ajuste</option><option selected>General</option><option>Completo</option><option>Revisión</option></select></label>
+    <button class="btn" type="submit">Recibir bici</button>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Biciteca Provenza · Cra. 23 #105-12, Bucaramanga · Negocio ficticio: ejemplo hecho por CD Sistemas.</span>
+    <button type="button" class="adm-link" data-ir="taller">Entrar como taller</button>
+  </div>
+</footer>
+
+<div class="velo" id="velo" hidden></div>
+<aside class="panel" id="panel" aria-label="Pedido de repuestos">
+  <div class="panel-h"><b>Tu pedido</b><button class="x" type="button" id="cerrar-carro" aria-label="Cerrar">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="panel-pie">
+    <select id="entrega" aria-label="Entrega">
+      <option value="recoger">Lo recojo en el taller</option>
+      <option value="instalar">Que me lo instalen (+ mano de obra)</option>
+      <option value="domicilio">Domicilio en Bucaramanga (+ $8.000)</option>
+    </select>
+    <div class="tot"><span>Total</span><span id="total">$0</span></div>
+    <a class="btn" id="enviar" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a>
+  </div>
+</aside>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var WA = '573176610284';
+  var KEY = 'biciteca_ordenes_v1';
+  var pesos = function (n) { return '$' + Math.round(n).toLocaleString('es-CO'); };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  var SUELTOS = [
+    ['Despinchada', 12000], ['Cambio de cadena', 15000], ['Centrado de rueda', 20000], ['Purga de freno hidráulico (c/u)', 35000],
+    ['Instalación de tubeless', 30000], ['Armado de bici nueva', 70000], ['Cambio de cable y funda', 12000], ['Ajuste de dirección', 15000]
+  ];
+  var REPUESTOS = [
+    { ref: 'NE-700-25', cat: 'Llantas', nombre: 'Neumático 700x25c', det: 'Ruta · plegable', val: 98000, stock: 6 },
+    { ref: 'NE-29-22', cat: 'Llantas', nombre: 'Neumático 29x2.2', det: 'MTB · taco mixto', val: 125000, stock: 4 },
+    { ref: 'NE-26-195', cat: 'Llantas', nombre: 'Neumático 26x1.95', det: 'Urbana', val: 52000, stock: 0 },
+    { ref: 'TU-29', cat: 'Llantas', nombre: 'Neumático interior 29', det: 'Válvula presta', val: 22000, stock: 18 },
+    { ref: 'CA-11V', cat: 'Transmisión', nombre: 'Cadena 11 velocidades', det: 'Con eslabón rápido', val: 115000, stock: 5 },
+    { ref: 'CA-8V', cat: 'Transmisión', nombre: 'Cadena 8 velocidades', det: '', val: 48000, stock: 9 },
+    { ref: 'PI-1150', cat: 'Transmisión', nombre: 'Piñón 11-50', det: '12 velocidades', val: 310000, stock: 2 },
+    { ref: 'PF-RES', cat: 'Frenos', nombre: 'Pastillas de disco', det: 'Resina · par', val: 38000, stock: 14 },
+    { ref: 'PF-MET', cat: 'Frenos', nombre: 'Pastillas de disco', det: 'Metálicas · par', val: 52000, stock: 7 },
+    { ref: 'DI-160', cat: 'Frenos', nombre: 'Disco 160 mm', det: '6 tornillos', val: 64000, stock: 3 },
+    { ref: 'LU-SEC', cat: 'Mantenimiento', nombre: 'Lubricante seco 120 ml', det: 'Para verano', val: 29000, stock: 11 },
+    { ref: 'LU-HUM', cat: 'Mantenimiento', nombre: 'Lubricante húmedo 120 ml', det: 'Para lluvia y barro', val: 29000, stock: 8 },
+    { ref: 'SE-TUB', cat: 'Mantenimiento', nombre: 'Sellante tubeless 500 ml', det: '', val: 46000, stock: 6 },
+    { ref: 'LZ-USB', cat: 'Accesorios', nombre: 'Luces delantera y trasera', det: 'Recargables USB', val: 69000, stock: 10 },
+    { ref: 'BO-750', cat: 'Accesorios', nombre: 'Caramañola 750 ml', det: '', val: 18000, stock: 20 },
+    { ref: 'CN-ESP', cat: 'Accesorios', nombre: 'Candado en U', det: 'Con soporte', val: 85000, stock: 4 }
+  ];
+  var ETAPAS = ['Recibida', 'Diagnóstico', 'En reparación', 'Lista', 'Entregada'];
+  var COLS = ['Recibida', 'Diagnóstico', 'En reparación', 'Lista'];
+  var PRECIO_SERV = { Ajuste: 45000, General: 95000, Completo: 160000, 'Revisión': 0 };
+
+  function ordenesBase() {
+    return [
+      { cod: 'BT-2316', cliente: 'Diego Ardila', bici: 'Specialized Rockhopper 29', cel: '3125540981', serv: 'Completo', etapa: 2, extra: 125000, notas: [['lun 8:10', 'Recibida. Cadena estirada y suspensión sin aceite.'], ['lun 11:40', 'Cliente aprueba cadena y neumático trasero.']] },
+      { cod: 'BT-2318', cliente: 'Laura Mantilla', bici: 'GW Zebra urbana', cel: '3007781123', serv: 'General', etapa: 2, extra: 38000, notas: [['mar 9:05', 'Recibida. Frenos traseros gastados.'], ['mar 10:30', 'Enviamos fotos de las pastillas. Aprobado el cambio.'], ['mar 15:20', 'Transmisión limpia, falta centrar rueda trasera.']] },
+      { cod: 'BT-2319', cliente: 'Camilo Rey', bici: 'Trek Domane AL2', cel: '3168820044', serv: 'Ajuste', etapa: 3, extra: 0, notas: [['mié 8:30', 'Recibida.'], ['mié 10:15', 'Lista para recoger.']] },
+      { cod: 'BT-2320', cliente: 'Natalia Ortiz', bici: 'Scott Aspect 950', cel: '3014456620', serv: 'General', etapa: 1, extra: 0, notas: [['mié 14:00', 'Recibida. Ruido en el pedalier.']] },
+      { cod: 'BT-2321', cliente: 'Andrés Gómez', bici: 'Óptimus Aquila', cel: '3209981175', serv: 'Revisión', etapa: 0, extra: 0, notas: [['jue 8:45', 'Recibida. Pendiente diagnóstico.']] }
+    ];
+  }
+  function ordenes() {
+    try { var l = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(l)) return l; } catch (e) { /* nada */ }
+    return ordenesBase();
+  }
+  function guardar(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ } }
+
+  function toast(t) {
+    var el = $('toast'); el.textContent = t; el.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2200);
+  }
+
+  /* ---------- Precios sueltos ---------- */
+  $('sueltos').innerHTML = SUELTOS.map(function (s) { return '<li class="suelto"><span>' + s[0] + '</span><b>' + pesos(s[1]) + '</b></li>'; }).join('');
+
+  /* ---------- Seguimiento ---------- */
+  function ahoraTexto() {
+    var d = new Date(); var dias = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+    return dias[d.getDay()] + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function mostrarOrden(cod) {
+    cod = String(cod || '').trim().toUpperCase().replace(/^BT-?/, 'BT-');
+    var o = ordenes().filter(function (x) { return x.cod === cod; })[0];
+    var res = $('orden-res');
+    if (!o) { res.innerHTML = '<p class="vacio">No encontramos la orden ' + esc(cod || '') + '. Revisa el número en el recibo o escríbenos.</p>'; return; }
+    var total = PRECIO_SERV[o.serv] + (o.extra || 0);
+    res.innerHTML = '<div class="orden"><div class="orden-h"><b>' + esc(o.bici) + '</b><span>' + o.cod + ' · ' + esc(o.cliente) + '<br>Servicio ' + o.serv.toLowerCase() + '</span></div>' +
+      '<div class="pasos">' + ETAPAS.map(function (e, i) {
+        var cls = i < o.etapa ? 'ok' : i === o.etapa ? 'ahora' : '';
+        return '<div class="p ' + cls + '">' + e + (i === o.etapa ? '<small>aquí va</small>' : '') + '</div>';
+      }).join('') + '</div>' +
+      '<div class="notas">' + o.notas.map(function (n) { return '<div class="nota"><span>' + esc(n[0]) + '</span><p>' + esc(n[1]) + '</p></div>'; }).join('') + '</div>' +
+      '<div class="orden-pie"><span>Valor estimado (mano de obra + repuestos aprobados)</span><b>' + pesos(total) + '</b></div></div>';
+  }
+  $('form-orden').addEventListener('submit', function (e) { e.preventDefault(); mostrarOrden($('orden-cod').value); });
+  document.querySelectorAll('.pista [data-cod]').forEach(function (b) {
+    b.addEventListener('click', function () { $('orden-cod').value = b.dataset.cod; mostrarOrden(b.dataset.cod); });
+  });
+
+  /* ---------- Repuestos ---------- */
+  var filtro = 'Todo';
+  var carro = {};
+  var cats = ['Todo'].concat(REPUESTOS.map(function (r) { return r.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+  function pintarRep() {
+    $('filtros').innerHTML = cats.map(function (c) { return '<button type="button" class="filtro' + (c === filtro ? ' on' : '') + '" data-f="' + c + '">' + c + '</button>'; }).join('');
+    $('lista-rep').innerHTML = REPUESTOS.filter(function (r) { return filtro === 'Todo' || r.cat === filtro; }).map(function (r) {
+      return '<li class="rep"><span class="ref">' + r.ref + '</span><div><b>' + r.nombre + '</b><small>' + (r.det || r.cat) + (r.stock && r.stock <= 3 ? ' · quedan ' + r.stock : '') + '</small></div><span class="val">' + pesos(r.val) + '</span>' +
+        (r.stock ? '<button type="button" class="btn btn-sm" data-ref="' + r.ref + '">Agregar</button>' : '<span class="agotado">Agotado, llega el viernes</span>') + '</li>';
+    }).join('');
+  }
+  $('filtros').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { filtro = b.dataset.f; pintarRep(); } });
+  $('lista-rep').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ref]'); if (!b) return;
+    var r = REPUESTOS.filter(function (x) { return x.ref === b.dataset.ref; })[0];
+    if ((carro[r.ref] || 0) >= r.stock) { toast('No hay más unidades'); return; }
+    carro[r.ref] = (carro[r.ref] || 0) + 1;
+    pintarCarro(); toast(r.nombre + ' agregado');
+  });
+
+  function pintarCarro() {
+    var refs = Object.keys(carro).filter(function (k) { return carro[k] > 0; });
+    var n = refs.reduce(function (t, k) { return t + carro[k]; }, 0);
+    $('n-carro').textContent = n;
+    var sub = 0;
+    $('items').innerHTML = refs.length ? refs.map(function (k) {
+      var r = REPUESTOS.filter(function (x) { return x.ref === k; })[0];
+      sub += r.val * carro[k];
+      return '<div class="item"><div><b>' + r.nombre + '</b><br><small>' + r.ref + (r.det ? ' · ' + r.det : '') + '</small></div><b>' + pesos(r.val * carro[k]) + '</b>' +
+        '<div class="cant"><button type="button" data-menos="' + k + '" aria-label="Quitar uno">−</button>' + carro[k] + '<button type="button" data-mas="' + k + '" aria-label="Agregar uno">+</button></div></div>';
+    }).join('') : '<p class="vacio" style="margin-top:12px">Aún no has agregado repuestos.</p>';
+    var ent = $('entrega').value;
+    var total = sub + (ent === 'domicilio' && sub ? 8000 : 0);
+    $('total').textContent = pesos(total);
+    var lineas = refs.map(function (k) { var r = REPUESTOS.filter(function (x) { return x.ref === k; })[0]; return '- ' + carro[k] + ' x ' + r.nombre + (r.det ? ' (' + r.det + ')' : '') + ' [' + r.ref + ']'; });
+    var txt = 'Hola, Biciteca. Quiero estos repuestos:\n' + lineas.join('\n') + '\nEntrega: ' + $('entrega').selectedOptions[0].text + '\nTotal: ' + pesos(total);
+    var a = $('enviar');
+    if (refs.length) { a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt); a.removeAttribute('aria-disabled'); a.style.opacity = ''; a.style.pointerEvents = ''; }
+    else { a.href = '#'; a.setAttribute('aria-disabled', 'true'); a.style.opacity = '.35'; a.style.pointerEvents = 'none'; }
+  }
+  $('items').addEventListener('click', function (e) {
+    var m = e.target.closest('[data-menos]'); var p = e.target.closest('[data-mas]');
+    if (m) carro[m.dataset.menos]--;
+    if (p) { var r = REPUESTOS.filter(function (x) { return x.ref === p.dataset.mas; })[0]; if (carro[r.ref] < r.stock) carro[r.ref]++; else toast('No hay más unidades'); }
+    pintarCarro();
+  });
+  $('entrega').addEventListener('change', pintarCarro);
+  function carroAbierto(si) { $('panel').classList.toggle('abierto', si); $('velo').hidden = !si; }
+  $('abrir-carro').addEventListener('click', function () { carroAbierto(true); });
+  $('cerrar-carro').addEventListener('click', function () { carroAbierto(false); });
+  $('velo').addEventListener('click', function () { carroAbierto(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') carroAbierto(false); });
+
+  /* ---------- Tablero del taller ---------- */
+  function pintarTablero() {
+    var l = ordenes();
+    $('tablero').innerHTML = COLS.map(function (c, i) {
+      var en = l.filter(function (o) { return o.etapa === i; });
+      return '<div class="col"><h3>' + c + '<span>' + en.length + '</span></h3>' + en.map(function (o) {
+        var aviso = 'Hola ' + o.cliente.split(' ')[0] + ', te escribimos de Biciteca. Tu ' + o.bici + ' (orden ' + o.cod + ') ya está lista para recoger. Total ' + pesos(PRECIO_SERV[o.serv] + (o.extra || 0)) + '.';
+        return '<div class="tarj"><span class="cod">' + o.cod + '</span><b>' + esc(o.bici) + '</b><small>' + esc(o.cliente) + ' · ' + o.serv + '</small><div class="acts">' +
+          (i > 0 ? '<button type="button" data-mover="' + o.cod + '" data-d="-1">Atrás</button>' : '') +
+          (i < 3 ? '<button type="button" data-mover="' + o.cod + '" data-d="1">Avanzar</button>' : '<button type="button" data-entregar="' + o.cod + '">Entregada</button>') +
+          '</div>' + (i === 3 ? '<a class="btn btn-sm" style="width:100%;margin-top:6px" target="_blank" rel="noopener" href="https://wa.me/57' + o.cel + '?text=' + encodeURIComponent(aviso) + '">Avisar al cliente</a>' : '') + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+  }
+  $('tablero').addEventListener('click', function (e) {
+    var mv = e.target.closest('[data-mover]'); var en = e.target.closest('[data-entregar]');
+    if (!mv && !en) return;
+    var l = ordenes();
+    l.forEach(function (o) {
+      if (mv && o.cod === mv.dataset.mover) { o.etapa = Math.max(0, Math.min(3, o.etapa + Number(mv.dataset.d))); o.notas.push([ahoraTexto(), 'Pasa a «' + ETAPAS[o.etapa] + '».']); }
+      if (en && o.cod === en.dataset.entregar) { o.etapa = 4; o.notas.push([ahoraTexto(), 'Entregada al cliente.']); }
+    });
+    guardar(l); pintarTablero();
+  });
+  $('form-nueva').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var cliente = $('n-cliente').value.trim(); var bici = $('n-bici').value.trim();
+    var cel = $('n-cel').value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
+    if (cliente.length < 3 || bici.length < 3) { toast('Falta cliente o bici'); return; }
+    if (!/^3\d{9}$/.test(cel)) { toast('Celular de 10 dígitos'); return; }
+    var l = ordenes();
+    var max = l.reduce(function (m, o) { return Math.max(m, parseInt(o.cod.slice(3), 10)); }, 2300);
+    var cod = 'BT-' + (max + 1);
+    l.push({ cod: cod, cliente: cliente, bici: bici, cel: cel, serv: $('n-serv').value, etapa: 0, extra: 0, notas: [[ahoraTexto(), 'Recibida.']] });
+    guardar(l); this.reset(); pintarTablero(); toast('Orden ' + cod + ' creada');
+  });
+
+  /* ---------- Navegación ---------- */
+  function ir(v) {
+    var t = v === 'taller';
+    $('sitio').hidden = t; $('taller').hidden = !t;
+    if (t) { pintarTablero(); if (location.hash !== '#taller') history.replaceState(null, '', '#taller'); }
+    else if (location.hash === '#taller') history.replaceState(null, '', location.pathname);
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-ir]'); if (b) { e.preventDefault(); ir(b.dataset.ir); } });
+
+  pintarRep(); pintarCarro();
+  if (location.hash === '#taller') ir('taller');
+})();
+</script>
+</body>
+</html>

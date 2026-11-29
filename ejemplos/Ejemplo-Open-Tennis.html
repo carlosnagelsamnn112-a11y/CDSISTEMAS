@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenGiron · Canchas de tenis en Girón</title>
+<meta name="description" content="OpenGiron: reserva de canchas, planes de entrenamiento y tienda de artículos en Km 10 Vía Girón-Zapatoca, Finca Los Laureles, Girón. Abierto de lunes a domingo de 6 a. m. a 11 p. m.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;
+  --ink:#0A0A0A;
+  --panel:#111;
+  --line:#2A2A2A;
+  --white:#fff;
+  --text:#E6E6E6;
+  --muted:#9C9C9C;
+  --lime:#C1E41A;
+  --danger:#ff7a7a;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --wrap:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--text);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.modal-open{overflow:hidden}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+::selection{background:var(--lime);color:#000}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+
+/* Marca de agua */
+.watermark{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;overflow:hidden}
+.watermark svg{width:150vw;max-width:2200px;height:auto;opacity:.045}
+header,main,footer,.wa-float{position:relative;z-index:1}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border:2px solid transparent;border-radius:4px;font:700 14px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-lime{background:var(--lime);color:#000}
+.btn-lime:hover:not(:disabled){background:#fff}
+.btn-line{border-color:#fff;color:#fff;background:transparent}
+.btn-line:hover:not(:disabled){background:#fff;color:#000}
+.btn-sm{min-height:42px;padding:0 18px;font-size:12px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Header */
+.site-header{position:fixed!important;top:0;left:0;right:0;z-index:50!important;background:#000;border-bottom:1px solid var(--line)}
+.bar{height:68px;display:flex;align-items:center;gap:28px}
+.admin-btn{flex:none;padding:7px 8px;border:1px solid transparent;border-radius:3px;font:700 10px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:#4d4d4d;transition:color .15s,border-color .15s}
+.admin-btn:hover,.admin-btn:focus-visible{color:var(--lime);border-color:var(--lime)}
+.bar{gap:18px}
+.brand{display:block;width:150px;flex:none}
+.brand svg{width:100%;height:auto}
+.nav{display:flex;gap:30px;margin-left:auto}
+.nav a{font:600 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#d0d0d0;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.is-active{color:#fff;border-color:var(--lime)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:4px;padding:0}
+.burger span{display:block;width:20px;height:2px;background:#fff;margin:5px auto;transition:transform .2s,opacity .2s}
+.site-header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.site-header.open .burger span:nth-child(2){opacity:0}
+.site-header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero */
+.hero{padding:96px 0 60px;text-align:center}
+.hero-logo{width:min(1120px,100%);margin:0 auto 22px}
+.hero-logo svg{width:100%;height:auto}
+.hero h1{font:800 clamp(24px,3.6vw,42px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border:1px solid var(--line);background:rgba(0,0,0,.6)}
+.fact{padding:26px 24px;text-align:left}
+.fact + .fact{border-left:1px solid var(--line)}
+.fact small{display:block;font:600 11px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+.fact strong{display:block;font:800 24px/1.1 var(--display);color:#fff;text-transform:uppercase}
+.fact span{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+
+/* Banda */
+.band{background:var(--lime);color:#000;overflow:hidden;border-block:1px solid #000}
+.band ul{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 38px;padding:16px 20px;font:800 15px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.band li::before{content:"";display:inline-block;width:8px;height:8px;background:#000;margin-right:12px;vertical-align:1px}
+
+/* Secciones */
+section.block{padding:90px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.eyebrow{display:block;font:600 12px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.head h2{font:800 clamp(34px,5.4vw,64px)/.98 var(--display);text-transform:uppercase;color:#fff;letter-spacing:-.005em}
+.head p{max-width:42ch;color:var(--muted)}
+
+/* Opciones */
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.option{position:relative;display:flex;flex-direction:column;gap:16px;min-height:300px;padding:30px;background:var(--ink);border:1px solid var(--line);transition:border-color .15s,background .15s}
+.option:hover{border-color:var(--lime);background:#101010}
+.option .idx{font:800 15px/1 var(--display);letter-spacing:.16em;color:var(--lime)}
+.option .ico{width:52px;height:52px;color:#fff}
+.option h3{font:800 clamp(28px,3vw,38px)/1 var(--display);text-transform:uppercase;color:#fff}
+.option p{color:var(--muted);font-size:15px;max-width:34ch}
+.option .go{display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.option .go svg{width:18px;height:18px;color:var(--lime);transition:transform .15s}
+.option:hover .go svg{transform:translateX(4px)}
+
+/* Ubicación */
+.map-box{border:1px solid var(--line);background:var(--ink)}
+.map-box iframe{display:block;width:100%;height:420px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+.map-info{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 30px;border-top:1px solid var(--line)}
+.map-info strong{display:block;font:800 26px/1.1 var(--display);text-transform:uppercase;color:#fff}
+.map-info p{margin-top:6px;color:var(--muted);font-size:15px}
+.map-info .acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Vistas */
+.view{display:none}
+.view.is-active{display:block;animation:fade .25s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sub-page{padding:104px 0 90px}
+.back-link{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;font:700 12px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.back-link svg{width:16px;height:16px}
+.back-link:hover{color:var(--lime)}
+
+/* Reservas */
+.panel{background:var(--ink);border:1px solid var(--line);padding:30px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.panel-head h2{font:800 clamp(32px,4vw,52px)/.98 var(--display);text-transform:uppercase;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--lime);color:var(--lime);font:700 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase}
+.pill i{width:7px;height:7px;background:var(--lime)}
+.booking-grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:30px;align-items:start}
+.bstep + .bstep{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.bstep-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.step-num{flex:none;display:grid;place-items:center;width:34px;height:34px;background:var(--lime);color:#000;font:800 15px/1 var(--display)}
+.bstep-head h3{font:800 18px/1.1 var(--display);text-transform:uppercase;color:#fff;letter-spacing:.03em}
+.bstep-head p{font-size:13px;color:var(--muted);margin-top:3px}
+.date-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.date-btn{scroll-snap-align:start;flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;background:transparent;border:1px solid var(--line);border-radius:4px}
+.date-btn:hover{border-color:#777}
+.date-btn .d-dow,.date-btn .d-mon{font:600 10px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.date-btn .d-num{font:800 26px/1.1 var(--display);color:#fff}
+.date-btn.is-active{background:var(--lime);border-color:var(--lime)}
+.date-btn.is-active *{color:#000}
+.opt-list{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;background:transparent;border:1px solid var(--line);border-radius:4px;text-align:left}
+.opt:hover{border-color:#777}
+.opt.is-active{border-color:var(--lime);background:rgba(193,228,26,.08)}
+.swatch{position:relative;flex:none;width:46px;height:32px;background:#000;border:1px solid #555}
+.swatch::before{content:"";position:absolute;inset:4px;border:1px solid var(--lime)}
+.swatch::after{content:"";position:absolute;left:50%;top:4px;bottom:4px;border-left:1px solid var(--lime)}
+.opt-main{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.opt-main strong{font:700 15px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.opt-main small{font-size:12.5px;color:var(--muted)}
+.opt-price{margin-left:auto;font:800 15px/1.2 var(--display);color:#fff;text-align:right;white-space:nowrap}
+.opt-price small{display:block;font:500 11px/1.3 var(--body);color:var(--muted)}
+.tariff-note{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.slot{position:relative;height:56px;background:transparent;border:1px solid var(--line);border-radius:4px;text-align:center}
+.slot span{display:block;font:800 16px/1.1 var(--display);color:#fff}
+.slot small{display:block;margin-top:2px;font-size:11px;color:var(--muted);line-height:1.2}
+.slot:hover:not(:disabled){border-color:var(--lime)}
+.slot.is-active{background:var(--lime);border-color:var(--lime)}
+.slot.is-active span,.slot.is-active small{color:#000}
+.slot:disabled{cursor:not-allowed;opacity:.38}
+.slot.is-busy span,.slot.is-busy small{text-decoration:line-through}
+.summary{position:sticky;top:88px;background:#000;border:1px solid var(--line);padding:22px}
+.sum-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sum-head > span:first-child{font:700 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
+.sum-badge{font-size:11px;color:var(--muted)}
+.sum-court{display:flex;align-items:center;gap:12px;padding:16px 0}
+.sum-court strong{display:block;font:800 18px/1.1 var(--display);text-transform:uppercase;color:#fff}
+.sum-court small{font-size:12.5px;color:var(--muted)}
+.sum-rows{display:grid;gap:9px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sum-rows > div{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.sum-rows span{color:var(--muted)}
+.sum-rows strong{font-weight:600;color:#fff;text-align:right}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0 18px}
+.sum-total span{font:700 12px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sum-total strong{font:800 32px/1 var(--display);color:var(--lime)}
+.sum-note{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
+.mobile-bar{display:none}
+
+/* Planes */
+.plans-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:24px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;border:1px solid var(--line);width:fit-content;max-width:100%;margin-bottom:18px}
+.tab{padding:15px 22px;background:transparent;border:0;border-right:1px solid var(--line);color:#cfcfcf;font:700 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.tab:last-child{border-right:0}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{background:var(--lime);color:#000}
+.table-box{background:var(--ink);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:18px 24px;text-align:left}
+th{font:600 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--lime);border-bottom:2px solid var(--lime);background:#000}
+td{border-bottom:1px solid var(--line);font:500 16px/1.3 var(--body);color:#fff}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right}
+td.num{font:800 22px/1 var(--display);white-space:nowrap}
+tbody tr:hover td{background:#171717}
+.sub-note{margin-top:12px;font-size:13px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.note{border:1px solid var(--line);padding:18px 20px;background:var(--ink)}
+.note small{display:block;font:600 11px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.note p{font-size:14.5px;color:var(--text)}
+.enroll{background:var(--ink);border:1px solid var(--line);border-top:3px solid var(--lime);padding:28px;position:sticky;top:88px}
+.enroll h3{font:800 clamp(26px,3vw,34px)/1 var(--display);text-transform:uppercase;color:#fff}
+.enroll > p{margin:10px 0 20px;font-size:14px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field label{font:600 11px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.field select,.field input{height:48px;padding:0 12px;background:#000;border:1px solid #444;border-radius:4px;color:#fff;font-size:15px;color-scheme:dark;width:100%}
+.field select:focus,.field input:focus{border-color:var(--lime);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.estimate{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;margin-bottom:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.estimate span{font:600 12px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.estimate strong{font:800 34px/1 var(--display);color:var(--lime)}
+.form-error{margin:0 0 12px;padding:10px 12px;border:1px solid var(--danger);color:#ffb3b3;font-size:13px}
+.form-note{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
+
+/* Tienda */
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--ink);border:1px solid var(--line);transition:border-color .15s}
+.product:hover{border-color:#666}
+.product-visual{height:140px;display:grid;place-items:center;background:#000;border:1px solid var(--line);color:var(--lime)}
+.product-visual svg{width:68px;height:68px}
+.product-cat{font:600 10px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.product h3{font:700 17px/1.25 var(--display);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.product-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.product-price strong{display:block;font:800 22px/1 var(--display);color:#fff}
+.product-price span{font-size:11.5px;color:var(--muted)}
+.cart{margin-top:22px;background:var(--ink);border:1px solid var(--line);border-top:3px solid var(--lime);padding:24px}
+.cart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cart-head h3{font:800 28px/1 var(--display);text-transform:uppercase;color:#fff}
+.cart-head span{font-size:13px;color:var(--muted)}
+.cart-empty{padding:22px 0 6px;font-size:14px;color:var(--muted)}
+.cart-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-prod{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.cart-prod strong{font:700 15px/1.2 var(--display);text-transform:uppercase;color:#fff}
+.cart-prod span{font-size:12.5px;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid #555;border-radius:4px;flex:none}
+.qty button{width:34px;height:34px;border:0;background:transparent;font-size:16px}
+.qty button:hover{background:#222}
+.qty span{min-width:30px;text-align:center;font-weight:600}
+.cart-line{min-width:92px;text-align:right;font:800 18px/1 var(--display);color:#fff}
+.cart-remove{border:0;background:none;padding:2px;font-size:12px;color:var(--muted);text-decoration:underline}
+.cart-remove:hover{color:var(--danger)}
+.cart-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px}
+.cart-total span{display:block;font:600 11px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cart-total strong{font:800 34px/1 var(--display);color:var(--lime)}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.modal.open{visibility:visible;opacity:1}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.85)}
+.modal-panel{position:relative;width:min(500px,100%);max-height:90vh;overflow-y:auto;padding:30px;background:#0A0A0A;border:1px solid #444;border-top:3px solid var(--lime)}
+.modal-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;color:var(--muted);font-size:16px}
+.modal-close:hover{color:#fff}
+.m-eyebrow{display:block;font:600 11px/1 var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.modal-panel h3{font:800 34px/1 var(--display);text-transform:uppercase;color:#fff}
+.modal-panel p{margin-top:10px;font-size:14px;color:var(--muted)}
+.m-list{display:grid;gap:8px;margin:18px 0}
+.m-list > div{display:flex;justify-content:space-between;gap:14px;font-size:13.5px;color:var(--muted)}
+.m-list strong{color:#fff;font-weight:500;text-align:right}
+.m-list .m-total{margin-top:6px;padding-top:12px;border-top:1px dashed #555;color:#fff;align-items:baseline}
+.m-list .m-total b{font:800 28px/1 var(--display);color:var(--lime)}
+.success{text-align:center}
+.success-icon{width:60px;height:60px;display:grid;place-items:center;margin:0 auto 16px;background:var(--lime);color:#000}
+.success-icon svg{width:30px;height:30px}
+.code-pill{display:inline-block;margin:16px 0 4px;padding:8px 18px;border:1px solid var(--lime);color:var(--lime);font:800 18px/1 var(--display);letter-spacing:.16em}
+.success-detail{margin:18px 0;padding:14px;border:1px dashed #555;font-size:13.5px;line-height:1.65;color:var(--text);text-align:left}
+.success .btn{margin-top:8px}
+
+.toast{position:fixed;left:50%;bottom:26px;z-index:120;max-width:min(440px,calc(100% - 32px));padding:13px 20px;background:var(--lime);color:#000;font-weight:600;font-size:14px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:#000;padding:50px 0 34px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.foot .brand{width:190px}
+.foot ul{display:flex;gap:26px;flex-wrap:wrap}
+.foot a{font:600 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.foot a:hover{color:var(--lime)}
+.copy{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:#7a7a7a}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border-radius:999px;background:var(--lime);color:#000;font:800 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;border:2px solid #000;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.wa-float:hover{background:#fff}
+.wa-float svg{width:24px;height:24px}
+
+/* Tabla de tarifas */
+.mini-tarifas{margin-top:16px;max-width:420px;border:1px solid var(--line);background:#000}
+.mini-tarifas table{width:100%}
+.mini-tarifas th,.mini-tarifas td{padding:8px 12px;font:600 13px/1.2 var(--body);letter-spacing:0;text-transform:none;text-align:left;color:#fff;background:transparent;border-bottom:1px solid var(--line)}
+.mini-tarifas thead th{font:700 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--lime);border-bottom:2px solid var(--lime);background:#000}
+.mini-tarifas tbody th{font:700 12px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.mini-tarifas th + th,.mini-tarifas td{border-left:1px solid var(--line)}
+.mini-tarifas tbody tr:last-child th,.mini-tarifas tbody tr:last-child td{border-bottom:0}
+.mini-tarifas tbody tr:hover td{background:transparent}
+.mini-tarifas p{padding:9px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--lime)}
+
+/* Pago simulado, resultado y panel */
+.narrow{max-width:760px}
+.sim-banner{padding:12px 16px;margin-bottom:22px;border:1px dashed var(--lime);color:var(--lime);font:700 12px/1.5 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.linkbox{margin:16px 0;padding:12px 14px;background:#000;border:1px solid var(--line);font:500 12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#bdbdbd;word-break:break-all}
+.linkbox b{display:block;margin-bottom:6px;font:600 10px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
+.stack{display:grid;gap:10px;margin-top:18px}
+.status{display:inline-block;padding:4px 10px;border:1px solid #666;color:#ccc;font:700 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.status.ok{border-color:var(--lime);color:var(--lime)}
+.status.bad{border-color:var(--danger);color:var(--danger)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.panel-table th,.panel-table td{padding:12px 14px;font-size:14px}
+.panel-table td.num{font-size:16px}
+.log{display:grid;gap:8px;margin-top:14px}
+.log pre{margin:0;padding:12px;background:#000;border:1px solid var(--line);font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#bdbdbd;white-space:pre-wrap;word-break:break-all}
+.success h3{font:800 34px/1 var(--display);text-transform:uppercase;color:#fff}
+.success > p{margin-top:10px;font-size:14px;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:1020px){
+  .nav{position:absolute;top:68px;left:0;right:0;display:none;flex-direction:column;gap:0;background:#000;border-bottom:1px solid var(--line);padding:6px 20px 18px;margin:0}
+  .site-header.open .nav{display:flex}
+  .nav a{padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .burger{display:block}
+  .options{grid-template-columns:1fr}
+  .option{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .option .go{flex-basis:100%}
+  .option p{flex-basis:100%;max-width:none}
+  .booking-grid,.plans-grid{grid-template-columns:minmax(0,1fr)}
+  .summary,.enroll{position:static}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:15px}
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:88px 0 44px}
+  .facts{grid-template-columns:1fr;margin-top:40px}
+  .fact + .fact{border-left:0;border-top:1px solid var(--line)}
+  .band ul{justify-content:flex-start;font-size:13px;gap:6px 24px}
+  section.block{padding:60px 0}
+  .head{margin-bottom:28px}
+  .option{padding:24px 20px}
+  .map-box iframe{height:320px}
+  .map-info{padding:22px 20px}
+  .map-info .acts,.map-info .acts .btn{width:100%}
+  .sub-page{padding:88px 0 70px}
+  .panel{padding:20px 16px}
+  .slot-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+  .opt-price{font-size:14px}
+  .tabs{width:100%}
+  .tab{flex:1 1 33%;padding:14px 6px;font-size:12px;text-align:center}
+  th,td{padding:15px 14px}
+  td{font-size:15px}
+  td.num{font-size:18px}
+  .notes{grid-template-columns:1fr}
+  .enroll{padding:22px 18px}
+  .two{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:1fr}
+  .product-visual{height:116px}
+  .cart{padding:20px 16px}
+  .cart-row{flex-wrap:wrap}
+  .cart-prod{flex-basis:100%}
+  .cart-line{margin-left:auto}
+  .foot{flex-direction:column;align-items:flex-start}
+  .modal-panel{padding:24px 20px}
+  .wa-float{height:54px;padding:0 18px 0 14px;right:14px;bottom:14px}
+  .mobile-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#000;border:1px solid var(--lime)}
+  .mobile-bar[hidden]{display:none!important}
+  .mobile-bar span{display:block;font:600 10px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .mobile-bar strong{font:800 24px/1 var(--display);color:var(--lime)}
+  body.tiene-barra .wa-float{display:none}
+  body.tiene-barra .sub-page{padding-bottom:130px}
+}
+@media (max-width:380px){
+  .brand{width:128px}
+  .wa-float span{display:none}
+  .wa-float{width:56px;padding:0;justify-content:center}
+}
+@media (min-width:1400px){:root{--wrap:1240px}}
+img,svg,iframe,table{max-width:100%}
+.booking-steps,.plans-grid > *,.booking-grid > *{min-width:0}
+.table-box{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.btn-block{white-space:normal;text-align:center;line-height:1.25;padding-block:12px}
+.sum-rows strong,.m-list strong,.success-detail{overflow-wrap:anywhere}
+@media (min-width:640px) and (max-width:1020px){
+  .options{grid-template-columns:repeat(2,1fr)}
+  .options .option:last-child{grid-column:1 / -1}
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .panel-head{align-items:flex-start}
+  .mini-tarifas{max-width:none}
+  .success h3{font-size:28px}
+  .sim-banner{font-size:11px;letter-spacing:.08em}
+  .panel-table th,.panel-table td{padding:10px 10px;font-size:13px}
+}
+@media (max-width:420px){
+  .wrap{width:calc(100% - 24px)}
+  .head h2{font-size:clamp(28px,10vw,40px)}
+  .fact strong{font-size:20px}
+  .date-btn{flex-basis:60px}
+  .slot-grid{grid-template-columns:repeat(3,1fr)}
+  .modal{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="client-site"><!-- Logo vectorial -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="logo-shapes">
+      <text x="36" y="279" font-family="Archivo,'Arial Narrow',Arial,sans-serif" font-weight="800" font-size="215" fill="#FFFFFF" textLength="560" lengthAdjust="spacingAndGlyphs">OPEN</text>
+      <rect x="626" y="96" width="13" height="208" fill="#FFFFFF"/>
+      <text x="676" y="279" font-family="Archivo,'Arial Narrow',Arial,sans-serif" font-weight="800" font-size="215" fill="#C1E41A" textLength="594" lengthAdjust="spacingAndGlyphs">GIRON</text>
+    </g>
+  </defs>
+</svg>
+
+<div class="watermark" aria-hidden="true">
+  <svg viewBox="30 90 1246 220"><use href="#logo-shapes"/></svg>
+</div>
+
+<header class="site-header" id="header">
+  <div class="wrap bar">
+    <a class="admin-btn" href="#admin" aria-label="Abrir administración">Admin</a>
+    <a class="brand" href="#inicio" aria-label="OpenGiron, ir al inicio">
+      <svg viewBox="30 90 1246 220" role="img" aria-label="OpenGiron"><use href="#logo-shapes"/></svg>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#reservas">Reservas</a>
+      <a href="#planes">Planes</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <div class="view is-active" id="view-inicio">
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero-logo">
+          <svg viewBox="30 90 1246 220" role="img" aria-label="OpenGiron"><use href="#logo-shapes"/></svg>
+        </div>
+        <h1>Juega. Entrena. Equípate.</h1>
+
+        <div class="facts">
+          <div class="fact"><small>Horario</small><strong>6:00 a. m. – 11:00 p. m.</strong><span>Lunes a domingo</span></div>
+          <div class="fact"><small>Canchas desde</small><strong>$20.000</strong><span>Promo lunes a viernes, 10 a. m. a 2 p. m.</span></div>
+          <div class="fact"><small>Ubicación</small><strong>Vía Girón-Zapatoca</strong><span>Km 10 · Finca Los Laureles</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band" aria-label="Servicios">
+      <ul>
+        <li>Canchas sencillos</li>
+        <li>Canchas dobles</li>
+        <li>Clases personalizadas</li>
+        <li>Clases grupales</li>
+        <li>Paquetes de 8 y 12 clases</li>
+      </ul>
+    </div>
+
+    <section class="block" aria-label="Opciones">
+      <div class="wrap options">
+        <a class="option" href="#reservas">
+          <span class="idx">01</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M16 3v4M8 3v4M3 10h18M8 15h3"/></svg>
+          <h3>Reservas</h3>
+          
+          <span class="go">Reservar cancha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="option" href="#planes">
+          <span class="idx">02</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+          <h3>Planes de entrenamiento</h3>
+          
+          <span class="go">Ver planes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="option" href="#tienda">
+          <span class="idx">03</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13h-15z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <h3>Tienda de artículos</h3>
+          
+          <span class="go">Ver artículos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="ubicacion" style="padding-top:10px">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <span class="eyebrow">Cómo llegar</span>
+            <h2>Ubicación</h2>
+          </div>
+        </div>
+        <div class="map-box">
+          <iframe title="Mapa de OpenGiron" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=6.982985,-73.173401&amp;z=16&amp;output=embed"></iframe>
+          <div class="map-info">
+            <div>
+              <strong>Km 10 Vía Girón-Zapatoca</strong>
+              <p>Finca Los Laureles, Girón, Santander · Lunes a domingo, 6 a. m. a 11 p. m.</p>
+            </div>
+            <div class="acts">
+              <a class="btn btn-lime" target="_blank" rel="noopener" href="https://maps.app.goo.gl/c376cST2biU3HkHx5">Cómo llegar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RESERVAS -->
+  <div class="view" id="view-reservas">
+    <section class="sub-page">
+      <div class="wrap">
+        <a class="back-link" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Volver al inicio</a>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Reserva en línea</span>
+              <h2>Arma tu partido</h2>
+            </div>
+            <span class="pill"><i></i>Lunes a domingo · 6 a. m. a 11 p. m.</span>
+          </div>
+
+          <div class="booking-grid">
+            <div class="booking-steps">
+              <div class="bstep">
+                <div class="bstep-head"><span class="step-num">01</span><div><h3>Elige el día</h3><p>Reservas hasta con 14 días de anticipación</p></div></div>
+                <div class="date-strip" id="date-strip"></div>
+              </div>
+              <div class="bstep" id="paso-cancha">
+                <div class="bstep-head"><span class="step-num">02</span><div><h3>Elige tu cancha</h3></div></div>
+                <div class="opt-list" id="court-options"></div>
+              </div>
+              <div class="bstep" id="paso-tipo">
+                <div class="bstep-head"><span class="step-num">03</span><div><h3>Tipo de juego</h3></div></div>
+                <div class="opt-list" id="type-options"></div>
+                <div class="mini-tarifas">
+                  <table aria-label="Tarifas por hora">
+                    <thead><tr><th></th><th>Día</th><th>Noche</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Sencillos</th><td>$27.000</td><td>$35.000</td></tr>
+                      <tr><th scope="row">Dobles</th><td>$32.000</td><td>$40.000</td></tr>
+                      <tr><th scope="row">Horarios</th><td>6am-5pm</td><td>6pm-10pm</td></tr>
+                    </tbody>
+                  </table>
+                  <p>Promo lunes a viernes de 10 a. m. a 2 p. m.: $20.000.</p>
+                </div>
+              </div>
+              <div class="bstep" id="paso-hora">
+                <div class="bstep-head"><span class="step-num">04</span><div><h3>Elige la hora</h3><p>Cada reserva es de 1 hora</p></div></div>
+                <div class="slot-grid" id="slot-grid"></div>
+              </div>
+            </div>
+
+            <aside class="summary" aria-label="Resumen de la reserva">
+              <div class="sum-head"><span>Tu reserva</span></div>
+              <div class="sum-court">
+                <span class="swatch"></span>
+                <div><strong id="sum-cancha">Cancha 1</strong><small id="sum-tipo">Sencillos</small></div>
+              </div>
+              <div class="sum-rows">
+                <div><span>Fecha</span><strong id="sum-fecha">—</strong></div>
+                <div><span>Hora</span><strong id="sum-hora">Elige una hora</strong></div>
+                <div><span>Duración</span><strong>1 hora</strong></div>
+                <div><span>Tarifa</span><strong id="sum-tarifa">—</strong></div>
+              </div>
+              <div class="sum-total"><span>Total</span><strong id="sum-total">$0</strong></div>
+              <button class="btn btn-lime btn-block" id="btn-confirm" type="button" disabled>Confirmar reserva</button>
+              <p class="sum-note">Muestra tu código al llegar al club.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PLANES -->
+  <div class="view" id="view-planes">
+    <section class="sub-page">
+      <div class="wrap">
+        <a class="back-link" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Volver al inicio</a>
+        <div class="head">
+          <div>
+            <span class="eyebrow">Clases personalizadas y grupales</span>
+            <h2>Planes de entrenamiento</h2>
+          </div>
+          
+        </div>
+
+        <div class="plans-grid">
+          <div>
+            <div class="tabs" role="tablist" aria-label="Tipo de plan">
+              <button class="tab" role="tab" type="button" data-tab="una" aria-selected="true">1 clase</button>
+              <button class="tab" role="tab" type="button" data-tab="p8" aria-selected="false">Paquete 8 clases</button>
+              <button class="tab" role="tab" type="button" data-tab="p12" aria-selected="false">Paquete 12 clases</button>
+            </div>
+            <div class="table-box">
+              <table>
+                <thead><tr><th>Jugadores</th><th class="num">Valor día</th><th class="num">Valor noche</th></tr></thead>
+                <tbody id="class-body"></tbody>
+              </table>
+            </div>
+            <p class="sub-note" id="class-sub"></p>
+            <div class="notes">
+              <div class="note"><small>Incluye</small><p>El valor de la cancha.</p></div>
+              <div class="note"><small>No incluye</small><p>Caddie.</p></div>
+              <div class="note"><small>Duración</small><p>1 hora por clase en los paquetes.</p></div>
+            </div>
+            <div class="notes" style="grid-template-columns:1fr 1fr">
+              <div class="note"><small>Horario día</small><p>6 a. m. a 5 p. m.</p></div>
+              <div class="note"><small>Horario noche</small><p>6 p. m. a 11 p. m.</p></div>
+            </div>
+          </div>
+
+          <aside class="enroll" id="inscripcion">
+            <span class="eyebrow">Inscripción</span>
+            <h3>Inscríbete</h3>
+            <p>Elige tu plan, deja tus datos y te escribimos por WhatsApp para agendar tu primera clase.</p>
+            <form id="plan-form" novalidate>
+              <div class="field">
+                <label for="e-plan">Plan</label>
+                <select id="e-plan">
+                  <option value="una">1 clase</option>
+                  <option value="p8">Paquete de 8 clases</option>
+                  <option value="p12">Paquete de 12 clases</option>
+                </select>
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label for="e-jug">Jugadores</label>
+                  <select id="e-jug"></select>
+                </div>
+                <div class="field">
+                  <label for="e-hor">Horario</label>
+                  <select id="e-hor">
+                    <option value="0">Día (6 a. m. – 5 p. m.)</option>
+                    <option value="1">Noche (6 p. m. – 11 p. m.)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="e-nombre">Nombre completo</label>
+                <input id="e-nombre" type="text" autocomplete="name" placeholder="Tu nombre">
+              </div>
+              <div class="field">
+                <label for="e-tel">Teléfono</label>
+                <input id="e-tel" type="tel" autocomplete="tel" placeholder="Ej. 300 123 4567">
+              </div>
+              <div class="estimate"><span>Valor</span><strong id="e-precio">—</strong></div>
+              <p class="form-error" id="e-error" role="alert" hidden></p>
+              <button class="btn btn-lime btn-block" type="submit">Solicitar inscripción</button>
+              
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TIENDA -->
+  <div class="view" id="view-tienda">
+    <section class="sub-page">
+      <div class="wrap">
+        <a class="back-link" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Volver al inicio</a>
+        <div class="head">
+          <div>
+            <span class="eyebrow">Tienda de artículos</span>
+            <h2>Todo para entrar a la cancha</h2>
+          </div>
+          <p>Equipos y accesorios listos para recoger en el club. Agrega lo que necesites y haz tu pedido.</p>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+        <div class="cart" aria-labelledby="cart-title">
+          <div class="cart-head"><h3 id="cart-title">Tu carrito</h3><span id="cart-count">0 productos</span></div>
+          <div id="cart-body"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- PAGO (simulador) -->
+  <div class="view" id="view-pago">
+    <section class="sub-page"><div class="wrap narrow"><div class="panel" id="pago-body"></div></div></section>
+  </div>
+  <div class="view" id="view-exito">
+    <section class="sub-page"><div class="wrap narrow"><div class="panel success" id="exito-body"></div></div></section>
+  </div>
+  <div class="view" id="view-fallo">
+    <section class="sub-page"><div class="wrap narrow"><div class="panel success" id="fallo-body"></div></div></section>
+  </div>
+  <div class="view" id="view-panel">
+    <section class="sub-page"><div class="wrap"><div class="panel" id="panel-body"></div></div></section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#inicio" aria-label="OpenGiron">
+        <svg viewBox="30 90 1246 220" role="img" aria-label="OpenGiron"><use href="#logo-shapes"/></svg>
+      </a>
+      <ul>
+        <li><a href="#reservas">Reservas</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#" data-wa="Hola OpenGiron, quiero información.">WhatsApp</a></li>
+      </ul>
+    </div>
+    <p class="copy">© <span id="year"></span> OpenGiron</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" data-wa="Hola OpenGiron, quiero información." aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<div class="mobile-bar" id="mobile-bar" hidden>
+  <div><span>Total reserva</span><strong id="mb-total">$0</strong></div>
+  <button class="btn btn-lime btn-sm" id="mb-confirm" type="button">Confirmar reserva</button>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" tabindex="-1">
+    <button class="modal-close" type="button" data-close aria-label="Cerrar ventana">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var VERSION = 'opengiron-demo-v1';
+  var names = ['Ana Prueba', 'Luis Ejemplo', 'Marta Demo', 'Pedro Muestra', 'Clara Ficticia', 'Jorge Simulado', 'Lucía Falsa', 'Mateo Test', 'Elena Modelo', 'Tomás Piloto'];
+  var products = [
+    { name: 'Pelotas Wilson Championship x3', price: 32000 },
+    { name: 'Overgrip Tourna', price: 9500 },
+    { name: 'Gorra OpenGiron', price: 45000 },
+    { name: 'Camiseta OpenGiron', price: 75000 },
+    { name: 'Gatorade 500 ml', price: 6000 }
+  ];
+  var plans = [
+    ['1 clase · 1 jugador · Horario día', 80000], ['1 clase · 2 jugadores · Horario noche', 110000],
+    ['Paquete de 8 clases · 3 personas · Horario noche', 800000], ['Paquete de 12 clases · 4 personas · Horario día', 1200000],
+    ['Paquete de 8 clases · 1 a 2 personas · Horario día', 600000], ['1 clase · 3 jugadores · Horario día', 120000],
+    ['Paquete de 12 clases · 2 personas · Horario noche', 960000], ['Paquete de 8 clases · 4 personas · Horario día', 840000],
+    ['1 clase · 5 jugadores · Horario noche', 160000], ['Paquete de 12 clases · 6 personas · Horario día', 1560000]
+  ];
+  var methods = ['Efectivo', 'Nequi', 'Transferencia', 'Datáfono', 'Wompi (online)'];
+  var monthNames = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  var monthLetters = 'ABCDEFGHIJKL';
+  var storage = window.localStorage;
+
+  function read(key, fallback) {
+    try { var value = storage.getItem(key); return value ? JSON.parse(value) : fallback; }
+    catch (error) { return fallback; }
+  }
+  function write(key, value) { storage.setItem(key, JSON.stringify(value)); }
+  function ymd(date) {
+    return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+  }
+  function isoAt(date, hour) {
+    var value = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hour || 12);
+    return value.toISOString();
+  }
+  function code(date, sequence) {
+    var prefix = String(date.getFullYear()).slice(-2) + monthLetters[date.getMonth()];
+    sequence[prefix] = (sequence[prefix] || 0) + 1;
+    return prefix + sequence[prefix];
+  }
+  function seedDemoData(force) {
+    if (!force && storage.getItem('tp_demo_seed') === VERSION) return;
+    var orders = read('tp_pedidos', {}) || {};
+    var demoCodes = {};
+    Object.keys(orders).forEach(function (key) { if (orders[key] && orders[key].demo) demoCodes[key] = true; });
+    Object.keys(demoCodes).forEach(function (key) { delete orders[key]; });
+
+    var reservations = read('tp_reservas', {}) || {};
+    Object.keys(reservations).forEach(function (key) { if (demoCodes[reservations[key]]) delete reservations[key]; });
+    var admin = read('tp_admin', {}) || {};
+    admin.facturas = (admin.facturas || []).filter(function (invoice) { return !demoCodes[invoice.pedido]; });
+    admin.gastos = (admin.gastos || []).filter(function (expense) { return !expense.demo; });
+
+    var now = new Date(), year = now.getFullYear(), month = now.getMonth();
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var sequence = read('tp_seq', {}) || {};
+    var courtHours = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19];
+    var usedSlots = {};
+    Object.keys(reservations).forEach(function (key) { usedSlots[key] = true; });
+    function customer(index) { return names[index % names.length] + ' · 300' + String(1000000 + index * 731); }
+    function method(index) { return methods[index % methods.length]; }
+    function amount(hour, doubles, date) {
+      var weekday = date.getDay();
+      if (weekday >= 1 && weekday <= 5 && hour >= 10 && hour <= 13) return 20000;
+      if (hour <= 16) return doubles ? 32000 : 27000;
+      return doubles ? 40000 : 35000;
+    }
+    function addOrder(order) {
+      while (orders[order.codigo]) order.codigo += 'X';
+      orders[order.codigo] = order;
+    }
+
+    for (var i = 0; i < 20; i++) {
+      var isPaid = i < 12;
+      var paidSpan = Math.max(1, now.getDate() - 1);
+      var day = isPaid ? 1 + i % paidSpan : Math.max(1, Math.min(daysInMonth - 7, now.getDate() + 1)) + i - 12;
+      var date = new Date(year, month, day, 12);
+      var slotIndex = 0, hour, court, slotKey;
+      do {
+        hour = courtHours[(i + slotIndex) % courtHours.length];
+        court = (i + slotIndex) % 4 + 1;
+        slotKey = court + '|' + ymd(date) + '|' + hour;
+        slotIndex++;
+      } while (usedSlots[slotKey] && slotIndex < courtHours.length * 4);
+      usedSlots[slotKey] = true;
+      var doubles = i % 3 === 1;
+      var bookingCode = code(date, sequence);
+      var state = isPaid ? 'APPROVED' : 'PENDING';
+      var booking = {
+        demo: true, codigo: bookingCode, tipo: 'Reserva',
+        concepto: 'Cancha ' + court + ' · ' + (doubles ? 'Dobles' : 'Sencillos') + ' · ' + dayNames[date.getDay()] + ' ' + date.getDate() + ' ' + monthNames[month] + ' · ' + String(hour).padStart(2, '0') + ':00 – ' + String(hour + 1).padStart(2, '0') + ':00',
+        monto: amount(hour, doubles, date), estado: state, creado: isoAt(date, Math.max(6, hour - 1)),
+        slotKey: slotKey, cliente: customer(i)
+      };
+      if (isPaid) { booking.metodo = method(i); booking.pagadoEn = isoAt(date, hour); }
+      addOrder(booking);
+      if (ymd(date) >= ymd(now)) reservations[slotKey] = bookingCode;
+    }
+
+    for (var purchase = 0; purchase < 6; purchase++) {
+      var product = products[purchase % products.length];
+      var quantity = product.price < 10000 ? 2 : 1 + purchase % 2;
+      var purchaseDate = new Date(year, month, Math.min(daysInMonth, purchase * 2 + 2), 12);
+      var purchaseCode = 'TI-' + String(year).slice(-2) + monthLetters[month] + '-' + String(purchase + 1).padStart(2, '0');
+      addOrder({
+        demo: true, codigo: purchaseCode, tipo: 'Tienda',
+        concepto: quantity + ' x ' + product.name, monto: quantity * product.price,
+        estado: purchase === 5 ? 'PENDING' : 'APPROVED', creado: isoAt(purchaseDate, 17),
+        cliente: customer(purchase + 4), metodo: purchase === 5 ? '' : method(purchase + 2),
+        pagadoEn: purchase === 5 ? '' : isoAt(purchaseDate, 17)
+      });
+    }
+
+    plans.forEach(function (plan, index) {
+      var planDate = new Date(year, month, Math.min(daysInMonth, index + 1), 12);
+      var planCode = 'PL-' + String(year).slice(-2) + monthLetters[month] + '-' + String(index + 1).padStart(2, '0');
+      addOrder({
+        demo: true, codigo: planCode, tipo: 'Plan', concepto: plan[0], monto: plan[1],
+        estado: index < 8 ? 'APPROVED' : 'PENDING', creado: isoAt(planDate, 10),
+        cliente: customer(index + 2), metodo: index < 8 ? method(index + 1) : '',
+        pagadoEn: index < 8 ? isoAt(planDate, 10) : ''
+      });
+    });
+
+    write('tp_pedidos', orders);
+    write('tp_reservas', reservations);
+    write('tp_admin', admin);
+    write('tp_seq', sequence);
+    storage.setItem('tp_demo_seed', VERSION);
+  }
+
+  try {
+    window.tennisProSeedDemo = seedDemoData;
+    seedDemoData(false);
+  } catch (error) {
+    console.warn('No se pudieron cargar los datos de demostración.', error);
+  }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  var WA = '573116855575';
+  function waLink(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
+  function money(n) { return '$' + new Intl.NumberFormat('es-CO').format(n); }
+  function rand4() { return String(Math.floor(1000 + Math.random() * 9000)); }
+
+  $$('[data-wa]').forEach(function (a) {
+    a.href = waLink(a.getAttribute('data-wa'));
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+  $('#year').textContent = new Date().getFullYear();
+
+  var ICO_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>';
+  var ICO_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+
+  /* ---------- Datos ---------- */
+  var CANCHAS = [
+    { id: 1, nombre: 'Cancha 1' },
+    { id: 2, nombre: 'Cancha 2' },
+    { id: 3, nombre: 'Cancha 3' },
+    { id: 4, nombre: 'Cancha 4' }
+  ];
+  var TIPOS = {
+    sencillos: { nombre: 'Sencillos', dia: 27000, noche: 35000 },
+    dobles: { nombre: 'Dobles', dia: 32000, noche: 40000 }
+  };
+  var PROMO = 20000;
+  var DIAS = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
+  var MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+  var HORAS = [];
+  for (var hh = 6; hh <= 22; hh++) HORAS.push(hh);
+
+  var CLASES = {
+    una: {
+      nombre: '1 clase',
+      sub: 'Precio por 1 clase. Incluye el valor de la cancha. No incluye caddie.',
+      rows: [
+        ['1 jugador', 80000, 90000], ['2 jugadores', 100000, 110000], ['3 jugadores', 120000, 130000],
+        ['4 jugadores', 140000, 150000], ['5 jugadores', 160000, 170000], ['6 jugadores', 180000, 190000]
+      ]
+    },
+    p8: {
+      nombre: 'Paquete de 8 clases',
+      sub: 'Paquete de 8 clases de 1 hora cada una. Incluye el valor de la cancha. No incluye caddie.',
+      rows: [
+        ['1 a 2 personas', 600000, 680000], ['3 personas', 720000, 800000], ['4 personas', 840000, 920000],
+        ['5 personas', 960000, 1040000], ['6 personas', 1080000, 1160000]
+      ]
+    },
+    p12: {
+      nombre: 'Paquete de 12 clases',
+      sub: 'Paquete de 12 clases de 1 hora cada una. Incluye el valor de la cancha. No incluye caddie.',
+      rows: [
+        ['1 a 2 personas', 840000, 960000], ['3 personas', 1020000, 1140000], ['4 personas', 1200000, 1320000],
+        ['5 personas', 1380000, 1500000], ['6 personas', 1560000, 1680000]
+      ]
+    }
+  };
+
+  var PRODUCTOS = [
+    { id: 1, nombre: 'Pelotas Wilson Championship x3', categoria: 'Pelotas', precio: 32000, icono: 'balls', nota: 'Tubo x3' },
+    { id: 2, nombre: 'Overgrip Tourna', categoria: 'Accesorios', precio: 9500, icono: 'grip', nota: 'Unidad' },
+    { id: 3, nombre: 'Raqueta Babolat Boost', categoria: 'Equipos', precio: 480000, icono: 'racket', nota: 'Últimas unidades' },
+    { id: 4, nombre: 'Gorra OpenGiron', categoria: 'Ropa', precio: 45000, icono: 'cap', nota: 'Talla única' },
+    { id: 5, nombre: 'Camiseta OpenGiron', categoria: 'Ropa', precio: 75000, icono: 'shirt', nota: 'Tallas S – XL' },
+    { id: 6, nombre: 'Gatorade 500 ml', categoria: 'Consumibles', precio: 6000, icono: 'bottle', nota: 'Frío' }
+  ];
+  var ICONOS = {
+    balls: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M17 18c9 8 9 20 0 28M47 18c-9 8-9 20 0 28"/></svg>',
+    grip: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="10" width="20" height="44" rx="9"/><path d="M22 22h20M22 31h20M22 40h20M22 49h20"/><path d="M27 17h10"/></svg>',
+    racket: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="32" cy="21" rx="14" ry="17"/><path d="M28 9v24M32 8v26M36 9v24"/><path d="M32 38v17M28 55h8"/><path d="M27 37l5 4 5-4"/></svg>',
+    cap: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 38a19 19 0 0 1 38 0v3H13z"/><path d="M13 41c0 6 5 10 13 10h25"/><path d="M32 20v18"/><circle cx="32" cy="17" r="2"/></svg>',
+    shirt: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 11 11 19l6 11 7-4v27h16V26l7 4 6-11-13-8-4 4h-8z"/><path d="M27 15c0 3 2 5 5 5s5-2 5-5"/></svg>',
+    bottle: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 8h12v7l4 6v29a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V21l4-6z"/><path d="M22 30h20M26 8h12"/></svg>'
+  };
+
+  /* ---------- Utilidades de fecha ---------- */
+  function isoDe(d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+  function fechaDeISO(iso) { return new Date(iso + 'T12:00:00'); }
+  function hoyISO() { return isoDe(new Date()); }
+  function ahoraMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  function hhmm(h) { return (h < 10 ? '0' : '') + h + ':00'; }
+  function fmtFecha(iso) {
+    var d = fechaDeISO(iso);
+    var pre = iso === hoyISO() ? 'Hoy' : DIAS[d.getDay()].charAt(0) + DIAS[d.getDay()].slice(1).toLowerCase();
+    return pre + ', ' + d.getDate() + ' ' + MESES[d.getMonth()].toLowerCase();
+  }
+  var FECHAS = (function () {
+    var arr = [], base = new Date();
+    base.setHours(12, 0, 0, 0);
+    for (var i = 0; i < 14; i++) { var d = new Date(base); d.setDate(d.getDate() + i); arr.push(isoDe(d)); }
+    return arr;
+  })();
+
+  /* ---------- Tarifas ---------- */
+  function precio(h, tipo, iso) {
+    var dow = fechaDeISO(iso).getDay();
+    if (dow >= 1 && dow <= 5 && h >= 10 && h <= 13) return { p: PROMO, t: 'promo' };
+    if (h <= 16) return { p: TIPOS[tipo].dia, t: 'dia' };
+    if (h >= 18) return { p: TIPOS[tipo].noche, t: 'noche' };
+    return { p: null, t: 'consultar' };
+  }
+  function tarifaTxt(r) {
+    if (r.p === null) return 'A confirmar';
+    return (r.t === 'promo' ? 'Promo' : r.t === 'noche' ? 'Noche' : 'Día') + ' · ' + money(r.p);
+  }
+
+  /* ---------- Reservas ---------- */
+  var booking = { cancha: 1, tipo: 'sencillos', fecha: FECHAS[0], hora: null };
+  var reservadas = {};
+  try { reservadas = JSON.parse(localStorage.getItem('tp_reservas') || '{}') || {}; } catch (e) { reservadas = {}; }
+  function guardarReservas() { try { localStorage.setItem('tp_reservas', JSON.stringify(reservadas)); } catch (e) {} }
+  var LETRAS_MES = 'ABCDEFGHIJKL';
+  function codigoReserva(iso) {
+    var d = fechaDeISO(iso);
+    var pre = String(d.getFullYear()).slice(-2) + LETRAS_MES.charAt(d.getMonth());
+    var seq = {};
+    try { seq = JSON.parse(localStorage.getItem('tp_seq') || '{}') || {}; } catch (e) { seq = {}; }
+    seq[pre] = (seq[pre] || 0) + 1;
+    try { localStorage.setItem('tp_seq', JSON.stringify(seq)); } catch (e) {}
+    return pre + seq[pre];
+  }
+  function clave(h) { return booking.cancha + '|' + booking.fecha + '|' + h; }
+
+  function canchaActual() {
+    for (var i = 0; i < CANCHAS.length; i++) if (CANCHAS[i].id === booking.cancha) return CANCHAS[i];
+    return CANCHAS[0];
+  }
+  function estadoSlot(h) {
+    if (booking.fecha === hoyISO() && h * 60 < ahoraMin() + 30) return 'pasado';
+    if (reservadas[clave(h)]) return 'ocupado';
+    return 'libre';
+  }
+
+  function renderCourts() {
+    $('#court-options').innerHTML = CANCHAS.map(function (c) {
+      var a = c.id === booking.cancha;
+      return '<button class="opt' + (a ? ' is-active' : '') + '" type="button" data-cancha="' + c.id + '" aria-pressed="' + a + '">' +
+        '<span class="swatch"></span><span class="opt-main"><strong>' + c.nombre + '</strong></span></button>';
+    }).join('');
+  }
+  function renderTypes() {
+    $('#type-options').innerHTML = Object.keys(TIPOS).map(function (k) {
+      var t = TIPOS[k], a = k === booking.tipo;
+      return '<button class="opt' + (a ? ' is-active' : '') + '" type="button" data-tipo="' + k + '" aria-pressed="' + a + '">' +
+        '<span class="opt-main"><strong>' + t.nombre + '</strong></span></button>';
+    }).join('');
+  }
+  function renderDates() {
+    $('#date-strip').innerHTML = FECHAS.map(function (iso, i) {
+      var d = fechaDeISO(iso), a = iso === booking.fecha;
+      return '<button class="date-btn' + (a ? ' is-active' : '') + '" type="button" data-fecha="' + iso + '" aria-pressed="' + a + '">' +
+        '<span class="d-dow">' + (i === 0 ? 'hoy' : DIAS[d.getDay()]) + '</span><span class="d-num">' + d.getDate() + '</span><span class="d-mon">' + MESES[d.getMonth()] + '</span></button>';
+    }).join('');
+  }
+  function renderSlots() {
+    $('#slot-grid').innerHTML = HORAS.map(function (h) {
+      var est = estadoSlot(h), r = precio(h, booking.tipo, booking.fecha), sel = booking.hora === h;
+      var cls = 'slot' + (sel ? ' is-active' : '') + (est === 'ocupado' ? ' is-busy' : '') + '';
+      var title = est === 'ocupado' ? 'Horario ocupado' : est === 'pasado' ? 'Este horario ya pasó' : 'Reservar a las ' + hhmm(h);
+      return '<button class="' + cls + '" type="button" data-hora="' + h + '"' + (est !== 'libre' ? ' disabled' : '') + ' title="' + title + '" aria-pressed="' + sel + '">' +
+        '<span>' + hhmm(h) + '</span><small>' + (r.p === null ? 'Consultar' : money(r.p)) + '</small></button>';
+    }).join('');
+  }
+  function renderSummary() {
+    var c = canchaActual(), h = booking.hora;
+    $('#sum-cancha').textContent = c.nombre;
+    $('#sum-tipo').textContent = TIPOS[booking.tipo].nombre;
+    $('#sum-fecha').textContent = fmtFecha(booking.fecha);
+    $('#sum-hora').textContent = h === null ? 'Elige una hora' : hhmm(h) + ' – ' + hhmm(h + 1);
+    var r = h === null ? null : precio(h, booking.tipo, booking.fecha);
+    $('#sum-tarifa').textContent = r ? tarifaTxt(r) : '—';
+    $('#sum-total').textContent = r ? (r.p === null ? 'A confirmar' : money(r.p)) : '$0';
+    $('#btn-confirm').disabled = h === null;
+    syncBar();
+  }
+  function renderBooking() { renderDates(); renderCourts(); renderTypes(); renderSlots(); renderSummary(); }
+
+  function syncBar() {
+    var bar = $('#mobile-bar');
+    var show = document.body.dataset.view === 'reservas' && booking.hora !== null;
+    bar.hidden = !show;
+    document.body.classList.toggle('tiene-barra', show);
+    if (show) $('#mb-total').textContent = $('#sum-total').textContent;
+  }
+  function avanzar(id) {
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    setTimeout(function () { var s = $(id); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+  }
+
+  $('#date-strip').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fecha]'); if (!b || b.dataset.fecha === booking.fecha) return;
+    booking.fecha = b.dataset.fecha; booking.hora = null; renderBooking(); avanzar('#paso-cancha');
+  });
+  $('#court-options').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cancha]'); if (!b || +b.dataset.cancha === booking.cancha) return;
+    booking.cancha = +b.dataset.cancha; booking.hora = null; renderBooking(); avanzar('#paso-tipo');
+  });
+  $('#type-options').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tipo]'); if (!b || b.dataset.tipo === booking.tipo) return;
+    booking.tipo = b.dataset.tipo; renderBooking(); avanzar('#paso-hora');
+  });
+  $('#slot-grid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hora]'); if (!b || b.disabled) return;
+    booking.hora = +b.dataset.hora; renderSlots(); renderSummary();
+  });
+  $('#mb-confirm').addEventListener('click', function () { $('#btn-confirm').click(); });
+
+  $('#btn-confirm').addEventListener('click', function () {
+    if (booking.hora === null) return;
+    var c = canchaActual(), h = booking.hora;
+    var r = precio(h, booking.tipo, booking.fecha);
+    var code = codigoReserva(booking.fecha);
+    var fechaTxt = fmtFecha(booking.fecha), horaTxt = hhmm(h) + ' – ' + hhmm(h + 1);
+    var totalTxt = r.p === null ? 'A confirmar' : money(r.p);
+    var tipoNombre = TIPOS[booking.tipo].nombre;
+    var sk = clave(h);
+    reservadas[sk] = code;
+    guardarReservas();
+    renderSlots();
+    var msg = 'Hola OpenGiron, quiero confirmar mi reserva ' + code + ': ' + c.nombre + ', ' + tipoNombre.toLowerCase() + ', ' +
+      fechaTxt + ' de ' + horaTxt + '. Total: ' + totalTxt + '.';
+    booking.hora = null;
+    renderSummary();
+    ofrecerPago({
+      tipo: 'Reserva', titulo: 'Reserva registrada', codigo: code, monto: r.p, slotKey: sk,
+      concepto: c.nombre + ' · ' + tipoNombre + ' · ' + fechaTxt + ' · ' + horaTxt,
+      intro: r.p === null ? 'Este horario se confirma por WhatsApp.' : 'Paga en línea para asegurar tu cancha o confirma por WhatsApp. Muestra este código al llegar.',
+      detalle: '<strong>' + c.nombre + ' · ' + tipoNombre + '</strong><br>' + fechaTxt + ' · ' + horaTxt + '<br>Tarifa: ' + tarifaTxt(r) + '<br>Total: ' + totalTxt,
+      wa: msg
+    });
+  });
+
+  /* ---------- Planes ---------- */
+  var tabs = $$('.tab');
+  function showTab(k) {
+    var d = CLASES[k];
+    $('#class-body').innerHTML = d.rows.map(function (r) {
+      return '<tr><td>' + r[0] + '</td><td class="num">' + money(r[1]) + '</td><td class="num">' + money(r[2]) + '</td></tr>';
+    }).join('');
+    $('#class-sub').textContent = d.sub;
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === k)); });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { showTab(t.dataset.tab); $('#e-plan').value = t.dataset.tab; fillPlayers(); calcPlan(); }); });
+  showTab('una');
+
+  var ePlan = $('#e-plan'), eJug = $('#e-jug'), eHor = $('#e-hor');
+  function fillPlayers() {
+    var rows = CLASES[ePlan.value].rows, prev = eJug.selectedIndex;
+    eJug.innerHTML = rows.map(function (r, i) { return '<option value="' + i + '">' + r[0] + '</option>'; }).join('');
+    eJug.selectedIndex = Math.min(Math.max(prev, 0), rows.length - 1);
+  }
+  function calcPlan() {
+    var r = CLASES[ePlan.value].rows[+eJug.value];
+    var v = r[1 + +eHor.value];
+    $('#e-precio').textContent = money(v);
+    return { r: r, v: v };
+  }
+  ePlan.addEventListener('change', function () { showTab(ePlan.value); fillPlayers(); calcPlan(); });
+  eJug.addEventListener('change', calcPlan);
+  eHor.addEventListener('change', calcPlan);
+  fillPlayers(); calcPlan();
+
+  $('#plan-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('#e-error'); err.hidden = true;
+    var nombre = $('#e-nombre').value.trim(), tel = $('#e-tel').value.trim();
+    if (!nombre) { err.textContent = 'Escribe tu nombre.'; err.hidden = false; $('#e-nombre').focus(); return; }
+    if (tel.replace(/\D/g, '').length < 7) { err.textContent = 'Escribe un teléfono válido (mínimo 7 números).'; err.hidden = false; $('#e-tel').focus(); return; }
+    var c = calcPlan();
+    var plan = CLASES[ePlan.value].nombre, hor = eHor.value === '0' ? 'Día' : 'Noche';
+    var code = 'PL-' + rand4();
+    var msg = 'Hola OpenGiron, quiero inscribirme (' + code + '). Plan: ' + plan + ' · ' + c.r[0] + ' · Horario ' + hor.toLowerCase() + ' · Valor: ' + money(c.v) + '. Nombre: ' + nombre + '. Teléfono: ' + tel + '.';
+    ofrecerPago({
+      tipo: 'Plan', titulo: 'Solicitud lista', codigo: code, monto: c.v,
+      concepto: plan + ' · ' + c.r[0] + ' · Horario ' + hor.toLowerCase(),
+      cliente: nombre + ' · ' + tel,
+      intro: 'Gracias, ' + esc(nombre) + '. Paga en línea o envíala por WhatsApp para agendar tu primera clase.',
+      detalle: '<strong>' + plan + '</strong><br>' + c.r[0] + ' · Horario ' + hor.toLowerCase() + '<br>Valor: ' + money(c.v),
+      wa: msg
+    });
+  });
+
+  /* ---------- Tienda ---------- */
+  var cart = new Map();
+  function producto(id) { for (var i = 0; i < PRODUCTOS.length; i++) if (PRODUCTOS[i].id === id) return PRODUCTOS[i]; return null; }
+  function cartCount() { var n = 0; cart.forEach(function (q) { n += q; }); return n; }
+  function cartTotal() { var t = 0; cart.forEach(function (q, id) { t += producto(id).precio * q; }); return t; }
+
+  $('#products-grid').innerHTML = PRODUCTOS.map(function (p) {
+    return '<article class="product"><div class="product-visual">' + ICONOS[p.icono] + '</div>' +
+      '<span class="product-cat">' + p.categoria + '</span><h3>' + p.nombre + '</h3>' +
+      '<div class="product-foot"><div class="product-price"><strong>' + money(p.precio) + '</strong><span>' + p.nota + '</span></div>' +
+      '<button class="btn btn-lime btn-sm" type="button" data-add="' + p.id + '">Agregar</button></div></article>';
+  }).join('');
+
+  function renderCart() {
+    var n = cartCount();
+    $('#cart-count').textContent = n + (n === 1 ? ' producto' : ' productos');
+    var body = $('#cart-body');
+    if (!cart.size) { body.innerHTML = ''; return; }
+    var rows = '';
+    cart.forEach(function (q, id) {
+      var p = producto(id);
+      rows += '<div class="cart-row"><div class="cart-prod"><strong>' + p.nombre + '</strong><span>' + money(p.precio) + ' c/u · ' + p.nota + '</span></div>' +
+        '<div class="qty"><button type="button" data-dec="' + id + '" aria-label="Quitar una unidad">−</button><span>' + q + '</span><button type="button" data-inc="' + id + '" aria-label="Agregar una unidad">+</button></div>' +
+        '<strong class="cart-line">' + money(p.precio * q) + '</strong>' +
+        '<button class="cart-remove" type="button" data-remove="' + id + '">Quitar</button></div>';
+    });
+    body.innerHTML = rows + '<div class="cart-foot"><div class="cart-total"><span>Total</span><strong>' + money(cartTotal()) + '</strong></div>' +
+      '<button class="btn btn-lime" type="button" id="btn-checkout">Hacer pedido</button></div>';
+  }
+  $('#products-grid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-add]'); if (!b) return;
+    var id = +b.dataset.add;
+    cart.set(id, (cart.get(id) || 0) + 1);
+    renderCart();
+    toast(producto(id).nombre + ' agregado al carrito');
+  });
+  $('#cart-body').addEventListener('click', function (e) {
+    var t;
+    if ((t = e.target.closest('[data-inc]'))) { cart.set(+t.dataset.inc, cart.get(+t.dataset.inc) + 1); renderCart(); return; }
+    if ((t = e.target.closest('[data-dec]'))) { var id = +t.dataset.dec, q = cart.get(id) - 1; if (q > 0) cart.set(id, q); else cart.delete(id); renderCart(); return; }
+    if ((t = e.target.closest('[data-remove]'))) { cart.delete(+t.dataset.remove); renderCart(); return; }
+    if (e.target.closest('#btn-checkout') && cart.size) openCheckout();
+  });
+
+  function openCheckout() {
+    var rows = '';
+    cart.forEach(function (q, id) { var p = producto(id); rows += '<div><span>' + q + ' × ' + p.nombre + '</span><strong>' + money(p.precio * q) + '</strong></div>'; });
+    var total = cartTotal();
+    openModal(
+      '<span class="m-eyebrow">Tienda de artículos</span><h3 id="modal-title">Tu pedido</h3>' +
+      '<p>Recoges tu pedido en el club.</p>' +
+      '<div class="m-list">' + rows + '<div class="m-total"><span>Total</span><b>' + money(total) + '</b></div></div>' +
+      '<form id="shop-form" novalidate>' +
+        '<div class="field"><label for="s-nombre">Nombre completo</label><input id="s-nombre" type="text" autocomplete="name" placeholder="Tu nombre"></div>' +
+        '<div class="field"><label for="s-tel">Teléfono</label><input id="s-tel" type="tel" autocomplete="tel" placeholder="Ej. 300 123 4567"></div>' +
+        '<p class="form-error" id="s-error" role="alert" hidden></p>' +
+        '<button class="btn btn-lime btn-block" type="submit">Confirmar pedido</button>' +
+        '<p class="form-note">Separamos tus productos por 24 horas.</p></form>',
+      function (panel) {
+        $('#shop-form', panel).addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var err = $('#s-error', panel); err.hidden = true;
+          var nombre = $('#s-nombre', panel).value.trim(), tel = $('#s-tel', panel).value.trim();
+          if (!nombre) { err.textContent = 'Escribe tu nombre.'; err.hidden = false; $('#s-nombre', panel).focus(); return; }
+          if (tel.replace(/\D/g, '').length < 7) { err.textContent = 'Escribe un teléfono válido (mínimo 7 números).'; err.hidden = false; $('#s-tel', panel).focus(); return; }
+          var code = 'TI-' + rand4(), lines = '', txt = '';
+          cart.forEach(function (q, id) { var p = producto(id); lines += q + ' × ' + p.nombre + '<br>'; txt += q + ' x ' + p.nombre + '; '; });
+          var msg = 'Hola OpenGiron, quiero hacer un pedido (' + code + '): ' + txt + 'Total: ' + money(total) + '. Nombre: ' + nombre + '. Teléfono: ' + tel + '.';
+          cart.clear(); renderCart();
+          ofrecerPago({
+            tipo: 'Tienda', titulo: 'Pedido listo', codigo: code, monto: total,
+            concepto: txt.replace(/; $/, ''),
+            cliente: nombre + ' · ' + tel,
+            intro: 'Gracias, ' + esc(nombre) + '. Paga en línea o escríbenos por WhatsApp; recoges tu compra en el club.',
+            detalle: lines + '<strong>Total: ' + money(total) + '</strong>',
+            wa: msg
+          });
+        });
+      }
+    );
+  }
+
+  /* ---------- Modal y toast ---------- */
+  var lastFocus = null, toastTimer = null;
+  function openModal(html, onReady) {
+    var m = $('#modal'), panel = $('.modal-panel', m);
+    $('#toast').classList.remove('show');
+    $('#modal-body').innerHTML = html;
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    lastFocus = document.activeElement;
+    panel.scrollTop = 0;
+    if (onReady) onReady(panel);
+    var target = panel.querySelector('input, a.btn, button:not(.modal-close)') || panel;
+    setTimeout(function () { target.focus(); }, 30);
+  }
+  function closeModal() {
+    var m = $('#modal'); if (!m.classList.contains('open')) return;
+    m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $('#modal').addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    var m = $('#modal'); if (!m.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === 'Tab') {
+      var f = $$('a[href], button:not([disabled]), input, select, textarea', m).filter(function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  function toast(msg) {
+    var el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- Pagos (simulador de pasarela, datos ficticios) ---------- */
+  var PUBLIC_KEY = 'pub_test_FICTICIA_tennispro';
+  var INTEGRITY_SECRET = 'test_integrity_FICTICIO'; // En producción vive SOLO en tu servidor
+  var ICO_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var ESTADOS = { PENDING: 'Pendiente', APPROVED: 'Aprobado', DECLINED: 'Rechazado', VOIDED: 'Cancelado', ERROR: 'Error' };
+  var pedidos = {}, wlog = [];
+  try { pedidos = JSON.parse(localStorage.getItem('tp_pedidos') || '{}') || {}; } catch (e) { pedidos = {}; }
+  try { wlog = JSON.parse(localStorage.getItem('tp_webhooks') || '[]') || []; } catch (e) { wlog = []; }
+
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function guardarPedidos() {
+    try { localStorage.setItem('tp_pedidos', JSON.stringify(pedidos)); localStorage.setItem('tp_webhooks', JSON.stringify(wlog)); } catch (e) {}
+  }
+  function actual() { try { return localStorage.getItem('tp_actual'); } catch (e) { return null; } }
+
+  function sha256hex(txt) {
+    if (window.crypto && crypto.subtle && window.TextEncoder) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)).then(function (b) {
+        return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    return Promise.resolve('firma-no-disponible-sin-https');
+  }
+  // Genera el link de pago con el formato del checkout web de Wompi (llaves ficticias)
+  function generarLink(p) {
+    var cents = p.monto * 100;
+    return sha256hex(p.codigo + cents + 'COP' + INTEGRITY_SECRET).then(function (sig) {
+      return 'https://checkout.wompi.co/p/?public-key=' + PUBLIC_KEY + '&currency=COP&amount-in-cents=' + cents +
+        '&reference=' + encodeURIComponent(p.codigo) +
+        '&redirect-url=' + encodeURIComponent(location.href.split('#')[0] + '#pago-exitoso') +
+        '&signature:integrity=' + sig;
+    });
+  }
+
+  function ofrecerPago(p) {
+    pedidos[p.codigo] = { codigo: p.codigo, tipo: p.tipo, concepto: p.concepto, monto: p.monto, estado: 'PENDING',
+      creado: new Date().toISOString(), cliente: p.cliente || '', slotKey: p.slotKey || null, wa: p.wa };
+    guardarPedidos();
+    var btnPagar = p.monto ? '<button class="btn btn-lime btn-block" type="button" data-pagar="' + p.codigo + '">Pagar ' + money(p.monto) + '</button>' : '';
+    openModal(
+      '<div class="success"><div class="success-icon">' + ICO_CHECK + '</div>' +
+      '<h3 id="modal-title">' + p.titulo + '</h3>' +
+      (p.intro ? '<p>' + p.intro + '</p>' : '') +
+      '<div class="code-pill">' + p.codigo + '</div>' +
+      '<div class="success-detail">' + p.detalle + '</div>' +
+      btnPagar +
+      '<a class="btn btn-line btn-block" target="_blank" rel="noopener" href="' + waLink(p.wa) + '">' + ICO_WA + 'Escribir por WhatsApp</a>' +
+      '<button class="btn btn-line btn-block" type="button" data-close>Cerrar</button></div>'
+    );
+  }
+
+  function iniciarPago(codigo) {
+    var p = pedidos[codigo]; if (!p) return;
+    try { localStorage.setItem('tp_actual', codigo); } catch (e) {}
+    generarLink(p).then(function (link) {
+      p.link = link; guardarPedidos();
+      closeModal();
+      if (location.hash === '#pago') route(); else location.hash = 'pago';
+    });
+  }
+  $('#modal').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pagar]'); if (b) iniciarPago(b.dataset.pagar);
+  });
+
+  // "Webhook": la pasarela avisa a tu sistema y el pedido se actualiza solo
+  function armarEvento(p, estado) {
+    return {
+      event: 'transaction.updated', environment: 'test', sent_at: new Date().toISOString(),
+      data: { transaction: { id: 'SIM-' + Date.now().toString(36).toUpperCase(), status: estado, reference: p.codigo,
+        amount_in_cents: p.monto * 100, currency: 'COP', payment_method_type: 'CARD' } }
+    };
+  }
+  function recibirWebhook(evt) {
+    var t = evt.data.transaction, p = pedidos[t.reference];
+    wlog.unshift(evt); wlog = wlog.slice(0, 15);
+    if (p && p.estado !== 'APPROVED') {
+      p.estado = t.status; p.txId = t.id; p.actualizado = evt.sent_at;
+      if (t.status !== 'APPROVED' && p.slotKey && reservadas[p.slotKey] === p.codigo) {
+        delete reservadas[p.slotKey]; guardarReservas(); renderSlots();
+      }
+    }
+    guardarPedidos();
+  }
+
+  function filaRes(k, v) { return '<div><span>' + k + '</span><strong>' + v + '</strong></div>'; }
+  function renderPago() {
+    var p = pedidos[actual()], box = $('#pago-body');
+    if (!p || !p.monto) {
+      box.innerHTML = '<div class="panel-head"><h2>No hay un pago pendiente</h2></div><a class="btn btn-lime" href="#inicio">Volver al inicio</a>';
+      return;
+    }
+    box.innerHTML =
+      '<div class="sim-banner">Simulador de pasarela de pagos · Datos ficticios · No se realiza ningún cobro</div>' +
+      '<div class="panel-head"><div><span class="eyebrow">Pago en línea</span><h2>Pagar ' + money(p.monto) + '</h2></div></div>' +
+      '<div class="sum-rows">' + filaRes('Referencia', esc(p.codigo)) + filaRes('Concepto', esc(p.concepto)) + filaRes('Valor', money(p.monto) + ' COP') + '</div>' +
+      '<div class="linkbox"><b>Link de pago generado</b>' + esc(p.link || '') + '</div>' +
+      '<p class="sub-note" id="pago-estado">Elige el resultado que quieres simular:</p>' +
+      '<div class="stack">' +
+        '<button class="btn btn-lime btn-block" type="button" data-resultado="APPROVED">Simular pago aprobado</button>' +
+        '<button class="btn btn-line btn-block" type="button" data-resultado="DECLINED">Simular pago rechazado</button>' +
+        '<button class="btn btn-line btn-block" type="button" data-resultado="VOIDED">Cancelar pago</button>' +
+      '</div>';
+  }
+  $('#pago-body').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-resultado]'); if (!b) return;
+    var p = pedidos[actual()]; if (!p) return;
+    $$('button', $('#pago-body')).forEach(function (x) { x.disabled = true; });
+    $('#pago-estado').textContent = 'Procesando pago…';
+    var estado = b.dataset.resultado;
+    setTimeout(function () {
+      recibirWebhook(armarEvento(p, estado));
+      location.hash = estado === 'APPROVED' ? 'pago-exitoso' : 'pago-fallido';
+    }, 900);
+  });
+
+  function renderResultado(name) {
+    var p = pedidos[actual()];
+    var ok = name === 'pago-exitoso', box = $(ok ? '#exito-body' : '#fallo-body');
+    if (!p) { box.innerHTML = '<h3>No hay información de pago</h3><a class="btn btn-lime" href="#inicio">Volver al inicio</a>'; return; }
+    if (ok && p.estado !== 'APPROVED') {
+      box.innerHTML = '<h3>Pago pendiente</h3><p>Aún no recibimos la confirmación de tu pago.</p><a class="btn btn-lime btn-block" href="#pago">Ir a pagar</a>';
+      return;
+    }
+    var detalle = '<strong>' + esc(p.concepto) + '</strong><br>Referencia: ' + esc(p.codigo) + '<br>Valor: ' + money(p.monto) +
+      (p.txId ? '<br>Transacción: ' + esc(p.txId) : '') + '<br>Estado: ' + (ESTADOS[p.estado] || p.estado);
+    var wa = '<a class="btn btn-line btn-block" target="_blank" rel="noopener" href="' + waLink('Hola OpenGiron, mi referencia es ' + p.codigo + '.') + '">' + ICO_WA + 'Escribir por WhatsApp</a>';
+    if (ok) {
+      box.innerHTML = '<div class="success-icon">' + ICO_CHECK + '</div><h3>Pago exitoso</h3>' +
+        '<p>Recibimos la confirmación automática de tu pago. No necesitas hacer nada más.</p>' +
+        '<div class="code-pill">' + esc(p.codigo) + '</div><div class="success-detail">' + detalle + '</div>' +
+        '<a class="btn btn-lime btn-block" href="#inicio">Volver al inicio</a>' + wa;
+    } else {
+      box.innerHTML = '<div class="success-icon" style="background:var(--danger)">' + ICO_X + '</div><h3>Pago no completado</h3>' +
+        '<p>El pago no se realizó. Puedes intentarlo de nuevo o escribirnos por WhatsApp.</p>' +
+        '<div class="success-detail">' + detalle + '</div>' +
+        '<button class="btn btn-lime btn-block" type="button" data-reintentar="' + esc(p.codigo) + '">Intentar de nuevo</button>' + wa;
+    }
+  }
+  $('#fallo-body').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-reintentar]'); if (!b) return;
+    var p = pedidos[b.dataset.reintentar]; if (!p) return;
+    p.estado = 'PENDING';
+    if (p.slotKey && !reservadas[p.slotKey]) { reservadas[p.slotKey] = p.codigo; guardarReservas(); renderSlots(); }
+    guardarPedidos();
+    iniciarPago(p.codigo);
+  });
+
+  function renderPanel() {
+    var lista = Object.keys(pedidos).map(function (k) { return pedidos[k]; }).sort(function (a, b) { return a.creado < b.creado ? 1 : -1; });
+    var filas = lista.map(function (p) {
+      var cls = p.estado === 'APPROVED' ? 'ok' : (p.estado === 'PENDING' ? '' : 'bad');
+      return '<tr><td>' + esc(p.codigo) + '</td><td>' + esc(p.tipo) + '</td><td>' + esc(p.concepto) + (p.cliente ? '<br><small style="color:var(--muted)">' + esc(p.cliente) + '</small>' : '') +
+        '</td><td class="num">' + (p.monto ? money(p.monto) : '—') + '</td><td><span class="status ' + cls + '">' + (ESTADOS[p.estado] || p.estado) + '</span></td></tr>';
+    }).join('');
+    var logs = wlog.map(function (ev) { return '<pre>' + esc(JSON.stringify(ev, null, 1)) + '</pre>'; }).join('');
+    $('#panel-body').innerHTML =
+      '<div class="panel-head"><div><span class="eyebrow">Demostración</span><h2>Panel del club</h2></div><span class="pill"><i></i>Datos ficticios</span></div>' +
+      '<p class="sub-note" style="margin:-10px 0 18px">Aquí llegan las confirmaciones automáticas (webhook) de la pasarela: los pedidos cambian de estado sin revisión manual.</p>' +
+      '<div class="table-box table-scroll"><table class="panel-table"><thead><tr><th>Código</th><th>Tipo</th><th>Detalle</th><th class="num">Valor</th><th>Estado</th></tr></thead><tbody>' +
+      (filas || '<tr><td colspan="5" style="color:var(--muted)">Aún no hay pedidos.</td></tr>') + '</tbody></table></div>' +
+      '<h3 style="margin:28px 0 0;font:800 20px/1 var(--display);text-transform:uppercase;color:#fff">Webhooks recibidos</h3>' +
+      '<div class="log">' + (logs || '<p class="sub-note">Sin eventos todavía.</p>') + '</div>' +
+      '<div class="stack"><button class="btn btn-line" type="button" data-borrar>Borrar datos de prueba</button></div>';
+  }
+  $('#panel-body').addEventListener('click', function (e) {
+    if (!e.target.closest('[data-borrar]')) return;
+    pedidos = {}; wlog = []; reservadas = {};
+    try { ['tp_pedidos', 'tp_webhooks', 'tp_reservas', 'tp_seq', 'tp_actual'].forEach(function (k) { localStorage.removeItem(k); }); } catch (err) {}
+    renderSlots(); renderPanel();
+  });
+
+  function renderVista(name) {
+    if (name === 'pago') renderPago();
+    else if (name === 'pago-exitoso' || name === 'pago-fallido') renderResultado(name);
+    else if (name === 'panel') renderPanel();
+  }
+
+  /* ---------- Menú y vistas ---------- */
+  var header = $('#header'), burger = $('#burger');
+  burger.addEventListener('click', function () {
+    var open = header.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+
+  var VIEWS = { inicio: 'view-inicio', reservas: 'view-reservas', planes: 'view-planes', tienda: 'view-tienda', 'pago': 'view-pago', 'pago-exitoso': 'view-exito', 'pago-fallido': 'view-fallo', 'panel': 'view-panel' };
+  function showView(name, anchor) {
+    if (!VIEWS[name]) name = 'inicio';
+    document.body.dataset.view = name;
+    $$('.view').forEach(function (v) { v.classList.toggle('is-active', v.id === VIEWS[name]); });
+    $$('#nav a').forEach(function (a) {
+      var h = a.getAttribute('href').slice(1);
+      a.classList.toggle('is-active', h === name || (h === 'ubicacion' && anchor === '#ubicacion'));
+    });
+    header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+    renderVista(name);
+    syncBar();
+    if (anchor && $(anchor)) { $(anchor).scrollIntoView({ behavior: 'instant', block: 'start' }); return; }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function route() {
+    var h = location.hash.slice(1);
+    if (h === 'admin') return;
+    if (h === 'ubicacion') { showView('inicio', '#ubicacion'); return; }
+    showView(VIEWS[h] ? h : 'inicio');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    var h = a.getAttribute('href').slice(1);
+    if (h !== 'ubicacion' && !VIEWS[h]) return;
+    e.preventDefault();
+    if (location.hash === '#' + h) route(); else location.hash = h;
+  });
+  window.addEventListener('hashchange', route);
+
+  renderBooking();
+  renderCart();
+  route();
+})();
+</script>
+</div><style>
+  #admin-frame { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; border: 0; background: #000; }
+</style>
+<iframe id="admin-frame" title="Administración de OpenGiron" hidden></iframe>
+<template id="admin-template"><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenGiron · Administración</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;--ink:#0A0A0A;--panel:#111;--line:#2A2A2A;--white:#fff;--text:#E6E6E6;--muted:#9C9C9C;
+  --lime:#C1E41A;--danger:#ff7a7a;--warn:#ffcf5c;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--text);font:400 15px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.modal-open{overflow:hidden}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+::selection{background:var(--lime);color:#000}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:2px solid transparent;border-radius:4px;font:700 12px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;transition:background .15s,color .15s,border-color .15s;text-align:center}
+.btn-lime{background:var(--lime);color:#000}
+.btn-lime:hover:not(:disabled){background:#fff}
+.btn-line{border-color:#555;color:#fff;background:transparent}
+.btn-line:hover:not(:disabled){border-color:#fff}
+.btn-danger{border-color:var(--danger);color:var(--danger);background:transparent}
+.btn-danger:hover{background:var(--danger);color:#000}
+.btn-sm{min-height:32px;padding:0 11px;font-size:11px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Layout */
+#app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:#000;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px}
+.logo{font:800 22px/1 var(--display);letter-spacing:.02em;color:#fff;text-transform:uppercase;padding:4px 10px 18px}
+.logo b{color:var(--lime)}
+.logo small{display:block;margin-top:6px;font:600 10px/1 var(--display);letter-spacing:.24em;color:var(--muted)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:11px 12px;background:transparent;border:0;border-left:3px solid transparent;text-align:left;font:700 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#bdbdbd}
+nav button:hover{color:#fff;background:#0d0d0d}
+nav button.on{color:#fff;border-left-color:var(--lime);background:#111}
+.badge{min-width:20px;padding:3px 6px;background:var(--lime);color:#000;font:800 10px/1 var(--display);text-align:center;border-radius:10px}
+.side-foot{margin-top:auto;display:grid;gap:8px;padding-top:18px}
+main{padding:28px clamp(16px,3vw,40px) 60px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.eyebrow{display:block;font:600 11px/1 var(--display);letter-spacing:.26em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.top h2{font:800 clamp(30px,4vw,46px)/1 var(--display);text-transform:uppercase;color:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Tarjetas */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--ink);border:1px solid var(--line);padding:18px}
+.kpi small{display:block;font:600 10px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.kpi strong{display:block;font:800 28px/1 var(--display);color:#fff;overflow-wrap:anywhere}
+.kpi span{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.kpi.lime strong{color:var(--lime)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--ink);border:1px solid var(--line);padding:20px;min-width:0}
+.card h3{font:800 16px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:#fff;margin-bottom:16px}
+.card h3 small{font:500 12px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:8px}
+.empty{padding:18px 0;color:var(--muted);font-size:14px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-left:3px solid var(--warn);background:#0d0d0d;font-size:13.5px;margin-bottom:8px}
+.alert.ok{border-left-color:var(--lime)}
+
+/* Tablas */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);background:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 14px;text-align:left;font-size:13.5px;vertical-align:middle}
+th{font:600 10.5px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--lime);border-bottom:2px solid var(--lime);background:#000;white-space:nowrap}
+td{border-bottom:1px solid var(--line);color:#fff}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#141414}
+td.num,th.num{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:12px}
+td .row-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.status{display:inline-block;padding:4px 9px;border:1px solid #666;color:#ccc;font:700 10px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.status.ok{border-color:var(--lime);color:var(--lime)}
+.status.warn{border-color:var(--warn);color:var(--warn)}
+.status.bad{border-color:var(--danger);color:var(--danger)}
+
+/* Filtros y formularios */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);flex-wrap:wrap}
+.seg button{padding:10px 14px;background:transparent;border:0;border-right:1px solid var(--line);font:700 11px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:#cfcfcf}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--lime);color:#000}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field label{font:600 10.5px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{height:44px;padding:0 12px;background:#000;border:1px solid #444;border-radius:4px;color:#fff;color-scheme:dark;width:100%}
+.field input:focus,.field select:focus{border-color:var(--lime);outline:none}
+.filters input,.filters select{height:40px;padding:0 10px;background:#000;border:1px solid #444;border-radius:4px;color:#fff;color-scheme:dark}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:center;margin:4px 0 14px;font-size:14px;color:#ddd}
+.check input{width:18px;height:18px;accent-color:#C1E41A}
+.err{margin:0 0 12px;padding:10px 12px;border:1px solid var(--danger);color:#ffb3b3;font-size:13px}
+
+/* Gráficas */
+.bars{display:flex;align-items:flex-end;gap:4px;height:190px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.bar{flex:1 1 0;min-width:0;height:100%;position:relative;display:flex;align-items:flex-end}
+.bar i{display:block;width:100%;background:var(--lime);min-height:2px;transition:background .15s}
+.bar:hover i{background:#fff}
+.bar span{position:absolute;left:-4px;right:-4px;bottom:-22px;text-align:center;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.hb{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.hb > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ddd}
+.hb > div{height:10px;background:#1b1b1b}
+.hb i{display:block;height:100%;background:var(--lime)}
+.hb b{font:700 13px/1 var(--display);color:#fff;white-space:nowrap}
+
+/* Ocupación */
+.occ{border-collapse:separate;border-spacing:3px;min-width:760px}
+.occ th{border:0;background:transparent;padding:4px 0;text-align:center;color:var(--muted);font-size:10px;letter-spacing:.04em}
+.occ th.row{text-align:left;padding-right:10px;color:#fff;letter-spacing:.08em}
+.occ td{padding:0;border:0}
+.cell{display:block;width:100%;height:34px;border:1px solid #333;background:transparent;border-radius:2px}
+.cell:hover{border-color:var(--lime)}
+.cell.paid{background:var(--lime);border-color:var(--lime)}
+.cell.pend{background:repeating-linear-gradient(45deg,#4a4a1a,#4a4a1a 4px,#2b2b10 4px,#2b2b10 8px);border-color:var(--warn)}
+.cell.past{opacity:.45}
+.occ-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.occ-leg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px;border:1px solid #333}
+.month-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.month-weekday{padding:9px 4px;text-align:center;font:700 11px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.month-day{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:102px;padding:10px;background:#080808;border:1px solid var(--line);border-radius:3px;text-align:left}
+.month-day:hover{border-color:#777;background:#111}
+.month-day.today{border-color:var(--lime)}
+.month-day.empty{visibility:hidden}
+.month-day-number{font:800 16px/1 var(--display);color:#fff}
+.month-day-count{font-size:11px;color:var(--muted)}
+.month-day-status{display:flex;gap:4px;flex-wrap:wrap}
+.month-status{padding:3px 5px;border:1px solid #555;font:700 9px/1 var(--display);color:#ccc}
+.month-status.paid{border-color:var(--lime);color:var(--lime)}
+.month-status.pending{border-color:var(--warn);color:var(--warn)}
+.month-summary{margin:0 0 14px;color:var(--muted);font-size:13px}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+.modal.open{visibility:visible;opacity:1}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.85)}
+.modal-panel{position:relative;width:min(560px,100%);max-height:92vh;overflow-y:auto;padding:28px;background:#0A0A0A;border:1px solid #444;border-top:3px solid var(--lime)}
+.modal-panel.wide{width:min(760px,100%)}
+.modal-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:16px}
+.modal-x:hover{color:#fff}
+.modal-panel h3{font:800 28px/1 var(--display);text-transform:uppercase;color:#fff;margin-bottom:6px}
+.modal-panel .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.kv{display:grid;gap:8px;margin:14px 0}
+.kv > div{display:flex;justify-content:space-between;gap:14px;font-size:14px;color:var(--muted)}
+.kv strong{color:#fff;font-weight:500;text-align:right;overflow-wrap:anywhere}
+.m-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.m-acts .btn{flex:1 1 140px}
+.toast{position:fixed;left:50%;bottom:22px;z-index:120;max-width:min(440px,calc(100% - 32px));padding:12px 18px;background:var(--lime);color:#000;font-weight:600;font-size:14px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Factura (impresión) */
+.invoice{background:#fff;color:#111;padding:26px;font:400 13px/1.5 var(--body)}
+.invoice h4{font:800 22px/1 var(--display);text-transform:uppercase;margin-bottom:4px}
+.invoice .ih{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:14px;margin-bottom:14px}
+.invoice .num{text-align:right}
+.invoice .num strong{display:block;font:800 20px/1 var(--display)}
+.invoice table{margin:14px 0}
+.invoice th{background:#eee;color:#111;border-bottom:1px solid #bbb;padding:8px 10px}
+.invoice td{color:#111;border-bottom:1px solid #ddd;padding:8px 10px}
+.invoice tbody tr:hover td{background:transparent}
+.invoice .tot{margin-left:auto;width:min(260px,100%)}
+.invoice .tot div{display:flex;justify-content:space-between;padding:4px 0}
+.invoice .tot .g{border-top:2px solid #111;font:800 17px/1 var(--display);padding-top:8px;margin-top:4px}
+.invoice .nota{margin-top:18px;padding-top:10px;border-top:1px dashed #999;font-size:11.5px;color:#555}
+.invoice .anulada{color:#c00;font:800 18px/1 var(--display);margin-bottom:8px}
+
+@media (max-width:900px){
+  #app{grid-template-columns:minmax(0,1fr)}
+  aside{position:sticky;top:0;z-index:30;height:auto;flex-direction:row;align-items:center;gap:6px;padding:8px 10px;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line)}
+  .logo{padding:0 8px 0 4px;white-space:nowrap}
+  .logo small{display:none}
+  nav{flex-direction:row;gap:2px}
+  nav button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:12px 10px}
+  nav button.on{border-bottom-color:var(--lime)}
+  .side-foot{margin:0 0 0 auto;padding:0;display:flex}
+  main{padding-top:20px}
+}
+@media (max-width:560px){
+  .two{grid-template-columns:1fr}
+  .modal-panel{padding:22px 16px}
+  th,td{padding:10px}
+  .hb{grid-template-columns:minmax(70px,38%) 1fr auto}
+  .month-calendar{gap:2px}
+  .month-weekday{padding:7px 1px;font-size:0;letter-spacing:0}
+  .month-weekday::after{content:attr(data-short);font-size:10px}
+  .month-day{min-height:52px;padding:4px 1px;align-items:center;gap:4px}
+  .month-day-number{font-size:12px}
+  .month-day-count{display:none}
+  .month-day-status{gap:2px}
+  .month-status{width:5px;height:5px;padding:0;border-radius:50%;font-size:0}
+  .month-status.paid{background:var(--lime)}
+  .month-status.pending{background:var(--warn)}
+}
+@media print{
+  body *{visibility:hidden!important}
+  .invoice,.invoice *{visibility:visible!important}
+  .modal,.modal-panel{position:static!important;background:#fff!important;border:0!important;padding:0!important;max-height:none!important;overflow:visible!important}
+  .invoice{position:absolute;left:0;top:0;width:100%;padding:0}
+}
+#btn-volver-clientes{position:fixed;left:14px;bottom:14px;z-index:45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <aside>
+    <div class="logo">Open<b>Giron</b><small>Administración</small></div>
+    <nav id="nav" aria-label="Secciones"></nav>
+    <div class="side-foot">
+      <a class="btn btn-line btn-sm" href="#" id="btn-volver-clientes">Volver al sitio de clientes</a>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-panel" id="modal-panel" tabindex="-1">
+    <button class="modal-x" type="button" data-close aria-label="Cerrar">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file-import" accept="application/json" hidden>
+
+<script>
+(function () {
+'use strict';
+const $ = (s, c) => (c || document).querySelector(s);
+const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const money = n => '$' + new Intl.NumberFormat('es-CO').format(Math.round(n || 0));
+const pad = (n, l) => String(n).padStart(l || 2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const hoy = () => ymd(new Date());
+const fd = iso => new Date(iso + 'T12:00:00');
+const dia = iso => iso ? ymd(new Date(iso)) : '';
+const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fmtF = iso => { const d = fd(iso); return DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + MESES[d.getMonth()]; };
+const fmtFH = iso => { const d = new Date(iso); return d.getDate() + ' ' + MESES[d.getMonth()] + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const sum = (a, k) => a.reduce((s, x) => s + (+(k ? x[k] : x.monto) || 0), 0);
+const hh = h => pad(h) + ':00';
+
+/* ---------- Datos del negocio (mismos de la página) ---------- */
+const PRODUCTOS = [
+  { id: 1, nombre: 'Pelotas Wilson Championship x3', precio: 32000 },
+  { id: 2, nombre: 'Overgrip Tourna', precio: 9500 },
+  { id: 3, nombre: 'Raqueta Babolat Boost', precio: 480000 },
+  { id: 4, nombre: 'Gorra OpenGiron', precio: 45000 },
+  { id: 5, nombre: 'Camiseta OpenGiron', precio: 75000 },
+  { id: 6, nombre: 'Gatorade 500 ml', precio: 6000 }
+];
+const CANCHAS = [1, 2, 3, 4];
+const HORAS = []; for (let h = 6; h <= 22; h++) HORAS.push(h);
+const TIPOS = { sencillos: { n: 'Sencillos', dia: 27000, noche: 35000 }, dobles: { n: 'Dobles', dia: 32000, noche: 40000 } };
+const PROMO = 20000;
+const LETRAS = 'ABCDEFGHIJKL';
+const METODOS = ['Efectivo', 'Transferencia', 'Nequi', 'Daviplata', 'Datáfono', 'Otro'];
+const ESTADOS = { PENDING: ['Por cobrar', 'warn'], APPROVED: ['Pagado', 'ok'], DECLINED: ['Rechazado', 'bad'], VOIDED: ['Cancelado', 'bad'], ERROR: ['Error', 'bad'] };
+const CATS_GASTO = ['Arriendo', 'Nómina', 'Servicios', 'Mantenimiento', 'Insumos', 'Otros'];
+
+function precio(h, tipo, iso) {
+  const dow = fd(iso).getDay();
+  if (dow >= 1 && dow <= 5 && h >= 10 && h <= 13) return PROMO;
+  if (h <= 16) return TIPOS[tipo].dia;
+  if (h >= 18) return TIPOS[tipo].noche;
+  return null;
+}
+
+/* ---------- Almacenamiento ---------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let ped = {}, res = {}, adm = {}, wlog = [];
+function cargar() {
+  ped = LS.get('tp_pedidos', {}) || {};
+  res = LS.get('tp_reservas', {}) || {};
+  wlog = LS.get('tp_webhooks', []) || [];
+  const a = LS.get('tp_admin', {}) || {};
+  adm = Object.assign({ facturas: [], gastos: [], entradas: {} }, a);
+  adm.config = Object.assign({ negocio: 'OpenGiron', nit: '901.234.567-8', dir: 'Km 10 Vía Girón-Zapatoca, Finca Los Laureles, Girón', tel: '311 685 5575', iva: 0, consec: 1 }, a.config || {});
+}
+function guardar() { LS.set('tp_pedidos', ped); LS.set('tp_reservas', res); LS.set('tp_admin', adm); }
+
+/* ---------- Consultas ---------- */
+const lista = () => Object.keys(ped).map(k => ped[k]);
+const pagado = p => p.estado === 'APPROVED';
+const fechaPago = p => p.pagadoEn || p.actualizado || p.creado || '';
+const diaPago = p => dia(fechaPago(p));
+const met = p => p.metodo || (pagado(p) ? 'Wompi (online)' : '');
+const cancelado = p => ['VOIDED', 'DECLINED', 'ERROR'].includes(p.estado);
+function rinfo(p) {
+  if (p.tipo !== 'Reserva' || !p.slotKey) return null;
+  const a = p.slotKey.split('|');
+  return { cancha: +a[0], fecha: a[1], hora: +a[2], juego: /dobles/i.test(p.concepto || '') ? 'Dobles' : 'Sencillos' };
+}
+function ocupadas() {
+  const m = {};
+  lista().forEach(p => { const r = rinfo(p); if (r && !cancelado(p)) m[p.slotKey] = p; });
+  return m;
+}
+const reservasDe = iso => lista().filter(p => { const r = rinfo(p); return r && r.fecha === iso && !cancelado(p); });
+function unidades(p) {
+  const out = [];
+  if (p.tipo !== 'Tienda') return out;
+  (p.concepto || '').split(/;\s*/).filter(Boolean).forEach(s => {
+    const m = s.match(/^(\d+)\s*[x×]\s*(.+)$/i);
+    if (m) out.push({ n: m[2].trim(), c: +m[1] });
+  });
+  return out;
+}
+function vendidos() {
+  const v = {};
+  lista().filter(pagado).forEach(p => unidades(p).forEach(u => { v[u.n] = (v[u.n] || 0) + u.c; }));
+  return v;
+}
+const stockDe = (pr, v) => (adm.entradas[pr.id] != null ? adm.entradas[pr.id] : 150) - (v[pr.nombre] || 0);
+function itemsDe(p) {
+  const out = unidades(p).map(u => { const pr = PRODUCTOS.find(x => x.nombre === u.n); return { d: u.n, c: u.c, u: pr ? pr.precio : 0 }; });
+  if (out.length && out.every(i => i.u) && out.reduce((s, i) => s + i.c * i.u, 0) === p.monto) return out;
+  return [{ d: p.concepto || p.tipo, c: 1, u: p.monto }];
+}
+function ultimosDias(n) {
+  const out = [], b = new Date(); b.setHours(12, 0, 0, 0);
+  for (let i = n - 1; i >= 0; i--) { const d = new Date(b); d.setDate(b.getDate() - i); out.push(ymd(d)); }
+  return out;
+}
+function nextCode(iso, seq) {
+  const d = fd(iso), pre = String(d.getFullYear()).slice(-2) + LETRAS.charAt(d.getMonth());
+  seq[pre] = (seq[pre] || 0) + 1;
+  return pre + seq[pre];
+}
+function codigoReserva(iso) {
+  const seq = LS.get('tp_seq', {}) || {};
+  const c = nextCode(iso, seq);
+  LS.set('tp_seq', seq);
+  return c;
+}
+function codigoUnico(pre) {
+  let c; do { c = pre + '-' + (1000 + Math.floor(Math.random() * 9000)); } while (ped[c]);
+  return c;
+}
+
+/* ---------- Gráficas ---------- */
+function barras(items, cada) {
+  const max = Math.max(1, ...items.map(i => i.v));
+  cada = cada || 1;
+  return '<div class="bars">' + items.map((i, k) =>
+    '<div class="bar" title="' + esc(i.t || i.l) + '"><i style="height:' + (i.v / max * 100) + '%"></i><span>' + (k % cada === 0 ? esc(i.l) : '') + '</span></div>').join('') + '</div>';
+}
+function hbarras(items, fmt) {
+  if (!items.length) return '<p class="empty">Sin datos todavía.</p>';
+  const max = Math.max(1, ...items.map(i => i.v));
+  return items.map(i => '<div class="hb"><span title="' + esc(i.l) + '">' + esc(i.l) + '</span><div><i style="width:' + (i.v / max * 100) + '%"></i></div><b>' + (fmt ? fmt(i.v) : i.v) + '</b></div>').join('');
+}
+const estadoTag = p => { const e = ESTADOS[p.estado] || [p.estado, '']; return '<span class="status ' + e[1] + '">' + e[0] + '</span>'; };
+
+/* ---------- Estado de interfaz ---------- */
+const SECCIONES = [['resumen', 'Resumen'], ['reservas', 'Reservas'], ['cobros', 'Cobros'], ['facturas', 'Facturación'], ['clases', 'Clases'], ['tienda', 'Tienda'], ['clientes', 'Clientes'], ['caja', 'Caja y gastos'], ['stats', 'Estadísticas'], ['config', 'Configuración']];
+const ui = { sec: 'resumen', fecha: hoy(), fCobros: 'PENDING', rango: 30, mes: hoy().slice(0, 7), mesReservas: hoy().slice(0, 7), modoReservas: 'dia' };
+
+function pendientesFacturar() { return lista().filter(p => pagado(p) && !p.factura); }
+
+/* ---------- Vistas ---------- */
+function cab(eye, tit, acts) {
+  return '<div class="top"><div><span class="eyebrow">' + eye + '</span><h2>' + tit + '</h2></div><div class="acts">' + (acts || '') + '</div></div>';
+}
+
+function vResumen() {
+  const h = hoy(), mes = h.slice(0, 7), P = lista(), pag = P.filter(pagado);
+  const ingHoy = sum(pag.filter(p => diaPago(p) === h));
+  const ingMes = sum(pag.filter(p => diaPago(p).slice(0, 7) === mes));
+  const pend = P.filter(p => p.estado === 'PENDING');
+  const gMes = sum(adm.gastos.filter(g => g.fecha.slice(0, 7) === mes), 'monto');
+  const rHoy = reservasDe(h), occ = Math.round(rHoy.length / (CANCHAS.length * HORAS.length) * 100);
+  const facMes = adm.facturas.filter(f => f.estado === 'EMITIDA' && dia(f.fecha).slice(0, 7) === mes).length;
+  const dias = ultimosDias(14);
+  const porDia = d => sum(pag.filter(p => diaPago(p) === d));
+  const items = dias.map(d => ({ l: fd(d).getDate(), v: porDia(d), t: fmtF(d) + ': ' + money(porDia(d)) }));
+  const v = vendidos(), bajos = PRODUCTOS.filter(p => stockDe(p, v) <= 5);
+  const alertas = [];
+  const pendHoy = rHoy.filter(p => p.estado === 'PENDING');
+  if (pendHoy.length) alertas.push('<div class="alert"><span>Hay <strong>' + pendHoy.length + '</strong> reserva(s) de hoy por cobrar.</span></div>');
+  if (pend.length) alertas.push('<div class="alert"><span><strong>' + pend.length + '</strong> pedido(s) por cobrar por <strong>' + money(sum(pend)) + '</strong>.</span></div>');
+  if (pendientesFacturar().length) alertas.push('<div class="alert"><span><strong>' + pendientesFacturar().length + '</strong> pago(s) sin factura.</span></div>');
+  if (bajos.length) alertas.push('<div class="alert"><span>Stock bajo: ' + bajos.map(p => esc(p.nombre)).join(', ') + '.</span></div>');
+  if (!alertas.length) alertas.push('<div class="alert ok"><span>Todo al día.</span></div>');
+  const prox = rHoy.map(p => ({ p, r: rinfo(p) })).sort((a, b) => a.r.hora - b.r.hora);
+  return cab('Panel', 'Resumen', '<button class="btn btn-lime" data-act="nuevaReserva">+ Nueva reserva</button><button class="btn btn-line" data-act="nuevaVenta">+ Nueva venta</button>') +
+    '<div class="kpis">' +
+    '<div class="kpi lime"><small>Ingresos hoy</small><strong>' + money(ingHoy) + '</strong><span>Pagos registrados hoy</span></div>' +
+    '<div class="kpi"><small>Ingresos del mes</small><strong>' + money(ingMes) + '</strong><span>Gastos: ' + money(gMes) + '</span></div>' +
+    '<div class="kpi"><small>Utilidad del mes</small><strong>' + money(ingMes - gMes) + '</strong><span>Ingresos − gastos</span></div>' +
+    '<div class="kpi"><small>Por cobrar</small><strong>' + money(sum(pend)) + '</strong><span>' + pend.length + ' pedido(s)</span></div>' +
+    '<div class="kpi"><small>Reservas hoy</small><strong>' + rHoy.length + '</strong><span>Ocupación ' + occ + '%</span></div>' +
+    '<div class="kpi"><small>Facturas del mes</small><strong>' + facMes + '</strong><span>' + pendientesFacturar().length + ' pagos sin facturar</span></div>' +
+    '</div>' +
+    '<div class="grid2"><div class="card"><h3>Ingresos · últimos 14 días</h3>' + barras(items) + '</div>' +
+    '<div class="card"><h3>Alertas</h3>' + alertas.join('') + '</div></div>' +
+    '<div class="card"><h3>Reservas de hoy <small>' + fmtF(h) + '</small></h3>' +
+    (prox.length ? '<div class="tw"><table><thead><tr><th>Hora</th><th>Cancha</th><th>Juego</th><th>Cliente</th><th class="num">Valor</th><th>Estado</th></tr></thead><tbody>' +
+      prox.map(({ p, r }) => '<tr><td>' + hh(r.hora) + '</td><td>Cancha ' + r.cancha + '</td><td>' + r.juego + '</td><td>' + esc(p.cliente || '—') + '</td><td class="num">' + money(p.monto) + '</td><td>' + estadoTag(p) + '</td></tr>').join('') +
+      '</tbody></table></div>' : '<p class="empty">No hay reservas para hoy.</p>') + '</div>';
+}
+
+function vCalendarioMes() {
+  const [year, month] = ui.mesReservas.split('-').map(Number);
+  const first = new Date(year, month - 1, 1);
+  const days = new Date(year, month, 0).getDate();
+  const offset = (first.getDay() + 6) % 7;
+  const monthOrders = lista().filter(p => { const r = rinfo(p); return r && r.fecha.slice(0, 7) === ui.mesReservas && !cancelado(p); });
+  const paid = monthOrders.filter(pagado).length, pending = monthOrders.filter(p => p.estado === 'PENDING').length;
+  const cells = [['Lun', 'L'], ['Mar', 'M'], ['Mié', 'X'], ['Jue', 'J'], ['Vie', 'V'], ['Sáb', 'S'], ['Dom', 'D']].map(d => '<div class="month-weekday" data-short="' + d[1] + '">' + d[0] + '</div>');
+  for (let i = 0; i < offset; i++) cells.push('<div class="month-day empty" aria-hidden="true"></div>');
+  for (let day = 1; day <= days; day++) {
+    const date = new Date(year, month - 1, day), iso = ymd(date), bookings = reservasDe(iso);
+    const dayPaid = bookings.filter(pagado).length, dayPending = bookings.filter(p => p.estado === 'PENDING').length;
+    const classes = 'month-day' + (iso === hoy() ? ' today' : '');
+    cells.push('<button class="' + classes + '" type="button" data-act="mesDia" data-id="' + iso + '" aria-label="' + fmtF(iso) + ', ' + bookings.length + ' reservas, ' + dayPaid + ' pagadas y ' + dayPending + ' por cobrar">' +
+      '<span class="month-day-number">' + day + '</span><span class="month-day-count">' + bookings.length + ' reserva(s)</span>' +
+      '<span class="month-day-status">' + (dayPaid ? '<span class="month-status paid">Pagadas ' + dayPaid + '</span>' : '') +
+      (dayPending ? '<span class="month-status pending">Pend. ' + dayPending + '</span>' : '') + '</span></button>');
+  }
+  while (cells.length % 7) cells.push('<div class="month-day empty" aria-hidden="true"></div>');
+  return cab('Operación', 'Reservas', '<button class="btn btn-lime" data-act="nuevaReserva">+ Nueva reserva</button>') +
+    '<div class="filters"><div class="seg"><button class="on" data-act="modoReserva" data-id="mes">Mes</button><button data-act="modoReserva" data-id="dia">Día</button></div>' +
+    '<button class="btn btn-line btn-sm" data-act="mesNav" data-id="-1">← Mes anterior</button>' +
+    '<input type="month" data-ui="mesReservas" value="' + ui.mesReservas + '" aria-label="Mes">' +
+    '<button class="btn btn-line btn-sm" data-act="mesNav" data-id="1">Mes siguiente →</button>' +
+    '<button class="btn btn-line btn-sm" data-act="mesHoy">Este mes</button></div>' +
+    '<div class="card"><h3>Calendario mensual · ' + MESES[month - 1].toUpperCase() + ' ' + year + '</h3>' +
+    '<p class="month-summary">' + monthOrders.length + ' reservas · ' + paid + ' pagadas · ' + pending + ' por cobrar</p>' +
+    '<div class="month-calendar">' + cells.join('') + '</div>' +
+    '<div class="occ-leg"><span><i style="background:var(--lime)"></i>Pagada</span><span><i style="background:#4a4a1a"></i>Por cobrar</span><span>Selecciona un día para abrir su agenda.</span></div></div>';
+}
+
+function vReservas() {
+  if (ui.modoReservas === 'mes') return vCalendarioMes();
+  const f = ui.fecha, oc = ocupadas(), ahora = new Date(), esHoy = f === hoy();
+  let head = '<tr><th></th>' + HORAS.map(h => '<th>' + pad(h) + '</th>').join('') + '</tr>';
+  let body = CANCHAS.map(c => '<tr><th class="row">Cancha ' + c + '</th>' + HORAS.map(h => {
+    const k = c + '|' + f + '|' + h, p = oc[k];
+    const cls = p ? (pagado(p) ? 'paid' : 'pend') : '';
+    const pasado = esHoy && h < ahora.getHours() ? ' past' : '';
+    return '<td><button class="cell ' + cls + pasado + '" data-act="celda" data-id="' + k + '" title="' + (p ? esc(p.codigo + ' · ' + (ESTADOS[p.estado] || [p.estado])[0]) : 'Libre ' + hh(h)) + '" aria-label="Cancha ' + c + ' ' + hh(h) + '"></button></td>';
+  }).join('') + '</tr>').join('');
+  const rs = reservasDe(f).map(p => ({ p, r: rinfo(p) })).sort((a, b) => a.r.hora - b.r.hora || a.r.cancha - b.r.cancha);
+  return cab('Operación', 'Reservas', '<button class="btn btn-lime" data-act="nuevaReserva">+ Nueva reserva</button>') +
+    '<div class="filters"><div class="seg"><button class="on" data-act="modoReserva" data-id="dia">Día</button><button data-act="modoReserva" data-id="mes">Mes</button></div>' +
+    '<button class="btn btn-line btn-sm" data-act="dia" data-id="-1">← Día anterior</button>' +
+    '<input type="date" data-ui="fecha" value="' + f + '" aria-label="Fecha">' +
+    '<button class="btn btn-line btn-sm" data-act="dia" data-id="1">Día siguiente →</button>' +
+    '<button class="btn btn-line btn-sm" data-act="dia" data-id="0">Hoy</button></div>' +
+    '<div class="card" style="margin-bottom:14px"><h3>Ocupación · ' + fmtF(f) + ' <small>' + rs.length + ' de ' + CANCHAS.length * HORAS.length + ' horarios</small></h3>' +
+    '<div class="tw" style="border:0;background:transparent"><table class="occ"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="occ-leg"><span><i></i>Libre</span><span><i style="background:var(--lime)"></i>Pagada</span><span><i style="background:#4a4a1a"></i>Por cobrar</span><span>Toca un horario libre para reservar o uno ocupado para ver el detalle.</span></div></div>' +
+    '<div class="card"><h3>Reservas del día</h3>' + (rs.length ? '<div class="tw"><table><thead><tr><th>Código</th><th>Hora</th><th>Cancha</th><th>Juego</th><th>Cliente</th><th class="num">Valor</th><th>Estado</th><th></th></tr></thead><tbody>' +
+      rs.map(({ p, r }) => '<tr><td>' + esc(p.codigo) + '</td><td>' + hh(r.hora) + '</td><td>Cancha ' + r.cancha + '</td><td>' + r.juego + '</td><td>' + esc(p.cliente || '—') + '</td><td class="num">' + money(p.monto) + '</td><td>' + estadoTag(p) + '</td><td>' + accionesPed(p) + '</td></tr>').join('') +
+      '</tbody></table></div>' : '<p class="empty">No hay reservas este día.</p>') + '</div>';
+}
+
+function accionesPed(p) {
+  let a = '';
+  if (p.estado === 'PENDING' && p.monto) a += '<button class="btn btn-lime btn-sm" data-act="cobrar" data-id="' + esc(p.codigo) + '">Cobrar</button>';
+  if (pagado(p) && !p.factura) a += '<button class="btn btn-line btn-sm" data-act="facturar" data-id="' + esc(p.codigo) + '">Facturar</button>';
+  if (pagado(p) && p.factura) a += '<button class="btn btn-line btn-sm" data-act="verFactura" data-id="' + esc(p.factura) + '">' + esc(p.factura) + '</button>';
+  if (p.estado === 'PENDING' || pagado(p)) a += '<button class="btn btn-danger btn-sm" data-act="cancelar" data-id="' + esc(p.codigo) + '">Cancelar</button>';
+  return '<div class="row-acts">' + a + '</div>';
+}
+
+function vCobros() {
+  const f = ui.fCobros, P = lista().sort((a, b) => (a.creado < b.creado ? 1 : -1));
+  const filtro = p => f === 'PENDING' ? p.estado === 'PENDING' : f === 'APPROVED' ? pagado(p) : (cancelado(p));
+  const L = P.filter(filtro);
+  const cnt = k => P.filter(p => k === 'PENDING' ? p.estado === 'PENDING' : k === 'APPROVED' ? pagado(p) : cancelado(p)).length;
+  const porMet = {}; P.filter(pagado).forEach(p => { porMet[met(p)] = (porMet[met(p)] || 0) + p.monto; });
+  return cab('Dinero', 'Cobros', '<button class="btn btn-lime" data-act="nuevaVenta">+ Nueva venta</button>') +
+    '<div class="filters"><div class="seg">' +
+    [['PENDING', 'Por cobrar'], ['APPROVED', 'Pagados'], ['X', 'Rechazados / cancelados']].map(x => '<button class="' + (f === x[0] ? 'on' : '') + '" data-act="fCobros" data-id="' + x[0] + '">' + x[1] + ' (' + cnt(x[0]) + ')</button>').join('') + '</div></div>' +
+    (L.length ? '<div class="tw"><table><thead><tr><th>Código</th><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Cliente</th><th>Método</th><th class="num">Valor</th><th>Estado</th><th></th></tr></thead><tbody>' +
+      L.slice(0, 150).map(p => '<tr><td>' + esc(p.codigo) + '</td><td>' + fmtFH(p.creado) + '</td><td>' + esc(p.tipo) + '</td><td>' + esc(p.concepto) + '</td><td>' + esc(p.cliente || '—') + '</td><td>' + esc(met(p) || '—') + '</td><td class="num">' + (p.monto ? money(p.monto) : '—') + '</td><td>' + estadoTag(p) + '</td><td>' + accionesPed(p) + '</td></tr>').join('') +
+      '</tbody></table></div>' + (L.length > 150 ? '<p class="empty">Mostrando 150 de ' + L.length + '.</p>' : '') : '<p class="empty">No hay pedidos en esta lista.</p>') +
+    '<div class="grid2" style="margin-top:14px"><div class="card"><h3>Cobrado por método</h3>' + hbarras(Object.keys(porMet).map(k => ({ l: k, v: porMet[k] })).sort((a, b) => b.v - a.v), money) + '</div>' +
+    '<div class="card"><h3>Confirmaciones automáticas <small>webhooks de la pasarela</small></h3>' +
+    (wlog.length ? wlog.slice(0, 6).map(e => '<div class="hb" style="grid-template-columns:1fr auto auto"><span>' + esc(e.data.transaction.reference) + ' · ' + esc(e.data.transaction.id) + '</span><b>' + esc(e.data.transaction.status) + '</b><span>' + fmtFH(e.sent_at) + '</span></div>').join('') : '<p class="empty">Aún no se han recibido pagos en línea.</p>') + '</div></div>';
+}
+
+function vFacturas() {
+  const F = adm.facturas, pf = pendientesFacturar();
+  return cab('Contabilidad', 'Facturación', '<button class="btn btn-lime" data-act="nuevaFactura">+ Nueva factura</button>') +
+    (pf.length ? '<div class="alert"><span><strong>' + pf.length + '</strong> pago(s) por <strong>' + money(sum(pf)) + '</strong> aún sin factura.</span></div>' : '') +
+    '<div class="kpis"><div class="kpi"><small>Facturas emitidas</small><strong>' + F.filter(f => f.estado === 'EMITIDA').length + '</strong></div>' +
+    '<div class="kpi lime"><small>Total facturado</small><strong>' + money(sum(F.filter(f => f.estado === 'EMITIDA'), 'total')) + '</strong></div>' +
+    '<div class="kpi"><small>IVA incluido</small><strong>' + money(sum(F.filter(f => f.estado === 'EMITIDA'), 'iva')) + '</strong></div>' +
+    '<div class="kpi"><small>Anuladas</small><strong>' + F.filter(f => f.estado === 'ANULADA').length + '</strong></div></div>' +
+    (F.length ? '<div class="tw"><table><thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Pedido</th><th class="num">Total</th><th>Estado</th><th></th></tr></thead><tbody>' +
+      F.slice(0, 200).map(f => '<tr><td>' + esc(f.numero) + '</td><td>' + fmtFH(f.fecha) + '</td><td>' + esc(f.cliente.nombre) + '<small>' + esc(f.cliente.doc || '') + '</small></td><td>' + esc(f.pedido) + '</td><td class="num">' + money(f.total) + '</td><td><span class="status ' + (f.estado === 'EMITIDA' ? 'ok' : 'bad') + '">' + (f.estado === 'EMITIDA' ? 'Emitida' : 'Anulada') + '</span></td><td><div class="row-acts"><button class="btn btn-line btn-sm" data-act="verFactura" data-id="' + esc(f.numero) + '">Ver / imprimir</button>' +
+        (f.estado === 'EMITIDA' ? '<button class="btn btn-danger btn-sm" data-act="anularFactura" data-id="' + esc(f.numero) + '">Anular</button>' : '') + '</div></td></tr>').join('') +
+      '</tbody></table></div>' : '<p class="empty">Aún no hay facturas.</p>') +
+    '<p class="sub-note" style="margin-top:12px;color:var(--muted);font-size:12.5px">Documentos internos de demostración. No sustituyen la factura electrónica ante la DIAN.</p>';
+}
+
+function vClases() {
+  const P = lista().filter(p => p.tipo === 'Plan').sort((a, b) => (a.creado < b.creado ? 1 : -1));
+  const pag = P.filter(pagado);
+  return cab('Entrenamiento', 'Clases y planes') +
+    '<div class="kpis"><div class="kpi"><small>Inscripciones</small><strong>' + P.length + '</strong></div>' +
+    '<div class="kpi lime"><small>Ingresos por clases</small><strong>' + money(sum(pag)) + '</strong></div>' +
+    '<div class="kpi"><small>Por cobrar</small><strong>' + money(sum(P.filter(p => p.estado === 'PENDING'))) + '</strong></div>' +
+    '<div class="kpi"><small>Paquetes vendidos</small><strong>' + pag.filter(p => /paquete/i.test(p.concepto)).length + '</strong></div></div>' +
+    (P.length ? '<div class="tw"><table><thead><tr><th>Código</th><th>Fecha</th><th>Plan</th><th>Alumno</th><th class="num">Valor</th><th>Estado</th><th></th></tr></thead><tbody>' +
+      P.slice(0, 150).map(p => '<tr><td>' + esc(p.codigo) + '</td><td>' + fmtFH(p.creado) + '</td><td>' + esc(p.concepto) + '</td><td>' + esc(p.cliente || '—') + '</td><td class="num">' + money(p.monto) + '</td><td>' + estadoTag(p) + '</td><td>' + accionesPed(p) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="empty">Aún no hay inscripciones.</p>');
+}
+
+function vTienda() {
+  const v = vendidos();
+  const rows = PRODUCTOS.map(p => ({ p, vend: v[p.nombre] || 0, disp: stockDe(p, v) }));
+  const valorInv = rows.reduce((s, r) => s + Math.max(0, r.disp) * r.p.precio, 0);
+  return cab('Inventario', 'Tienda', '<button class="btn btn-lime" data-act="nuevaVenta">+ Nueva venta</button>') +
+    '<div class="kpis"><div class="kpi lime"><small>Ventas de tienda</small><strong>' + money(sum(lista().filter(p => p.tipo === 'Tienda' && pagado(p)))) + '</strong></div>' +
+    '<div class="kpi"><small>Unidades vendidas</small><strong>' + rows.reduce((s, r) => s + r.vend, 0) + '</strong></div>' +
+    '<div class="kpi"><small>Valor del inventario</small><strong>' + money(valorInv) + '</strong></div>' +
+    '<div class="kpi"><small>Stock bajo</small><strong>' + rows.filter(r => r.disp <= 5).length + '</strong></div></div>' +
+    '<div class="tw"><table><thead><tr><th>Producto</th><th class="num">Precio</th><th class="num">Vendidos</th><th class="num">Disponible</th><th class="num">Valor stock</th><th></th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td>' + esc(r.p.nombre) + '</td><td class="num">' + money(r.p.precio) + '</td><td class="num">' + r.vend + '</td><td class="num"><span class="status ' + (r.disp <= 0 ? 'bad' : r.disp <= 5 ? 'warn' : 'ok') + '">' + r.disp + '</span></td><td class="num">' + money(Math.max(0, r.disp) * r.p.precio) + '</td><td><div class="row-acts"><button class="btn btn-line btn-sm" data-act="stock" data-id="' + r.p.id + '">Ajustar stock</button></div></td></tr>').join('') +
+    '</tbody></table></div>';
+}
+
+function clientes() {
+  const m = {};
+  lista().forEach(p => {
+    if (!p.cliente) return;
+    const c = m[p.cliente] || (m[p.cliente] = { n: p.cliente, v: 0, t: 0, u: '' });
+    if (pagado(p)) { c.v++; c.t += p.monto; }
+    if (p.creado > c.u) c.u = p.creado;
+  });
+  return Object.keys(m).map(k => m[k]).sort((a, b) => b.t - a.t);
+}
+function vClientes() {
+  const C = clientes();
+  return cab('Relación', 'Clientes') +
+    '<div class="kpis"><div class="kpi"><small>Clientes registrados</small><strong>' + C.length + '</strong></div>' +
+    '<div class="kpi lime"><small>Gasto promedio</small><strong>' + money(C.length ? sum(C, 't') / C.length : 0) + '</strong></div>' +
+    '<div class="kpi"><small>Recurrentes (3+ compras)</small><strong>' + C.filter(c => c.v >= 3).length + '</strong></div></div>' +
+    (C.length ? '<div class="tw"><table><thead><tr><th>Cliente</th><th class="num">Compras</th><th class="num">Total gastado</th><th>Última actividad</th></tr></thead><tbody>' +
+      C.slice(0, 200).map(c => '<tr><td>' + esc(c.n) + '</td><td class="num">' + c.v + '</td><td class="num">' + money(c.t) + '</td><td>' + fmtFH(c.u) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="empty">Los clientes aparecen cuando un pedido o venta incluye nombre y teléfono.</p>');
+}
+
+function vCaja() {
+  const m = ui.mes, P = lista().filter(p => pagado(p) && diaPago(p).slice(0, 7) === m);
+  const G = adm.gastos.filter(g => g.fecha.slice(0, 7) === m).sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
+  const ing = sum(P), gas = sum(G, 'monto');
+  const porMet = {}; P.forEach(p => { porMet[met(p)] = (porMet[met(p)] || 0) + p.monto; });
+  const porG = {}; G.forEach(g => { porG[g.categoria] = (porG[g.categoria] || 0) + g.monto; });
+  return cab('Finanzas', 'Caja y gastos') +
+    '<div class="filters"><input type="month" data-ui="mes" value="' + m + '" aria-label="Mes"></div>' +
+    '<div class="kpis"><div class="kpi lime"><small>Ingresos</small><strong>' + money(ing) + '</strong></div>' +
+    '<div class="kpi"><small>Gastos</small><strong>' + money(gas) + '</strong></div>' +
+    '<div class="kpi"><small>Utilidad</small><strong style="color:' + (ing - gas >= 0 ? 'var(--lime)' : 'var(--danger)') + '">' + money(ing - gas) + '</strong></div>' +
+    '<div class="kpi"><small>Margen</small><strong>' + (ing ? Math.round((ing - gas) / ing * 100) : 0) + '%</strong></div></div>' +
+    '<div class="grid2"><div class="card"><h3>Ingresos por método</h3>' + hbarras(Object.keys(porMet).map(k => ({ l: k, v: porMet[k] })).sort((a, b) => b.v - a.v), money) + '</div>' +
+    '<div class="card"><h3>Gastos por categoría</h3>' + hbarras(Object.keys(porG).map(k => ({ l: k, v: porG[k] })).sort((a, b) => b.v - a.v), money) + '</div></div>' +
+    '<div class="card" style="margin-bottom:14px"><h3>Registrar gasto</h3><form id="fGasto" class="two" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end">' +
+    '<div class="field"><label>Fecha</label><input name="fecha" type="date" value="' + hoy() + '" required></div>' +
+    '<div class="field"><label>Categoría</label><select name="cat">' + CATS_GASTO.map(c => '<option>' + c + '</option>').join('') + '</select></div>' +
+    '<div class="field"><label>Concepto</label><input name="concepto" type="text" placeholder="Ej. Pintura de cancha" required></div>' +
+    '<div class="field"><label>Valor</label><input name="monto" type="number" min="1" step="1" required></div>' +
+    '<div class="field"><button class="btn btn-lime btn-block" type="submit" style="height:44px">Agregar</button></div></form></div>' +
+    '<div class="card"><h3>Gastos del mes</h3>' + (G.length ? '<div class="tw"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th class="num">Valor</th><th></th></tr></thead><tbody>' +
+      G.map(g => '<tr><td>' + fmtF(g.fecha) + '</td><td>' + esc(g.categoria) + '</td><td>' + esc(g.concepto) + '</td><td class="num">' + money(g.monto) + '</td><td><div class="row-acts"><button class="btn btn-danger btn-sm" data-act="delGasto" data-id="' + esc(g.id) + '">Eliminar</button></div></td></tr>').join('') +
+      '</tbody></table></div>' : '<p class="empty">No hay gastos registrados este mes.</p>') + '</div>';
+}
+
+function vStats() {
+  const n = ui.rango, dias = ultimosDias(n), set = new Set(dias);
+  const P = lista(), pag = P.filter(p => pagado(p) && set.has(diaPago(p)));
+  const ing = sum(pag), ticket = pag.length ? ing / pag.length : 0;
+  const res_ = P.filter(p => { const r = rinfo(p); return r && set.has(r.fecha) && !cancelado(p); });
+  const cap = n * CANCHAS.length * HORAS.length;
+  const total = P.filter(p => set.has(dia(p.creado))).length;
+  const apr = P.filter(p => set.has(dia(p.creado)) && pagado(p)).length;
+  const rech = P.filter(p => set.has(dia(p.creado)) && cancelado(p)).length;
+  const porDia = d => sum(pag.filter(p => diaPago(p) === d));
+  const cada = n <= 14 ? 1 : n <= 31 ? 3 : n <= 95 ? 10 : 30;
+  const serie = n > 100 ? (() => { // agrupar por semana
+    const out = []; for (let i = 0; i < dias.length; i += 7) { const g = dias.slice(i, i + 7); const v = g.reduce((s, d) => s + porDia(d), 0); out.push({ l: fd(g[0]).getDate() + '/' + (fd(g[0]).getMonth() + 1), v, t: 'Semana de ' + fmtF(g[0]) + ': ' + money(v) }); } return out; })()
+    : dias.map(d => ({ l: fd(d).getDate(), v: porDia(d), t: fmtF(d) + ': ' + money(porDia(d)) }));
+  const cats = {}; pag.forEach(p => { cats[p.tipo] = (cats[p.tipo] || 0) + p.monto; });
+  const mets = {}; pag.forEach(p => { mets[met(p)] = (mets[met(p)] || 0) + p.monto; });
+  const hor = HORAS.map(h => ({ l: pad(h), v: res_.filter(p => rinfo(p).hora === h).length, t: hh(h) + ': ' + res_.filter(p => rinfo(p).hora === h).length + ' reservas' }));
+  const can = CANCHAS.map(c => ({ l: 'Cancha ' + c, v: res_.filter(p => rinfo(p).cancha === c).length }));
+  const dsem = [1, 2, 3, 4, 5, 6, 0].map(d => ({ l: DIAS[d], v: res_.filter(p => fd(rinfo(p).fecha).getDay() === d).length, t: DIAS[d] }));
+  const tp = { Sencillos: 0, Dobles: 0 }; res_.forEach(p => { tp[rinfo(p).juego]++; });
+  const prod = {}; pag.forEach(p => unidades(p).forEach(u => { prod[u.n] = (prod[u.n] || 0) + u.c; }));
+  const topP = Object.keys(prod).map(k => ({ l: k, v: prod[k] })).sort((a, b) => b.v - a.v).slice(0, 6);
+  const C = clientes().slice(0, 5).map(c => ({ l: c.n, v: c.t }));
+  return cab('Análisis', 'Estadísticas', '<div class="seg">' + [[7, '7 días'], [30, '30 días'], [90, '90 días'], [365, '12 meses']].map(x => '<button class="' + (n === x[0] ? 'on' : '') + '" data-act="rango" data-id="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>') +
+    '<div class="kpis"><div class="kpi lime"><small>Ingresos</small><strong>' + money(ing) + '</strong><span>' + pag.length + ' pagos</span></div>' +
+    '<div class="kpi"><small>Ticket promedio</small><strong>' + money(ticket) + '</strong></div>' +
+    '<div class="kpi"><small>Reservas</small><strong>' + res_.length + '</strong><span>Ocupación ' + Math.round(res_.length / cap * 100) + '%</span></div>' +
+    '<div class="kpi"><small>Pagos aprobados</small><strong>' + (total ? Math.round(apr / total * 100) : 0) + '%</strong><span>' + rech + ' rechazados o cancelados</span></div></div>' +
+    '<div class="card" style="margin-bottom:14px"><h3>Ingresos ' + (n > 100 ? 'por semana' : 'por día') + '</h3>' + barras(serie, n > 100 ? 4 : cada) + '</div>' +
+    '<div class="grid2"><div class="card"><h3>Ingresos por categoría</h3>' + hbarras(Object.keys(cats).map(k => ({ l: k, v: cats[k] })).sort((a, b) => b.v - a.v), money) + '</div>' +
+    '<div class="card"><h3>Ingresos por método de pago</h3>' + hbarras(Object.keys(mets).map(k => ({ l: k, v: mets[k] })).sort((a, b) => b.v - a.v), money) + '</div></div>' +
+    '<div class="card" style="margin-bottom:14px"><h3>Reservas por hora <small>horas más demandadas</small></h3>' + barras(hor) + '</div>' +
+    '<div class="grid2"><div class="card"><h3>Reservas por día de la semana</h3>' + barras(dsem) + '</div>' +
+    '<div class="card"><h3>Uso por cancha</h3>' + hbarras(can) + '<h3 style="margin-top:20px">Sencillos vs dobles</h3>' + hbarras([{ l: 'Sencillos', v: tp.Sencillos }, { l: 'Dobles', v: tp.Dobles }]) + '</div></div>' +
+    '<div class="grid2"><div class="card"><h3>Productos más vendidos</h3>' + hbarras(topP) + '</div>' +
+    '<div class="card"><h3>Mejores clientes</h3>' + hbarras(C, money) + '</div></div>';
+}
+
+function vConfig() {
+  const c = adm.config;
+  return cab('Sistema', 'Configuración') +
+    '<div class="grid2"><div class="card"><h3>Datos del negocio <small>aparecen en las facturas</small></h3><form id="fConfig">' +
+    '<div class="field"><label>Nombre</label><input name="negocio" value="' + esc(c.negocio) + '"></div>' +
+    '<div class="two"><div class="field"><label>NIT</label><input name="nit" value="' + esc(c.nit) + '"></div><div class="field"><label>Teléfono</label><input name="tel" value="' + esc(c.tel) + '"></div></div>' +
+    '<div class="field"><label>Dirección</label><input name="dir" value="' + esc(c.dir) + '"></div>' +
+    '<div class="two"><div class="field"><label>IVA incluido en precios (%)</label><input name="iva" type="number" min="0" max="30" step="1" value="' + c.iva + '"></div><div class="field"><label>Próxima factura (consecutivo)</label><input name="consec" type="number" min="1" step="1" value="' + c.consec + '"></div></div>' +
+    '<button class="btn btn-lime" type="submit">Guardar</button></form></div>' +
+    '<div class="card"><h3>Datos de la demo</h3><p style="color:var(--muted);font-size:13.5px;margin-bottom:14px">Todo se guarda en este navegador. Puedes cargar datos de ejemplo para ver las estadísticas, hacer una copia de respaldo o empezar de cero.</p>' +
+    '<div class="m-acts" style="margin-top:0"><button class="btn btn-lime" data-act="demo">Cargar datos de ejemplo</button><button class="btn btn-line" data-act="exportar">Descargar respaldo</button><button class="btn btn-line" data-act="importar">Importar respaldo</button><button class="btn btn-danger" data-act="borrar">Borrar todo</button></div></div></div>';
+}
+
+const VISTAS = { resumen: vResumen, reservas: vReservas, cobros: vCobros, facturas: vFacturas, clases: vClases, tienda: vTienda, clientes: vClientes, caja: vCaja, stats: vStats, config: vConfig };
+
+function render() {
+  const pend = lista().filter(p => p.estado === 'PENDING').length;
+  $('#nav').innerHTML = SECCIONES.map(s => '<button class="' + (ui.sec === s[0] ? 'on' : '') + '" data-nav="' + s[0] + '">' + s[1] + (s[0] === 'cobros' && pend ? '<span class="badge">' + pend + '</span>' : '') + '</button>').join('');
+  $('#main').innerHTML = VISTAS[ui.sec]();
+}
+
+/* ---------- Modal y avisos ---------- */
+let toastT = null;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+function abrir(html, wide) {
+  $('#modal-body').innerHTML = html;
+  $('#modal-panel').classList.toggle('wide', !!wide);
+  const m = $('#modal'); m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  $('#modal-panel').scrollTop = 0;
+  const t = $('#modal-body').querySelector('input:not([type=hidden]),select,button');
+  setTimeout(() => { if (t) t.focus(); }, 30);
+}
+function cerrar() {
+  const m = $('#modal'); m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+}
+$('#modal').addEventListener('click', e => { if (e.target.closest('[data-close]')) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+/* ---------- Acciones ---------- */
+const metOpts = sel => METODOS.map(m => '<option' + (m === sel ? ' selected' : '') + '>' + m + '</option>').join('');
+
+function modalCobrar(id) {
+  const p = ped[id]; if (!p) return;
+  abrir('<h3>Registrar cobro</h3><p class="sub">' + esc(p.codigo) + ' · ' + esc(p.concepto) + '</p>' +
+    '<div class="kv"><div><span>Valor a cobrar</span><strong style="font:800 26px/1 var(--display);color:var(--lime)">' + money(p.monto) + '</strong></div></div>' +
+    '<form id="fCobrar"><div class="field"><label>Método de pago</label><select name="metodo">' + metOpts() + '</select></div>' +
+    '<div class="field"><label>Referencia (opcional)</label><input name="ref" type="text" placeholder="N.º de comprobante o transferencia"></div>' +
+    '<label class="check"><input type="checkbox" name="fact" checked> Emitir factura al cobrar</label>' +
+    '<button class="btn btn-lime btn-block" type="submit">Confirmar cobro</button></form>');
+  $('#fCobrar').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    p.estado = 'APPROVED'; p.metodo = f.metodo.value; p.ref = f.ref.value.trim(); p.pagadoEn = new Date().toISOString();
+    guardar(); cerrar(); render(); toast('Cobro registrado: ' + money(p.monto));
+    if (f.fact.checked) modalFacturar(id);
+  });
+}
+
+function modalFacturar(id) {
+  const p = ped[id]; if (!p) return;
+  const nom = (p.cliente || '').split(' · ');
+  abrir('<h3>Emitir factura</h3><p class="sub">' + esc(p.codigo) + ' · ' + money(p.monto) + '</p>' +
+    '<form id="fFact"><div class="field"><label>Nombre o razón social</label><input name="nombre" required value="' + esc(nom[0] || '') + '" autocomplete="off"></div>' +
+    '<div class="two"><div class="field"><label>CC / NIT</label><input name="doc" type="text" placeholder="Opcional"></div><div class="field"><label>Teléfono</label><input name="tel" value="' + esc(nom[1] || '') + '"></div></div>' +
+    '<div class="field"><label>Correo (opcional)</label><input name="mail" type="email"></div>' +
+    '<button class="btn btn-lime btn-block" type="submit">Generar factura</button></form>');
+  $('#fFact').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const fac = crearFactura(id, { nombre: f.nombre.value.trim() || 'Consumidor final', doc: f.doc.value.trim(), tel: f.tel.value.trim(), mail: f.mail.value.trim() });
+    render(); verFactura(fac.numero);
+  });
+}
+function crearFactura(id, cli) {
+  const p = ped[id], cfg = adm.config;
+  const total = p.monto, iva = cfg.iva > 0 ? Math.round(total - total / (1 + cfg.iva / 100)) : 0;
+  const f = { numero: 'FV-' + pad(cfg.consec, 4), fecha: new Date().toISOString(), pedido: id, cliente: cli, items: itemsDe(p), total, iva, base: total - iva, metodo: met(p), estado: 'EMITIDA' };
+  cfg.consec++; adm.facturas.unshift(f); p.factura = f.numero; guardar();
+  return f;
+}
+function verFactura(num) {
+  const f = adm.facturas.find(x => x.numero === num); if (!f) return;
+  const c = adm.config;
+  abrir('<div class="invoice">' + (f.estado === 'ANULADA' ? '<div class="anulada">FACTURA ANULADA</div>' : '') +
+    '<div class="ih"><div><h4>' + esc(c.negocio) + '</h4>NIT ' + esc(c.nit) + '<br>' + esc(c.dir) + '<br>Tel. ' + esc(c.tel) + '</div>' +
+    '<div class="num"><strong>' + esc(f.numero) + '</strong>' + fmtFH(f.fecha) + '<br>Pedido ' + esc(f.pedido) + '</div></div>' +
+    '<div><strong>Cliente:</strong> ' + esc(f.cliente.nombre) + (f.cliente.doc ? ' · ' + esc(f.cliente.doc) : '') + (f.cliente.tel ? '<br>Tel. ' + esc(f.cliente.tel) : '') + (f.cliente.mail ? '<br>' + esc(f.cliente.mail) : '') + '</div>' +
+    '<table><thead><tr><th>Descripción</th><th class="num">Cant.</th><th class="num">Valor unit.</th><th class="num">Total</th></tr></thead><tbody>' +
+    f.items.map(i => '<tr><td>' + esc(i.d) + '</td><td class="num">' + i.c + '</td><td class="num">' + money(i.u) + '</td><td class="num">' + money(i.c * i.u) + '</td></tr>').join('') + '</tbody></table>' +
+    '<div class="tot"><div><span>Subtotal</span><span>' + money(f.base) + '</span></div><div><span>IVA incluido' + (c.iva ? ' (' + c.iva + '%)' : '') + '</span><span>' + money(f.iva) + '</span></div><div class="g"><span>TOTAL</span><span>' + money(f.total) + '</span></div></div>' +
+    '<p style="margin-top:10px">Forma de pago: ' + esc(f.metodo || '—') + '</p>' +
+    '<p class="nota">Documento interno de demostración. No es una factura electrónica válida ante la DIAN.</p></div>' +
+    '<div class="m-acts"><button class="btn btn-lime" data-act="imprimir">Imprimir / guardar PDF</button><button class="btn btn-line" data-close>Cerrar</button></div>', true);
+}
+function modalNuevaFactura() {
+  const L = pendientesFacturar();
+  if (!L.length) { toast('No hay pagos pendientes por facturar'); return; }
+  abrir('<h3>Nueva factura</h3><p class="sub">Elige un pago aún sin factura.</p><div class="field"><label>Pago</label><select id="selFact">' +
+    L.slice(0, 100).map(p => '<option value="' + esc(p.codigo) + '">' + esc(p.codigo) + ' · ' + esc(p.concepto).slice(0, 50) + ' · ' + money(p.monto) + '</option>').join('') +
+    '</select></div><button class="btn btn-lime btn-block" data-act="seguirFact">Continuar</button>');
+}
+
+function modalNuevaReserva(pre) {
+  pre = pre || {};
+  abrir('<h3>Nueva reserva</h3><p class="sub">Reserva tomada por teléfono, WhatsApp o en el club.</p><form id="fRes">' +
+    '<div class="two"><div class="field"><label>Fecha</label><input name="fecha" type="date" min="' + hoy() + '" value="' + (pre.fecha || hoy()) + '" required></div>' +
+    '<div class="field"><label>Cancha</label><select name="cancha">' + CANCHAS.map(c => '<option value="' + c + '"' + (pre.cancha === c ? ' selected' : '') + '>Cancha ' + c + '</option>').join('') + '</select></div></div>' +
+    '<div class="two"><div class="field"><label>Tipo de juego</label><select name="juego"><option value="sencillos">Sencillos</option><option value="dobles">Dobles</option></select></div>' +
+    '<div class="field"><label>Hora</label><select name="hora"></select></div></div>' +
+    '<div class="two"><div class="field"><label>Cliente</label><input name="nombre" type="text" placeholder="Nombre" autocomplete="off"></div><div class="field"><label>Teléfono</label><input name="tel" type="tel"></div></div>' +
+    '<div class="two"><div class="field"><label>Valor</label><input name="valor" type="number" min="0" step="500" required></div>' +
+    '<div class="field"><label>Cobro</label><select name="cobro"><option value="PENDING">Por cobrar</option>' + METODOS.map(m => '<option>' + m + '</option>').join('') + '</select></div></div>' +
+    '<p class="err" id="eRes" hidden></p><button class="btn btn-lime btn-block" type="submit">Crear reserva</button></form>');
+  const f = $('#fRes');
+  const horas = () => {
+    const oc = ocupadas(), fecha = f.fecha.value, cancha = +f.cancha.value, now = new Date();
+    let o = '';
+    HORAS.forEach(h => {
+      if (oc[cancha + '|' + fecha + '|' + h]) return;
+      if (fecha === hoy() && h <= now.getHours() && h !== pre.hora) return;
+      const pr = precio(h, f.juego.value, fecha);
+      o += '<option value="' + h + '"' + (pre.hora === h ? ' selected' : '') + '>' + hh(h) + (pr == null ? '' : ' · ' + money(pr)) + '</option>';
+    });
+    f.hora.innerHTML = o || '<option value="">Sin horas libres</option>';
+    valor();
+  };
+  const valor = () => { const h = +f.hora.value; const pr = h ? precio(h, f.juego.value, f.fecha.value) : null; f.valor.value = pr == null ? '' : pr; };
+  ['fecha', 'cancha', 'juego'].forEach(n => f[n].addEventListener('change', horas));
+  f.hora.addEventListener('change', valor);
+  horas();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const er = $('#eRes'); er.hidden = true;
+    const h = +f.hora.value, monto = +f.valor.value;
+    if (!h) { er.textContent = 'No hay horas libres con esa selección.'; er.hidden = false; return; }
+    if (!(monto > 0)) { er.textContent = 'Escribe el valor de la reserva.'; er.hidden = false; return; }
+    const fecha = f.fecha.value, cancha = +f.cancha.value, slot = cancha + '|' + fecha + '|' + h;
+    if (ocupadas()[slot]) { er.textContent = 'Ese horario ya está ocupado.'; er.hidden = false; return; }
+    const codigo = codigoReserva(fecha), pagoYa = f.cobro.value !== 'PENDING';
+    const cli = f.nombre.value.trim() ? f.nombre.value.trim() + (f.tel.value.trim() ? ' · ' + f.tel.value.trim() : '') : '';
+    ped[codigo] = { codigo, tipo: 'Reserva', concepto: 'Cancha ' + cancha + ' · ' + TIPOS[f.juego.value].n + ' · ' + fmtF(fecha) + ' · ' + hh(h) + ' – ' + hh(h + 1), monto, estado: pagoYa ? 'APPROVED' : 'PENDING', creado: new Date().toISOString(), cliente: cli, slotKey: slot, origen: 'Admin' };
+    if (pagoYa) { ped[codigo].metodo = f.cobro.value; ped[codigo].pagadoEn = new Date().toISOString(); }
+    res[slot] = codigo; guardar(); cerrar(); render(); toast('Reserva ' + codigo + ' creada');
+  });
+}
+
+function modalVenta() {
+  abrir('<h3>Nueva venta</h3><p class="sub">Venta de mostrador: tienda, clase u otro concepto.</p><form id="fVenta">' +
+    '<div class="field"><label>Tipo</label><select name="tipo"><option value="Tienda">Tienda (productos)</option><option value="Plan">Clase / plan</option><option value="Otro">Otro</option></select></div>' +
+    '<div id="vTienda">' + PRODUCTOS.map(p => '<div class="two" style="grid-template-columns:1fr 84px;align-items:center;margin-bottom:6px"><span>' + esc(p.nombre) + '<small style="display:block;color:var(--muted)">' + money(p.precio) + '</small></span><input name="q' + p.id + '" type="number" min="0" step="1" value="0" style="height:38px;background:#000;border:1px solid #444;color:#fff;padding:0 8px;border-radius:4px"></div>').join('') + '</div>' +
+    '<div id="vLibre" hidden><div class="field"><label>Concepto</label><input name="concepto" type="text" placeholder="Ej. Clase suelta · 2 jugadores"></div><div class="field"><label>Valor</label><input name="valor" type="number" min="0" step="500"></div></div>' +
+    '<div class="two"><div class="field"><label>Cliente</label><input name="nombre" type="text" placeholder="Opcional" autocomplete="off"></div><div class="field"><label>Teléfono</label><input name="tel" type="tel"></div></div>' +
+    '<div class="field"><label>Cobro</label><select name="cobro"><option value="PENDING">Por cobrar</option>' + METODOS.map(m => '<option' + (m === 'Efectivo' ? ' selected' : '') + '>' + m + '</option>').join('') + '</select></div>' +
+    '<div class="kv"><div><span>Total</span><strong id="vTotal" style="font:800 26px/1 var(--display);color:var(--lime)"></div></body></strong></div></div>' +
+    '<p class="err" id="eV" hidden></p><button class="btn btn-lime btn-block" type="submit">Registrar venta</button></form>');
+  const f = $('#fVenta');
+  const calc = () => {
+    const t = f.tipo.value; $('#vTienda').hidden = t !== 'Tienda'; $('#vLibre').hidden = t === 'Tienda';
+    const tot = t === 'Tienda' ? PRODUCTOS.reduce((s, p) => s + (+f['q' + p.id].value || 0) * p.precio, 0) : (+f.valor.value || 0);
+    $('#vTotal').textContent = money(tot); return tot;
+  };
+  f.addEventListener('input', calc); f.addEventListener('change', calc); calc();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const tot = calc(), t = f.tipo.value, er = $('#eV'); er.hidden = true;
+    let concepto;
+    if (t === 'Tienda') concepto = PRODUCTOS.filter(p => +f['q' + p.id].value > 0).map(p => (+f['q' + p.id].value) + ' x ' + p.nombre).join('; ');
+    else concepto = f.concepto.value.trim();
+    if (!(tot > 0) || !concepto) { er.textContent = t === 'Tienda' ? 'Agrega al menos un producto.' : 'Escribe el concepto y el valor.'; er.hidden = false; return; }
+    const pre = t === 'Tienda' ? 'TI' : t === 'Plan' ? 'PL' : 'MO', codigo = codigoUnico(pre), pagoYa = f.cobro.value !== 'PENDING';
+    const cli = f.nombre.value.trim() ? f.nombre.value.trim() + (f.tel.value.trim() ? ' · ' + f.tel.value.trim() : '') : '';
+    ped[codigo] = { codigo, tipo: t, concepto, monto: tot, estado: pagoYa ? 'APPROVED' : 'PENDING', creado: new Date().toISOString(), cliente: cli, origen: 'Admin' };
+    if (pagoYa) { ped[codigo].metodo = f.cobro.value; ped[codigo].pagadoEn = new Date().toISOString(); }
+    guardar(); cerrar(); render(); toast('Venta ' + codigo + ' registrada');
+  });
+}
+
+function modalStock(id) {
+  const p = PRODUCTOS.find(x => x.id === +id); if (!p) return;
+  const v = vendidos(), disp = stockDe(p, v);
+  abrir('<h3>Ajustar stock</h3><p class="sub">' + esc(p.nombre) + '</p><form id="fStock"><div class="field"><label>Unidades disponibles ahora</label><input name="n" type="number" min="0" step="1" value="' + Math.max(0, disp) + '"></div><button class="btn btn-lime btn-block" type="submit">Guardar</button></form>');
+  $('#fStock').addEventListener('submit', e => {
+    e.preventDefault();
+    adm.entradas[p.id] = Math.max(0, +e.target.n.value || 0) + (v[p.nombre] || 0);
+    guardar(); cerrar(); render(); toast('Stock actualizado');
+  });
+}
+
+function modalCelda(k) {
+  const p = ocupadas()[k], a = k.split('|');
+  if (!p) { if (a[1] < hoy()) { toast('Ese horario ya pasó'); return; } modalNuevaReserva({ fecha: a[1], cancha: +a[0], hora: +a[2] }); return; }
+  abrir('<h3>Reserva ' + esc(p.codigo) + '</h3><p class="sub">' + esc(p.concepto) + '</p><div class="kv">' +
+    '<div><span>Cliente</span><strong>' + esc(p.cliente || '—') + '</strong></div><div><span>Valor</span><strong>' + money(p.monto) + '</strong></div>' +
+    '<div><span>Estado</span><strong>' + (ESTADOS[p.estado] || [p.estado])[0] + '</strong></div>' + (met(p) ? '<div><span>Método</span><strong>' + esc(met(p)) + '</strong></div>' : '') + '</div>' +
+    '<div class="m-acts">' + (p.estado === 'PENDING' ? '<button class="btn btn-lime" data-act="cobrar" data-id="' + esc(p.codigo) + '">Cobrar</button>' : '') +
+    (pagado(p) && !p.factura ? '<button class="btn btn-line" data-act="facturar" data-id="' + esc(p.codigo) + '">Facturar</button>' : '') +
+    '<button class="btn btn-danger" data-act="cancelar" data-id="' + esc(p.codigo) + '">Cancelar reserva</button></div>');
+}
+
+/* ---------- Datos de ejemplo ---------- */
+function demo() { parent.postMessage('tennis-pro-refresh-demo', '*'); }
+
+/* ---------- Eventos ---------- */
+const ACT = {
+  cobrar: id => modalCobrar(id),
+  facturar: id => modalFacturar(id),
+  verFactura: id => verFactura(id),
+  anularFactura: id => {
+    if (!confirm('¿Anular la factura ' + id + '?')) return;
+    const f = adm.facturas.find(x => x.numero === id); if (!f) return;
+    f.estado = 'ANULADA'; if (ped[f.pedido]) delete ped[f.pedido].factura;
+    guardar(); render(); toast('Factura anulada');
+  },
+  cancelar: id => {
+    const p = ped[id]; if (!p) return;
+    if (!confirm('¿Cancelar ' + p.codigo + '?' + (pagado(p) ? ' Deberás devolver el pago manualmente.' : ''))) return;
+    p.estado = 'VOIDED';
+    if (p.slotKey && res[p.slotKey] === p.codigo) delete res[p.slotKey];
+    guardar(); cerrar(); render(); toast('Cancelado');
+  },
+  nuevaReserva: () => modalNuevaReserva(),
+  nuevaVenta: () => modalVenta(),
+  nuevaFactura: () => modalNuevaFactura(),
+  seguirFact: () => { const v = $('#selFact').value; modalFacturar(v); },
+  stock: id => modalStock(id),
+  celda: id => modalCelda(id),
+  imprimir: () => window.print(),
+  fCobros: id => { ui.fCobros = id; render(); },
+  rango: id => { ui.rango = +id; render(); },
+  modoReserva: id => { ui.modoReservas = id; render(); },
+  mesNav: id => { const [y, m] = ui.mesReservas.split('-').map(Number); ui.mesReservas = ymd(new Date(y, m - 1 + +id, 1)).slice(0, 7); render(); },
+  mesHoy: () => { ui.mesReservas = hoy().slice(0, 7); render(); },
+  mesDia: id => { ui.fecha = id; ui.mesReservas = id.slice(0, 7); ui.modoReservas = 'dia'; render(); },
+  dia: id => { if (+id === 0) ui.fecha = hoy(); else { const d = fd(ui.fecha); d.setDate(d.getDate() + +id); ui.fecha = ymd(d); } ui.mesReservas = ui.fecha.slice(0, 7); render(); },
+  delGasto: id => { adm.gastos = adm.gastos.filter(g => g.id !== id); guardar(); render(); toast('Gasto eliminado'); },
+  demo: () => { if (lista().length && !confirm('Se reemplazarán los datos de demostración por el conjunto compacto. ¿Continuar?')) return; demo(); toast('Actualizando datos de ejemplo'); },
+  exportar: () => {
+    const data = {}; ['tp_pedidos', 'tp_reservas', 'tp_admin', 'tp_seq', 'tp_webhooks'].forEach(k => { data[k] = LS.get(k, null); });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    a.download = 'opengiron-respaldo-' + hoy() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  },
+  importar: () => $('#file-import').click(),
+  borrar: () => {
+    if (!confirm('Se borrarán pedidos, reservas, facturas y gastos de este navegador. ¿Continuar?')) return;
+    ['tp_pedidos', 'tp_reservas', 'tp_admin', 'tp_seq', 'tp_webhooks', 'tp_actual'].forEach(LS.del);
+    cargar(); render(); toast('Datos borrados');
+  }
+};
+$('#main').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b.dataset.id, b); });
+$('#modal').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b.dataset.id, b); });
+$('#main').addEventListener('change', e => {
+  const t = e.target.closest('[data-ui]'); if (!t || !t.value) return;
+  ui[t.dataset.ui] = t.value;
+  if (t.dataset.ui === 'fecha') ui.mesReservas = t.value.slice(0, 7);
+  render();
+});
+$('#main').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'fGasto') {
+    adm.gastos.push({ id: 'g' + Date.now().toString(36), fecha: f.fecha.value, categoria: f.cat.value, concepto: f.concepto.value.trim(), monto: +f.monto.value });
+    guardar(); render(); toast('Gasto registrado');
+  } else if (f.id === 'fConfig') {
+    const c = adm.config;
+    c.negocio = f.negocio.value.trim() || 'OpenGiron'; c.nit = f.nit.value.trim(); c.tel = f.tel.value.trim(); c.dir = f.dir.value.trim();
+    c.iva = Math.max(0, +f.iva.value || 0); c.consec = Math.max(1, +f.consec.value || 1);
+    guardar(); toast('Configuración guardada');
+  }
+});
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-nav]'); if (b) location.hash = b.dataset.nav; });
+$('#file-import').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try { const d = JSON.parse(r.result); Object.keys(d).forEach(k => { if (/^tp_/.test(k) && d[k] != null) LS.set(k, d[k]); }); cargar(); render(); toast('Respaldo importado'); }
+    catch (err) { toast('El archivo no es un respaldo válido'); }
+  };
+  r.readAsText(file); e.target.value = '';
+});
+
+function ruta() {
+  const h = location.hash.slice(1);
+  ui.sec = VISTAS[h] ? h : 'resumen';
+  render(); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', ruta);
+// Se actualiza solo cuando la página principal registra un pago o reserva
+window.addEventListener('storage', e => { if (e.key && /^tp_/.test(e.key) && !$('#app').hidden && !$('#modal').classList.contains('open')) { cargar(); render(); } });
+
+function iniciar() { cargar(); render(); }
+iniciar();
+$('#btn-volver-clientes').addEventListener('click', e => { e.preventDefault(); parent.postMessage('tennis-pro-return', '*'); });
+})();
+</script>
+</body>
+</html>
+</template>
+<script>
+(function () {
+  var client = document.getElementById('client-site');
+  var frame = document.getElementById('admin-frame');
+  var template = document.getElementById('admin-template');
+  function syncSections() {
+    var isAdmin = location.hash === '#admin';
+    client.hidden = isAdmin;
+    frame.hidden = !isAdmin;
+    if (isAdmin && !frame.srcdoc) frame.srcdoc = '<!DOCTYPE html>' + template.innerHTML;
+  }
+  window.addEventListener('message', function (event) {
+    if (event.source !== frame.contentWindow) return;
+    if (event.data === 'tennis-pro-return') location.hash = 'inicio';
+    else if (event.data === 'tennis-pro-refresh-demo' && window.tennisProSeedDemo) window.tennisProSeedDemo(true);
+  });
+  window.addEventListener('hashchange', syncSections);
+  syncSections();
+})();
+</script></body>
+</html>
