@@ -1,121 +1,57 @@
 const ejemplosData = [
   {
     titulo: "OpenGiron",
-    tipo: "SISTEMA",
-    categoria: "RESERVAS / CLUB DEPORTIVO",
-    descripcion: "Canchas de tenis en Girón. Los jugadores ven qué horas están libres, reservan y pagan; el club lleva reservas, clases y caja desde su propio panel.",
+    descripcion: "Club de tenis en Girón. Los jugadores ven qué canchas están libres, reservan y pagan desde el celular; el club maneja reservas, clases y caja en su propio panel.",
     archivo: "Ejemplo-Open-Tennis.html"
   },
   {
-    titulo: "Peludos Veterinaria",
-    tipo: "WEB",
-    categoria: "CITAS / SALUD ANIMAL",
-    descripcion: "Clínica de barrio con lista de precios, citas por día y hora, carné de vacunas que el dueño consulta con su celular y una agenda para la recepción que avisa qué vacunas se vencen.",
-    archivo: "Ejemplo-veterinaria.html"
+    titulo: "Sonríe Cabecera · Odontología",
+    descripcion: "Los pacientes eligen tratamiento, especialista y hora en un calendario. En el consultorio: agenda del día, historia con odontograma, presupuestos y recordatorios de control.",
+    archivo: "Ejemplo-agendamiento-citas-odontologia.html"
   },
   {
-    titulo: "Biciteca Provenza",
-    tipo: "SISTEMA",
-    categoria: "TALLER / REPUESTOS",
-    descripcion: "Taller de bicicletas: el cliente revisa en qué va su bici con el número de orden y pide repuestos por WhatsApp. El taller mueve cada orden en un tablero y avisa cuando está lista.",
-    archivo: "Ejemplo-taller-bicicletas.html"
+    titulo: "Hotel Sotomayor · Barichara",
+    descripcion: "Página del hotel con habitaciones, tarifas y reserva en línea. La recepción ve llegadas y salidas, el estado de cada cuarto y la ocupación de las próximas dos semanas.",
+    archivo: "Ejemplo-panel-hotel.html"
+  },
+  {
+    titulo: "UrbanFit",
+    descripcion: "Tienda de ropa con fichas por talla y color, guía de medidas y bolsa de compras. Detrás: pedidos con número de guía, inventario por talla y ventas de la semana.",
+    archivo: "Ejemplo-tienda-ropa.html"
+  },
+  {
+    titulo: "El Corte · Barbería",
+    descripcion: "Reserva de turnos por barbero en 20 minutos, tarjeta de sellos para el corte gratis y una agenda donde la barbería cobra, bloquea horas y cuadra la caja con comisiones.",
+    archivo: "Ejemplo-app-movil-barneria.html"
+  },
+  {
+    titulo: "Ferretería del Norte",
+    descripcion: "Mostrador de venta rápido con atajos de teclado, precios para contratistas, inventario con entradas, pedidos sugeridos a cada proveedor y cuadre de caja.",
+    archivo: "Ejemplo-sistema-inventarios-ferreteria.html"
+  },
+  {
+    titulo: "FacTurApp",
+    descripcion: "Facturación para una litografía: facturas con IVA y retención, abonos, cartera por edades, cobro por WhatsApp y resumen de lo facturado contra lo cobrado.",
+    archivo: "Ejemplo-sistema-facturacion.html"
   },
   {
     titulo: "Celumundo Cabecera",
-    tipo: "WEB",
-    categoria: "TIENDA / SERVICIO TÉCNICO",
-    descripcion: "Local de celulares con cotizador de reparaciones por modelo y falla, equipos nuevos y reacondicionados, simulador de cuotas y un mostrador para seguir cada reparación.",
+    descripcion: "Tienda de celulares y accesorios con comparador de modelos, cuotas y pedido por WhatsApp. El local maneja pedidos, existencias por color y memoria, y lo más vendido.",
     archivo: "Ejemplo-tienda-celulares.html"
   },
   {
-    titulo: "Torneos de tenis",
-    tipo: "SISTEMA",
-    categoria: "TORNEOS / CLUB DEPORTIVO",
-    descripcion: "Cuadro del torneo, partidos del día y resultados para los jugadores, con un panel donde el organizador carga marcadores y programa canchas.",
-    archivo: "Ejemplo-Torneos-tenis.html"
+    titulo: "Café & Aroma",
+    descripcion: "Menú con código QR por mesa: el cliente pide, llama al mesero o pide la cuenta. La barra recibe las comandas, cobra cada mesa y ve las ventas por hora.",
+    archivo: "Ejemplo-menu-restaurante-whatsapp.html"
   },
   {
     titulo: "Panadería El Trigal",
-    tipo: "WEB",
-    categoria: "PÁGINA WEB / PEDIDOS",
-    descripcion: "Página para una panadería de horno de leña: lo que sale cada mañana, precios y un formulario para encargar tortas y pedidos grandes.",
+    descripcion: "Página de una panadería con encargos por día y hora de recogida. En el obrador: encargos, cuánto hornear, venta de mostrador y productos agotados.",
     archivo: "Ejemplo-pagina-web-panaderia.html"
   },
   {
     titulo: "Capa 3D",
-    tipo: "WEB",
-    categoria: "PÁGINA WEB / COTIZACIONES",
-    descripcion: "Taller de impresión 3D en Cali: piezas hechas, materiales, cómo trabajan y un formulario para cotizar a partir de una idea o un archivo.",
+    descripcion: "Taller de impresión 3D en Cali con catálogo, cotizador a partir de una idea o un archivo y panel para pedidos, cotizaciones, inventario y finanzas.",
     archivo: "Ejemplo-Impresora-3D.html"
-  },
-  {
-    titulo: "Consultorio odontológico",
-    tipo: "SISTEMA",
-    categoria: "CITAS / PANEL",
-    descripcion: "Panel de una odontóloga independiente: agenda por especialista, horarios libres, confirmación de citas y resumen del día.",
-    archivo: "Ejemplo-agendamiento-citas-odontologia.html"
-  },
-  {
-    titulo: "Ferretera del Norte",
-    tipo: "SISTEMA",
-    categoria: "INVENTARIO",
-    descripcion: "Control de existencias de una ferretería: alertas cuando un producto se está acabando, entradas y salidas, ventas y reportes en Excel.",
-    archivo: "Ejemplo-sistema-inventarios-ferreteria.html"
-  },
-  {
-    titulo: "El Corte",
-    tipo: "APLICACIÓN",
-    categoria: "APP DE TURNOS",
-    descripcion: "App para una barbería: el cliente elige servicio, barbero y hora desde el celular, y el negocio ve los turnos del día.",
-    archivo: "Ejemplo-app-movil-barneria.html"
-  },
-  {
-    titulo: "Café & Aroma",
-    tipo: "WEB",
-    categoria: "MENÚ / WHATSAPP",
-    descripcion: "Menú de cafetería por categorías. El cliente arma su pedido y llega ordenado por WhatsApp, con total y forma de entrega.",
-    archivo: "Ejemplo-menu-restaurante-whatsapp.html"
-  },
-  {
-    titulo: "UrbanFit",
-    tipo: "WEB",
-    categoria: "TIENDA ONLINE",
-    descripcion: "Tienda de ropa y tenis con filtros por categoría, tallas, carrito y cierre de la compra por WhatsApp.",
-    archivo: "Ejemplo-tienda-ropa.html"
-  },
-  {
-    titulo: "RápidoExpress",
-    tipo: "APLICACIÓN",
-    categoria: "DOMICILIOS",
-    descripcion: "Pedidos a domicilio desde el celular: menú, carrito, seguimiento del pedido y confirmación por WhatsApp.",
-    archivo: "Ejemplo-app-delivery.html"
-  },
-  {
-    titulo: "FacTurApp",
-    tipo: "SISTEMA",
-    categoria: "FACTURACIÓN",
-    descripcion: "Facturas con IVA calculado, clientes guardados, PDF para enviar y un resumen de lo cobrado y lo pendiente.",
-    archivo: "Ejemplo-sistema-facturacion.html"
-  },
-  {
-    titulo: "Innova CRM",
-    tipo: "SISTEMA",
-    categoria: "VENTAS / CRM",
-    descripcion: "Embudo de ventas en columnas para mover cada cliente de etapa, con métricas de cierre e ingresos del mes.",
-    archivo: "Ejemplo-crm-dashboard-ventas.html"
-  },
-  {
-    titulo: "Hotel Sotomayor",
-    tipo: "SISTEMA",
-    categoria: "RECEPCIÓN / HOTEL",
-    descripcion: "Recepción de un hotel pequeño: habitaciones libres y ocupadas, reservas, huéspedes y ocupación de la semana.",
-    archivo: "Ejemplo-panel-hotel.html"
-  },
-  {
-    titulo: "SocialMetrics",
-    tipo: "SISTEMA",
-    categoria: "REDES SOCIALES",
-    descripcion: "Tablero para manejar las redes de un negocio: alcance, seguidores, publicaciones programadas y calendario.",
-    archivo: "Ejemplo-dashboard-redes.html"
   }
 ];

@@ -1,1021 +1,838 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f7f3">
-  <meta name="description" content="Simulador de administración para el consultorio odontológico de la doctora Luisa.">
-  <title>Consultorio Luisa · Panel de gestión</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f5f7f3;
-      --surface: #fff;
-      --surface-soft: #f9fbf8;
-      --line: #e8ede7;
-      --text: #23332f;
-      --muted: #788780;
-      --teal: #287d70;
-      --teal-dark: #1d6259;
-      --mint: #e5f4ed;
-      --mint-strong: #ccebdd;
-      --coral: #e68a75;
-      --coral-soft: #fff0ec;
-      --yellow: #f2c56d;
-      --yellow-soft: #fff7e6;
-      --blue: #7195cb;
-      --blue-soft: #edf3fc;
-      --shadow: 0 12px 32px rgba(37, 65, 53, .055);
-      --radius: 18px;
-      --font: "DM Sans", "Segoe UI", sans-serif;
-      --display: "Manrope", "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; overflow-x: hidden; background: var(--bg); color: var(--text); font: 14px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
-    button, input, select { font: inherit; }
-    button { color: inherit; cursor: pointer; }
-    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(40,125,112,.25); outline-offset: 2px; }
-    .app { min-height: 100vh; }
-    .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 5; display: flex; width: 248px; flex-direction: column; padding: 26px 16px 18px; background: var(--surface); border-right: 1px solid var(--line); }
-    .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px 28px; }
-    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 15px; color: white; background: var(--teal); box-shadow: 0 7px 15px rgba(40,125,112,.18); }
-    .brand-mark svg { width: 23px; height: 23px; }
-    .brand-name { font: 800 15px/1.25 var(--display); letter-spacing: -.03em; }
-    .brand-caption { margin-top: 3px; color: var(--muted); font-size: 11px; }
-    .nav-label { padding: 12px 12px 8px; color: #a0aaa4; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    .nav { display: grid; min-height: 0; flex: 1; align-content: start; gap: 4px; overflow-y: auto; }
-    .nav-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 45px; padding: 0 13px; border: 0; border-radius: 12px; color: #74827b; background: transparent; text-align: left; transition: .18s ease; }
-    .nav-item svg { width: 19px; height: 19px; flex: 0 0 19px; }
-    .nav-item:hover { color: var(--text); background: var(--surface-soft); }
-    .nav-item.active { color: var(--teal-dark); background: var(--mint); font-weight: 700; }
-    .sidebar-note { margin-top: auto; padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface-soft); }
-    .sidebar-note strong { display: block; font-size: 12px; }
-    .sidebar-note span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
-    .main { min-height: 100vh; margin-left: 248px; }
-    .topbar { position: sticky; top: 0; z-index: 4; display: flex; height: 72px; align-items: center; justify-content: space-between; padding: 0 36px; border-bottom: 1px solid rgba(232,237,231,.85); background: rgba(245,247,243,.92); backdrop-filter: blur(12px); }
-    .crumb { color: var(--muted); font-size: 12px; }
-    .crumb strong { color: var(--text); font-weight: 700; }
-    .top-actions { display: flex; align-items: center; gap: 17px; }
-    .demo { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid #e8e4d7; border-radius: 999px; background: #fffaf0; color: #8d784e; font-size: 11px; font-weight: 600; }
-    .demo i { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
-    .doctor { display: flex; align-items: center; gap: 10px; }
-    .doctor-avatar { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 50%; background: #f4ded7; color: #9c5847; font: 800 12px var(--display); }
-    .doctor-name { font-size: 12px; font-weight: 700; }
-    .doctor-role { color: var(--muted); font-size: 10px; }
-    .content { width: min(1280px, 100%); margin: 0 auto; padding: 30px 36px 48px; }
-    .view { display: none; }
-    .view.active { display: block; animation: appear .24s ease both; }
-    @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
-    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
-    .eyebrow { margin-bottom: 6px; color: var(--teal); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    h1, h2, h3, p { margin: 0; }
-    h1 { font: 800 clamp(24px, 3vw, 31px)/1.2 var(--display); letter-spacing: -.045em; }
-    .subtitle { margin-top: 6px; color: var(--muted); font-size: 13px; }
-    .btn { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid transparent; border-radius: 12px; font-size: 12px; font-weight: 700; transition: .18s ease; }
-    .btn-primary { color: white; background: var(--teal); box-shadow: 0 6px 14px rgba(40,125,112,.14); }
-    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
-    .btn-soft { color: var(--teal-dark); background: var(--mint); }
-    .btn-soft:hover { background: var(--mint-strong); }
-    .btn-quiet { color: var(--muted); background: white; border-color: var(--line); }
-    .btn-quiet:hover { color: var(--text); background: var(--surface-soft); }
-    .btn svg { width: 16px; height: 16px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 17px; }
-    .kpi { min-width: 0; padding: 18px 19px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
-    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 600; }
-    .kpi-icon { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 11px; color: var(--teal); background: var(--mint); }
-    .kpi-icon svg { width: 17px; height: 17px; }
-    .kpi-value { margin-top: 12px; font: 800 24px/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-    .kpi-foot { margin-top: 8px; color: var(--muted); font-size: 10px; }
-    .kpi-foot em { color: var(--teal); font-style: normal; font-weight: 700; }
-    .columns { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .85fr); gap: 16px; margin-bottom: 16px; }
-    .panel { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
-    .panel-head { display: flex; min-height: 61px; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; border-bottom: 1px solid var(--line); }
-    .panel-title { font: 700 14px var(--display); letter-spacing: -.02em; }
-    .panel-sub { margin-top: 3px; color: var(--muted); font-size: 10px; }
-    .text-link { padding: 6px; border: 0; color: var(--teal); background: none; font-size: 11px; font-weight: 700; }
-    .appointment-list { padding: 3px 18px; }
-    .appointment { display: grid; grid-template-columns: 58px minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #eff2ee; }
-    .appointment:last-child { border-bottom: 0; }
-    .time { color: var(--teal); font: 800 12px var(--display); font-variant-numeric: tabular-nums; }
-    .patient-line { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .patient-avatar { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 12px; background: var(--blue-soft); color: #5679af; font-size: 10px; font-weight: 700; }
-    .patient-avatar.pink { color: #a8604e; background: var(--coral-soft); }
-    .patient-avatar.gold { color: #947331; background: var(--yellow-soft); }
-    .patient-info { min-width: 0; }
-    .patient-info strong { display: block; overflow: hidden; color: var(--text); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-    .patient-info span { display: block; overflow: hidden; margin-top: 2px; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-    .status { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; background: var(--mint); color: var(--teal-dark); font-size: 9px; font-weight: 700; white-space: nowrap; }
-    .status::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
-    .status.pending { color: #98762e; background: var(--yellow-soft); }
-    .status.done { color: #64746d; background: #eff2ef; }
-    .welcome-card { position: relative; overflow: hidden; min-height: 166px; padding: 21px; border-radius: var(--radius); color: #fff; background: linear-gradient(135deg,#327f72,#4d9b84); box-shadow: 0 10px 24px rgba(40,125,112,.15); }
-    .welcome-card::after { position: absolute; right: -34px; bottom: -78px; width: 200px; height: 200px; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; box-shadow: 0 0 0 20px rgba(255,255,255,.045), 0 0 0 42px rgba(255,255,255,.035); content: ""; }
-    .welcome-card .welcome-label { position: relative; z-index: 1; color: rgba(255,255,255,.76); font-size: 10px; font-weight: 600; }
-    .welcome-card h2 { position: relative; z-index: 1; max-width: 230px; margin-top: 7px; font: 800 19px/1.3 var(--display); letter-spacing: -.035em; }
-    .welcome-card p { position: relative; z-index: 1; margin-top: 8px; color: rgba(255,255,255,.82); font-size: 11px; }
-    .welcome-card .btn { position: relative; z-index: 1; min-height: 35px; margin-top: 15px; padding: 0 12px; color: var(--teal-dark); background: white; font-size: 10px; }
-    .week { display: grid; grid-template-columns: repeat(7,1fr); gap: 5px; padding: 14px 15px 16px; }
-    .day { display: grid; justify-items: center; gap: 6px; padding: 8px 2px; border-radius: 12px; color: var(--muted); font-size: 9px; }
-    .day b { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; color: var(--text); font-size: 10px; }
-    .day.today { color: var(--teal); font-weight: 700; background: var(--mint); }
-    .day.today b { color: white; background: var(--teal); }
-    .day i { width: 4px; height: 4px; margin-top: -3px; border-radius: 50%; background: var(--coral); }
-    .quick-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-    .quick-card { display: flex; min-height: 76px; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 15px; background: white; text-align: left; transition: .18s; }
-    .quick-card:hover { border-color: var(--mint-strong); transform: translateY(-2px); }
-    .quick-icon { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 12px; color: var(--teal); background: var(--mint); }
-    .quick-icon svg { width: 18px; height: 18px; }
-    .quick-card strong { display: block; font-size: 11px; }
-    .quick-card span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
-    .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
-    .search { position: relative; flex: 1; max-width: 380px; }
-    .search svg { position: absolute; top: 12px; left: 13px; width: 17px; height: 17px; color: #9aa79f; }
-    .search input { width: 100%; height: 42px; padding: 0 13px 0 39px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--text); font-size: 12px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; }
-    th { padding: 12px 16px; color: #8b9891; background: #fbfcfb; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-align: left; text-transform: uppercase; white-space: nowrap; }
-    td { padding: 12px 16px; border-top: 1px solid #eff2ee; color: #53625b; font-size: 11px; white-space: nowrap; }
-    td strong { color: var(--text); font-size: 11px; }
-    .empty { padding: 30px 16px; color: var(--muted); font-size: 12px; text-align: center; }
-    .treatment-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
-    .treatment { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
-    .treatment-icon { display: grid; width: 39px; height: 39px; place-items: center; border-radius: 13px; color: var(--teal); background: var(--mint); font-size: 18px; }
-    .treatment h3 { margin-top: 13px; font: 700 14px var(--display); }
-    .treatment p { min-height: 35px; margin-top: 6px; color: var(--muted); font-size: 10px; }
-    .treatment-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-    .price { font: 800 14px var(--display); }
-    .duration { color: var(--muted); font-size: 10px; }
-    .summary-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 16px; }
-    .summary-box { padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: white; }
-    .summary-box span { color: var(--muted); font-size: 10px; }
-    .summary-box strong { display: block; margin-top: 7px; font: 800 20px var(--display); }
-    .stock-low { color: #b66c58; }
-    .mode-switch { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 11px; color: var(--teal-dark); background: white; font-size: 11px; font-weight: 700; }
-    .disclaimer { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #f0dfb8; border-radius: 12px; color: #806b3f; background: #fffaf0; font-size: 10px; }
-    .record-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-    .record-card { padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: white; }
-    .record-card h3 { font: 700 13px var(--display); }
-    .record-card p { margin-top: 5px; color: var(--muted); font-size: 10px; }
-    .record-card .record-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 9px; }
-    .report-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-    .report-bars { display: flex; height: 150px; align-items: flex-end; gap: 9px; padding: 10px 2px 0; }
-    .report-bar { display: flex; flex: 1; height: 100%; align-items: flex-end; justify-content: center; gap: 5px; }
-    .report-bar i { width: min(22px,40%); min-height: 4px; border-radius: 7px 7px 2px 2px; background: linear-gradient(180deg,#64ae99,#287d70); }
-    .report-bar span { color: var(--muted); font-size: 8px; }
-    .mobile-more { position: absolute; right: 8px; bottom: calc(100% + 8px); left: 8px; display: none; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: 0 10px 35px rgba(37,65,53,.15); }
-    .mobile-more.open { display: grid; }
-    .mobile-more button { display: grid; min-height: 54px; justify-items: center; align-content: center; gap: 3px; border: 0; border-radius: 10px; color: var(--muted); background: var(--surface-soft); font-size: 9px; }
-    .mobile-more button svg { width: 18px; height: 18px; color: var(--teal); }
-    #patient-app[hidden] { display: none !important; }
-    .patient-site { min-height: 100vh; background: #f7faf7; }
-    .patient-header { position: sticky; top: 0; z-index: 8; display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 14px; padding: 0 max(22px,calc((100vw - 1180px)/2)); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
-    .patient-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 800 14px var(--display); text-decoration: none; }
-    .patient-brand .brand-mark { width: 38px; height: 38px; border-radius: 13px; }
-    .patient-links { display: flex; align-items: center; gap: 25px; }
-    .patient-links a { color: #62726a; font-size: 11px; font-weight: 600; text-decoration: none; }
-    .patient-links a:hover { color: var(--teal); }
-    .patient-hero { position: relative; overflow: hidden; padding: 68px 22px 62px; color: white; background: radial-gradient(ellipse at 86% 20%,rgba(204,235,221,.25),transparent 30%),linear-gradient(125deg,#225f55,#358b79); }
-    .patient-hero-inner { display: grid; width: min(1180px,100%); grid-template-columns: 1.15fr .85fr; align-items: center; gap: 35px; margin: auto; }
-    .patient-hero .eyebrow { color: #c4ead8; }
-    .patient-hero h1 { max-width: 650px; font-size: clamp(36px,6vw,65px); line-height: 1.06; }
-    .patient-hero p { max-width: 510px; margin-top: 18px; color: rgba(255,255,255,.82); font-size: 14px; }
-    .patient-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
-    .patient-hero .btn-primary { color: var(--teal-dark); background: white; }
-    .hero-note { display: flex; min-height: 205px; flex-direction: column; justify-content: space-between; padding: 23px; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; background: rgba(255,255,255,.1); backdrop-filter: blur(10px); }
-    .hero-note .tooth { display: grid; width: 49px; height: 49px; place-items: center; border-radius: 16px; color: var(--teal-dark); background: #e3f4ea; font-size: 24px; }
-    .hero-note strong { display: block; margin-top: 18px; font: 700 19px var(--display); }
-    .hero-note span { display: block; margin-top: 6px; color: rgba(255,255,255,.78); font-size: 11px; }
-    .portal-section { width: min(1180px,100%); margin: auto; padding: 54px 22px; }
-    .portal-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
-    .portal-section-head h2 { font: 800 clamp(22px,3vw,32px) var(--display); letter-spacing: -.04em; }
-    .portal-section-head p { max-width: 450px; margin-top: 6px; color: var(--muted); font-size: 12px; }
-    .portal-treatments { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
-    .portal-treatment { padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: white; }
-    .portal-treatment .treatment-icon { width: 36px; height: 36px; font-size: 16px; }
-    .portal-treatment h3 { margin-top: 12px; font: 700 13px var(--display); }
-    .portal-treatment p { min-height: 31px; margin-top: 5px; color: var(--muted); font-size: 10px; }
-    .portal-treatment strong { display: block; margin-top: 12px; color: var(--teal-dark); font-size: 12px; }
-    .portal-booking { display: grid; grid-template-columns: .8fr 1.2fr; gap: 25px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: var(--shadow); }
-    .portal-booking-aside { padding: 20px; border-radius: 17px; color: white; background: linear-gradient(150deg,#327f72,#4d9b84); }
-    .portal-booking-aside .tooth { width: 49px; height: 49px; }
-    .portal-booking-aside h3 { margin-top: 15px; font: 800 20px var(--display); }
-    .portal-booking-aside p { margin-top: 8px; color: rgba(255,255,255,.82); font-size: 11px; }
-    .portal-booking-aside ul { display: grid; gap: 10px; margin: 19px 0 0; padding: 0; list-style: none; color: rgba(255,255,255,.9); font-size: 10px; }
-    .portal-booking-aside li::before { margin-right: 8px; color: #c8edd8; content: "✓"; }
-    .portal-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: center; }
-    .portal-form .field input, .portal-form .field select { height: 45px; font-size: 12px; }
-    .portal-form .btn { grid-column: 1/-1; margin-top: 4px; }
-    .portal-foot { padding: 25px 22px; color: #dce9e2; background: #203d36; }
-    .portal-foot-inner { display: flex; width: min(1180px,100%); align-items: center; justify-content: space-between; gap: 18px; margin: auto; }
-    .portal-foot p { color: #b7c9c0; font-size: 10px; }
-    @media (max-width: 760px) {
-      .patient-header { min-height: 59px; padding: 0 14px; }
-      .patient-links { display: none; }
-      .patient-header .mode-switch { font-size: 10px; }
-      .patient-hero { padding: 43px 16px 35px; }
-      .patient-hero-inner { grid-template-columns: 1fr; gap: 23px; }
-      .patient-hero h1 { font-size: 40px; }
-      .patient-hero p { font-size: 12px; }
-      .hero-note { min-height: 150px; padding: 17px; }
-      .hero-note .tooth { width: 40px; height: 40px; }
-      .hero-note strong { margin-top: 12px; font-size: 16px; }
-      .portal-section { padding: 36px 15px; }
-      .portal-section-head { align-items: flex-start; flex-direction: column; margin-bottom: 16px; }
-      .portal-treatments { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-      .portal-treatment { padding: 13px; }
-      .portal-treatment p { min-height: 40px; font-size: 9px; }
-      .portal-booking { grid-template-columns: 1fr; gap: 12px; padding: 13px; border-radius: 18px; }
-      .portal-booking-aside { padding: 17px; }
-      .portal-form { gap: 9px; }
-      .portal-foot-inner { align-items: flex-start; flex-direction: column; }
-      .record-grid, .report-grid { grid-template-columns: 1fr; }
-      .mobile-nav { grid-template-columns: repeat(5,minmax(0,1fr)); }
-      .mobile-nav { position: fixed; }
-      .mobile-more { bottom: calc(100% + 9px); }
-    }
-    .mobile-nav { display: none; }
-    .overlay { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(28,44,38,.36); backdrop-filter: blur(3px); }
-    .overlay.open { display: flex; }
-    .modal { width: min(440px,100%); max-height: min(90vh,700px); overflow-y: auto; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: 0 22px 70px rgba(25,49,39,.2); }
-    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-    .modal-head h2 { font: 800 19px var(--display); letter-spacing: -.03em; }
-    .modal-head p { margin-top: 4px; color: var(--muted); font-size: 11px; }
-    .close { display: grid; width: 33px; height: 33px; place-items: center; border: 0; border-radius: 10px; background: var(--surface-soft); color: var(--muted); font-size: 19px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { display: grid; gap: 6px; }
-    .field.full { grid-column: 1/-1; }
-    .field label { color: #66756d; font-size: 10px; font-weight: 700; }
-    .field input, .field select, .field textarea { width: 100%; min-height: 42px; padding: 0 11px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--text); font-size: 12px; }
-    .field textarea { padding: 10px 11px; resize: vertical; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 19px; }
-    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 30; padding: 12px 16px; transform: translateY(10px); border-radius: 12px; color: white; background: #285d51; box-shadow: var(--shadow); font-size: 12px; opacity: 0; pointer-events: none; transition: .2s ease; }
-    .toast.show { transform: none; opacity: 1; }
-    @media (max-width: 1100px) {
-      .sidebar { width: 220px; }
-      .main { margin-left: 220px; }
-      .content { padding-right: 24px; padding-left: 24px; }
-      .topbar { padding-right: 24px; padding-left: 24px; }
-      .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .treatment-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    }
-    @media (max-width: 760px) {
-      body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
-      .sidebar { display: none; }
-      .main { margin-left: 0; }
-      .topbar { height: 60px; padding: 0 17px; }
-      .crumb { font-size: 11px; }
-      .crumb span { display: none; }
-      .top-actions { gap: 9px; }
-      .demo { display: none; }
-      .mode-switch { min-height: 32px; padding: 0 8px; font-size: 9px; white-space: nowrap; }
-      .doctor { gap: 7px; }
-      .doctor-avatar { width: 33px; height: 33px; }
-      .doctor-name { font-size: 11px; }
-      .doctor-role { font-size: 9px; }
-      .content { padding: 23px 16px 27px; }
-      .page-head { align-items: flex-start; margin-bottom: 17px; }
-      .page-head .btn { min-height: 40px; padding: 0 12px; font-size: 11px; }
-      .page-head .btn span { display: none; }
-      .subtitle { max-width: 250px; font-size: 11px; }
-      .kpi-grid { gap: 9px; margin-bottom: 12px; }
-      .kpi { padding: 13px; border-radius: 15px; }
-      .kpi-top { align-items: flex-start; font-size: 9px; }
-      .kpi-icon { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 9px; }
-      .kpi-icon svg { width: 15px; height: 15px; }
-      .kpi-value { margin-top: 10px; font-size: 20px; }
-      .kpi-foot { font-size: 9px; }
-      .columns { grid-template-columns: minmax(0,1fr); gap: 12px; margin-bottom: 12px; }
-      .panel-head { min-height: 56px; padding: 11px 14px; }
-      .appointment-list { padding: 2px 13px; }
-      .appointment { grid-template-columns: 43px minmax(0,1fr) auto; gap: 7px; padding: 11px 0; }
-      .time { font-size: 10px; }
-      .patient-avatar { width: 30px; height: 30px; flex-basis: 30px; border-radius: 10px; }
-      .patient-line { gap: 7px; }
-      .patient-info strong { font-size: 10px; }
-      .patient-info span { font-size: 9px; }
-      .status { padding: 4px 6px; font-size: 8px; }
-      .welcome-card { min-height: 153px; }
-      .week { padding: 11px 10px 13px; }
-      .quick-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
-      .quick-card { min-height: 67px; gap: 9px; padding: 10px; }
-      .quick-icon { width: 32px; height: 32px; flex-basis: 32px; }
-      .quick-card strong { font-size: 10px; }
-      .quick-card span { font-size: 9px; }
-      .treatment-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
-      .treatment { padding: 13px; border-radius: 15px; }
-      .treatment h3 { font-size: 12px; }
-      .treatment p { min-height: 46px; font-size: 9px; }
-      .treatment-foot { align-items: flex-start; flex-direction: column; gap: 3px; margin-top: 10px; }
-      .summary-grid { gap: 8px; }
-      .summary-box { padding: 12px; }
-      .summary-box span { font-size: 9px; }
-      .summary-box strong { font-size: 15px; }
-      .mobile-nav { position: fixed; inset: auto 0 0; z-index: 10; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding: 7px 5px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); backdrop-filter: blur(14px); }
-      .mobile-item { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 3px 0; border: 0; border-radius: 10px; color: #89968f; background: transparent; font-size: 8px; font-weight: 600; }
-      .mobile-item svg { width: 19px; height: 19px; }
-      .mobile-item.active { color: var(--teal); }
-      .mobile-item.active svg { stroke-width: 2.2; }
-      .table-wrap { overflow: visible; }
-      .table-wrap table, .table-wrap thead, .table-wrap tbody, .table-wrap tr, .table-wrap th, .table-wrap td { display: block; }
-      .table-wrap thead { display: none; }
-      .table-wrap tr { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
-      .table-wrap td { overflow: hidden; padding: 1px 0; border: 0; font-size: 10px; text-overflow: ellipsis; }
-      .table-wrap td:first-child { grid-column: 1; }
-      .table-wrap td:last-child { grid-column: 2; grid-row: 1; text-align: right; }
-      .toolbar { gap: 7px; }
-      .toolbar .btn { padding: 0 10px; font-size: 10px; }
-      .search { max-width: none; }
-      .overlay { align-items: flex-end; padding: 0; }
-      .modal { width: 100%; max-height: 88vh; padding: 21px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; }
-      .toast { right: 14px; bottom: calc(80px + env(safe-area-inset-bottom)); left: 14px; text-align: center; }
-    }
-    @media (max-width: 370px) {
-      .content { padding-right: 12px; padding-left: 12px; }
-      .kpi { padding: 11px; }
-      .kpi-value { font-size: 18px; }
-      .appointment { grid-template-columns: 37px minmax(0,1fr) auto; gap: 5px; }
-      .status { font-size: 7px; }
-      .mobile-item { font-size: 7px; }
-      .topbar { justify-content: flex-start; padding: 0 10px; }
-      .crumb { min-width: 0; overflow: hidden; }
-      .crumb strong { display: block; max-width: 58px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .top-actions { flex: 0 0 auto; margin-left: auto; }
-      .doctor > div:last-child { display: none; }
-      .patient-header { gap: 7px; padding: 0 10px; }
-      .patient-brand { gap: 6px; font-size: 0; }
-      .patient-brand::after { content: "Luisa"; font: 800 12px var(--display); }
-      .patient-brand .brand-mark { width: 31px; height: 31px; }
-      .topbar .mode-switch { font-size: 0; }
-      .topbar .mode-switch::after { content: "Portal"; font-size: 9px; }
-      .patient-header .mode-switch { font-size: 0; }
-      .patient-header .mode-switch::after { content: "Panel"; font-size: 10px; }
-      .portal-booking { min-width: 0; padding: 8px; }
-      .portal-form { min-width: 0; grid-template-columns: minmax(0,1fr); }
-      .portal-form .field { min-width: 0; }
-      .portal-form .btn { grid-column: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonríe Cabecera · Odontología en Bucaramanga</title>
+<meta name="description" content="Odontología general, ortodoncia, endodoncia y estética dental. Carrera 35 #48-20, consultorio 304, Cabecera, Bucaramanga.">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#FBFAF7;
+  --blanco:#FFFFFF;
+  --tinta:#13262B;
+  --suave:#5E6E71;
+  --linea:#E3E1DA;
+  --pino:#0F4C5C;
+  --pino-2:#0B3A46;
+  --menta:#DDEEEA;
+  --coral:#E36F52;
+  --crema:#F3EEE3;
+  --ok:#2C8A5A;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1.5px solid var(--pino);border-radius:999px;background:var(--pino);color:#fff;font:600 15px/1 var(--sans);text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--pino-2)}
+.btn-line{background:transparent;color:var(--pino)}
+.btn-line:hover{background:var(--menta)}
+.btn-sm{min-height:36px;padding:0 16px;font-size:14px}
+.btn-coral{background:var(--coral);border-color:var(--coral)}
+.btn-coral:hover{background:#cc5b40}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:30;background:rgba(251,250,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.logo b{font:600 22px/1 var(--serif);letter-spacing:-.01em}
+.logo small{display:block;font:500 11.5px/1.2 var(--sans);color:var(--suave)}
+.menu{display:flex;gap:26px;margin-left:auto}
+.menu a{text-decoration:none;font-weight:500;font-size:15px;color:var(--suave)}
+.menu a:hover{color:var(--tinta)}
+
+/* Portada */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;padding:64px 0 48px;align-items:center}
+.sello{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--menta);color:var(--pino);font-weight:600;font-size:13px}
+.hero h1{margin-top:18px;font:400 clamp(40px,5.6vw,68px)/1.04 var(--serif);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--pino)}
+.hero p{margin-top:20px;max-width:46ch;color:var(--suave);font-size:18px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero .datos{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.hero .datos div{font-size:14px;color:var(--suave)}
+.hero .datos b{display:block;font:600 24px/1.1 var(--serif);color:var(--tinta)}
+.tarjeta-cita{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:26px;box-shadow:0 30px 60px -30px rgba(19,38,43,.25)}
+.tarjeta-cita h3{font:600 20px/1.2 var(--serif)}
+.tarjeta-cita .sub{color:var(--suave);font-size:14px;margin-top:4px}
+.doc-mini{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.doc-mini:last-of-type{border-bottom:0}
+.av{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 17px/1 var(--serif);color:#fff;background:var(--c)}
+.doc-mini b{display:block;font-size:15px}
+.doc-mini small{color:var(--suave);font-size:13px}
+.doc-mini .prox{margin-left:auto;text-align:right;font-size:13px;color:var(--suave)}
+.doc-mini .prox b{color:var(--ok);font-size:14px}
+
+section.sec{padding:80px 0}
+section.alt{background:var(--crema)}
+.sec-h{max-width:640px;margin-bottom:36px}
+.sec-h small{font-weight:700;font-size:13px;color:var(--coral);letter-spacing:.06em;text-transform:uppercase}
+.sec-h h2{margin-top:10px;font:400 clamp(32px,4vw,46px)/1.08 var(--serif);letter-spacing:-.02em}
+.sec-h p{margin-top:12px;color:var(--suave);font-size:17px}
+
+/* Tratamientos */
+.trats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.trat{padding:24px;border-radius:16px;background:var(--blanco);border:1px solid var(--linea);display:flex;flex-direction:column;gap:10px}
+.trat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--menta);color:var(--pino)}
+.trat .ic svg{width:24px;height:24px}
+.trat h3{font:600 20px/1.2 var(--serif)}
+.trat p{color:var(--suave);font-size:15px}
+.trat .val{margin-top:auto;padding-top:12px;border-top:1px dashed var(--linea);display:flex;justify-content:space-between;font-size:14px;color:var(--suave)}
+.trat .val b{color:var(--tinta);font-size:16px}
+
+/* Equipo */
+.equipo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.doc{border-radius:16px;overflow:hidden;background:var(--blanco);border:1px solid var(--linea)}
+.doc .foto{height:200px;background:linear-gradient(160deg,var(--c),var(--pino-2));display:grid;place-items:center;font:400 84px/1 var(--serif);color:rgba(255,255,255,.9)}
+.doc .txt{padding:20px}
+.doc h3{font:600 20px/1.2 var(--serif)}
+.doc .esp{color:var(--coral);font-weight:600;font-size:14px;margin-top:4px}
+.doc p{margin-top:10px;color:var(--suave);font-size:14.5px}
+.doc .reg{margin-top:12px;font-size:12.5px;color:var(--suave)}
+
+/* Agendar */
+.agendar{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.agendar>*{min-width:0}
+.bloque{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:24px}
+.bloque+.bloque{margin-top:14px}
+.bloque h3{font:600 18px/1.2 var(--sans);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.bloque h3 span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--pino);color:#fff;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 16px;border:1.5px solid var(--linea);border-radius:999px;background:transparent;font-weight:500;font-size:14.5px}
+.chip:hover{border-color:var(--pino)}
+.chip.on{background:var(--pino);border-color:var(--pino);color:#fff}
+.docs-sel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.docs-sel button{display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--linea);border-radius:14px;background:transparent;text-align:left}
+.docs-sel button .av{flex-basis:36px;height:36px;font-size:14px}
+.docs-sel button b{display:block;font-size:14px}
+.docs-sel button small{color:var(--suave);font-size:12px}
+.docs-sel button.on{border-color:var(--pino);background:var(--menta)}
+.docs-sel button:disabled{opacity:.35;cursor:not-allowed}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal .dn{font-size:12px;font-weight:700;color:var(--suave);padding-bottom:4px}
+.cal button{aspect-ratio:1;border:0;border-radius:12px;background:var(--fondo);font-weight:600;font-size:15px}
+.cal button:hover:not(:disabled){background:var(--menta)}
+.cal button.on{background:var(--pino);color:#fff}
+.cal button:disabled{background:transparent;color:#c4c2bb;cursor:not-allowed}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-h b{font:600 17px var(--serif);text-transform:capitalize}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.hora{height:42px;border:1.5px solid var(--linea);border-radius:10px;background:transparent;font-weight:600;font-size:14px}
+.hora:hover:not(:disabled){border-color:var(--pino)}
+.hora.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.hora:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--suave)}
+label.f input,label.f select,label.f textarea{height:46px;padding:0 14px;border:1.5px solid var(--linea);border-radius:12px;background:var(--fondo);font-size:15px;font-weight:400;color:var(--tinta)}
+label.f textarea{height:80px;padding:10px 14px;resize:vertical}
+label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var(--pino);outline:none}
+.resumen{position:sticky;top:88px;background:var(--pino);color:#fff;border-radius:18px;padding:24px}
+.resumen h3{font:600 20px/1.2 var(--serif)}
+.resumen dl{margin:16px 0 0;display:grid;gap:10px;font-size:14.5px}
+.resumen dl div{display:flex;justify-content:space-between;gap:12px}
+.resumen dt{color:#a9c6cc}
+.resumen dd{margin:0;text-align:right;font-weight:600}
+.resumen .nota{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:#a9c6cc}
+.resumen .btn{width:100%;margin-top:16px;background:#fff;color:var(--pino);border-color:#fff}
+.resumen .btn:hover{background:var(--menta)}
+.error{min-height:20px;margin-top:10px;font-size:13.5px;color:#FFC2B3}
+.hecho{text-align:center}
+.hecho .cod{font:600 34px/1 var(--serif);margin:12px 0}
+.hecho p{font-size:14.5px;color:#cfe1e4}
+.hecho .btn{margin-top:12px}
+
+/* Ortodoncia */
+.orto{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:32px;border-radius:24px;background:var(--blanco);border:1px solid var(--linea)}
+.orto label{display:grid;gap:8px;font-size:14px;color:var(--suave);margin-bottom:16px}
+.orto input[type=range]{width:100%;accent-color:var(--pino)}
+.orto .res{padding:20px;border-radius:16px;background:var(--menta)}
+.orto .res div{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.orto .res .grande{font:600 30px/1.1 var(--serif);color:var(--pino)}
+
+/* Preguntas */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--linea);padding:18px 0}
+.faq summary{cursor:pointer;font:600 18px/1.3 var(--serif);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--coral)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--suave)}
+
+.ubica{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;border:1px solid var(--linea);background:var(--blanco)}
+.ubica iframe{width:100%;height:100%;min-height:320px;border:0}
+.ubica .txt{padding:30px;display:grid;gap:14px;align-content:start}
+.ubica .txt b{font:600 24px/1.2 var(--serif)}
+.horario{width:100%;border-collapse:collapse;font-size:14.5px}
+.horario td{padding:8px 0;border-bottom:1px solid var(--linea)}
+.horario td:last-child{text-align:right;font-weight:600}
+
+footer{padding:32px 0 70px;border-top:1px solid var(--linea);font-size:13.5px;color:var(--suave)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.link{background:none;border:0;padding:0;color:var(--suave);text-decoration:underline;font-size:13.5px}
+
+/* ---------- Panel del consultorio ---------- */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:#F4F3EF}
+.lado{background:var(--pino-2);color:#cfe1e4;padding:22px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.lado .logo{color:#fff;margin-bottom:22px;padding:0 8px}
+.lado .logo small{color:#8fb1b8}
+.nav{display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;border-radius:10px;background:none;color:#cfe1e4;font-weight:600;font-size:14.5px;text-align:left}
+.nav svg{width:18px;height:18px;opacity:.8}
+.nav:hover{background:rgba(255,255,255,.06)}
+.nav.on{background:#fff;color:var(--pino-2)}
+.nav .badge{margin-left:auto;min-width:22px;padding:2px 7px;border-radius:999px;background:var(--coral);color:#fff;font-size:12px;text-align:center}
+.lado .pie{margin-top:auto;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px}
+.lado .pie b{display:block;color:#fff}
+.main{padding:28px;min-width:0}
+.main-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.main-h h2{font:400 34px/1.1 var(--serif);letter-spacing:-.01em}
+.main-h p{color:var(--suave);font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{padding:18px;border-radius:16px;background:var(--blanco);border:1px solid var(--linea)}
+.kpi small{font-size:13px;color:var(--suave);font-weight:600}
+.kpi b{display:block;font:600 30px/1.2 var(--serif)}
+.kpi span{font-size:12.5px;color:var(--suave)}
+.dos-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+.caja{background:var(--blanco);border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+.caja-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--linea)}
+.caja-h h3{font:600 17px/1.2 var(--sans)}
+.caja-h small{color:var(--suave);font-size:13px}
+.cita-f{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--linea)}
+.cita-f:last-child{border-bottom:0}
+.cita-f .h{font-weight:700;font-size:15px}
+.cita-f .h small{display:block;font-weight:500;color:var(--suave);font-size:12px}
+.cita-f b{font-size:15px}
+.cita-f .q{font-size:13px;color:var(--suave)}
+.estado{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:700;border:0}
+.est-pendiente{background:#FFF1DA;color:#8A5A00}
+.est-confirmada{background:var(--menta);color:var(--pino)}
+.est-atendida{background:#E6F2EA;color:var(--ok)}
+.est-noasistio{background:#FBE4DE;color:#B1412A}
+.semana{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:16px 18px}
+.sd{padding:10px;border-radius:12px;background:var(--fondo);text-align:center}
+.sd small{display:block;font-size:12px;color:var(--suave);text-transform:capitalize}
+.sd b{font:600 20px var(--serif)}
+.sd .barra{height:6px;border-radius:6px;background:#e6e4dd;margin-top:8px;overflow:hidden}
+.sd .barra i{display:block;height:100%;background:var(--pino)}
+.recordar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--linea);font-size:14.5px}
+.recordar small{display:block;color:var(--suave);font-size:12.5px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.buscar{flex:1;min-width:220px;height:42px;padding:0 14px;border:1.5px solid var(--linea);border-radius:12px;background:var(--blanco)}
+.tabla{width:100%;border-collapse:collapse;font-size:14.5px}
+.tabla th{text-align:left;padding:12px 16px;font-size:12px;font-weight:700;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--linea)}
+.tabla td{padding:13px 16px;border-bottom:1px solid var(--linea)}
+.tabla tr:last-child td{border-bottom:0}
+.tabla tr.clic{cursor:pointer}
+.tabla tr.clic:hover td{background:var(--fondo)}
+.scroll{overflow-x:auto}
+.ficha{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.ficha-p{padding:20px}
+.ficha-p .av{width:64px;height:64px;flex-basis:64px;font-size:24px}
+.ficha-p h3{font:600 22px/1.2 var(--serif);margin-top:12px}
+.ficha-p dl{margin:14px 0 0;display:grid;gap:8px;font-size:14px}
+.ficha-p dt{color:var(--suave);font-size:12.5px}
+.ficha-p dd{margin:0;font-weight:600}
+.alerta{margin-top:14px;padding:10px 12px;border-radius:10px;background:#FBE4DE;color:#9B3622;font-size:13.5px;font-weight:600}
+.odonto{padding:18px}
+.arcada{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.arcada+.arcada{margin-top:10px}
+.diente{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0}
+.diente i{display:block;width:100%;max-width:34px;aspect-ratio:.8;border-radius:8px 8px 12px 12px;border:2px solid #cfcbc0;background:#fff;position:relative}
+.arcada.inf .diente i{border-radius:12px 12px 8px 8px}
+.diente small{font-size:10.5px;color:var(--suave);font-weight:600}
+.diente.caries i{background:#F6C9BD;border-color:var(--coral)}
+.diente.caries i::after{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--coral)}
+.diente.obturado i{background:#CFE0F5;border-color:#3A6BB0}
+.diente.corona i{background:#F5E6B8;border-color:#B48A1E}
+.diente.endodoncia i{background:#fff;border-color:#7A4FB0}
+.diente.endodoncia i::after{content:"";position:absolute;left:44%;width:12%;top:15%;bottom:10%;background:#7A4FB0;border-radius:2px}
+.diente.ausente i{background:transparent;border-style:dashed;opacity:.5}
+.diente.ausente i::after{content:"×";position:absolute;inset:0;display:grid;place-items:center;font-size:18px;color:#999}
+.diente:hover i{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.leyenda button{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1.5px solid var(--linea);border-radius:999px;background:transparent;font-size:13px;font-weight:600}
+.leyenda button i{width:12px;height:12px;border-radius:3px;border:2px solid var(--c);background:var(--b)}
+.leyenda button.on{border-color:var(--tinta)}
+.evol{padding:0 18px 18px}
+.evol li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-top:1px dashed var(--linea);font-size:14px}
+.evol li span{color:var(--suave);font-size:13px}
+.evol form{display:flex;gap:8px;margin-top:12px}
+.evol input{flex:1;height:42px;padding:0 12px;border:1.5px solid var(--linea);border-radius:10px}
+.pres{width:100%;border-collapse:collapse;font-size:14px}
+.pres td{padding:10px 18px;border-top:1px solid var(--linea)}
+.pres td:last-child{text-align:right;font-weight:600}
+.pres tr.total td{font-size:16px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;z-index:80;transform:translateX(-50%);padding:12px 20px;border-radius:999px;background:var(--tinta);color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.menu-mov{display:none}
+
+@media (max-width:980px){
+  .hero,.agendar,.orto,.ubica,.dos-col,.ficha{grid-template-columns:1fr}
+  .resumen{position:static}
+  .trats,.equipo{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .app{grid-template-columns:1fr}
+  .lado{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px}
+  .lado .logo{margin:0 auto 8px 0;width:100%}
+  .lado .pie{display:none}
+  .nav{padding:9px 12px;font-size:14px}
+  .main{padding:20px}
+}
+@media (max-width:640px){
+  .menu{display:none}
+  .top .btn{margin-left:auto}
+  .trats,.equipo,.campos,.docs-sel{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  .semana{grid-template-columns:repeat(3,1fr)}
+  .arcada{gap:2px}
+  .diente small{font-size:9px}
+  .cita-f{grid-template-columns:54px 1fr}
+  .cita-f .estado{grid-column:2;justify-self:start}
+}
+</style>
 </head>
 <body>
-  <div class="app" id="admin-app">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><path d="M7.5 7.5 16.5 16.5M16.5 7.5l-9 9"/></svg></div>
-        <div><div class="brand-name">Consultorio Luisa</div><div class="brand-caption">Odontología integral</div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-diente" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 3c-2.5 0-4 2-4 5 0 3 1.5 4.5 2 7 .6 3 1 6 2.5 6s1.8-4 3-5.5c.4-.5 1.6-.5 2 0C13.7 17 14 21 15.5 21S17.4 18 18 15c.5-2.5 2-4 2-7 0-3-1.5-5-4-5-1.6 0-2.6 1-4 1S8.6 3 7 3z"/></symbol>
+  <symbol id="i-brillo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+  <symbol id="i-bracket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 12h18M6 9h4v6H6zM14 9h4v6h-4z"/></symbol>
+  <symbol id="i-raiz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3v18M8 7c0 4 4 5 4 9M16 7c0 4-4 5-4 9"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/></symbol>
+  <symbol id="i-nino" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 21c1-4 4-6 7-6s6 2 7 6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c1.8.6 3 2.3 3.5 5.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 11 12 4l9 7v9H3z"/></symbol>
+</svg>
+
+<div id="sitio">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" data-ir="sitio"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0F4C5C"/><path d="M9 17c1.6 2.4 3.6 3.5 6 3.5s4.4-1.1 6-3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="21.5" cy="10" r="2" fill="#E36F52"/></svg><span><b>Sonríe</b><small>odontología · Cabecera</small></span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#ortodoncia">Ortodoncia</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-sm" href="#agendar">Pedir cita</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="sello">Valoración inicial con radiografía · $60.000</span>
+      <h1>Odontología que te explica <em>antes</em> de tocar.</h1>
+      <p>Te mostramos en la pantalla lo que vemos en tu boca, te damos un presupuesto por escrito y decides con calma. Sin sorpresas en la factura.</p>
+      <div class="acts">
+        <a class="btn btn-coral" href="#agendar">Agendar valoración</a>
+        <a class="btn btn-line" href="https://wa.me/573176604250?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20tratamiento." target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
-      <div class="nav-label">Consultorio</div>
-      <nav class="nav" id="side-nav" aria-label="Navegación principal"></nav>
-      <div class="sidebar-note"><strong>Consultorio de demostración</strong><span>Datos ficticios para explorar el sistema.</span></div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
-        <div class="crumb"><strong id="crumb">Inicio</strong><span> &nbsp;·&nbsp; Consultorio</span></div>
-        <div class="top-actions">
-          <span class="demo"><i></i> Modo demostración</span>
-          <div class="doctor"><div class="doctor-avatar">DL</div><div><div class="doctor-name">Dra. Luisa</div><div class="doctor-role">Odontóloga</div></div></div>
-          <button class="mode-switch" type="button" data-mode="patient">Vista paciente</button>
-        </div>
-      </header>
-      <div class="content">
-        <section class="view active" id="view-inicio">
-          <div class="page-head">
-            <div><div class="eyebrow" id="today-label">Tu consultorio</div><h1>Hola, doctora Luisa</h1><p class="subtitle">Este es el resumen de tu consultorio para hoy.</p></div>
-            <button class="btn btn-quiet" type="button" data-modal="expense">− <span> Gasto</span></button>
-            <button class="btn btn-primary" type="button" data-modal="appointment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span> Nueva cita</span></button>
+      <div class="datos">
+        <div><b>14 años</b>en Cabecera</div>
+        <div><b>3 especialistas</b>en el mismo lugar</div>
+        <div><b>Hasta 12 cuotas</b>en ortodoncia</div>
+      </div>
+    </div>
+    <div class="tarjeta-cita">
+      <h3>Próximas citas disponibles</h3>
+      <p class="sub">Se actualiza con la agenda del consultorio.</p>
+      <div id="proximas"></div>
+      <a class="btn" style="width:100%;margin-top:14px" href="#agendar">Elegir mi hora</a>
+    </div>
+  </div>
+
+  <section class="sec alt" id="tratamientos">
+    <div class="wrap">
+      <div class="sec-h"><small>Tratamientos</small><h2>Lo que hacemos y cuánto cuesta</h2><p>Precios de referencia. El valor exacto depende de la valoración, y siempre te lo damos por escrito antes de empezar.</p></div>
+      <div class="trats" id="lista-trats"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="equipo">
+    <div class="wrap">
+      <div class="sec-h"><small>Equipo</small><h2>Quién te va a atender</h2></div>
+      <div class="equipo" id="lista-docs"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="agendar">
+    <div class="wrap">
+      <div class="sec-h"><small>Agendar</small><h2>Elige tu cita en un minuto</h2><p>Te llega la confirmación por WhatsApp y un recordatorio el día anterior.</p></div>
+      <div class="agendar">
+        <div>
+          <div class="bloque"><h3><span>1</span>Motivo de la cita</h3><div class="chips" id="a-motivos"></div></div>
+          <div class="bloque"><h3><span>2</span>Especialista</h3><div class="docs-sel" id="a-docs"></div></div>
+          <div class="bloque"><h3><span>3</span>Fecha y hora</h3>
+            <div class="cal-h"><button type="button" class="btn btn-line btn-sm" id="cal-prev" aria-label="Mes anterior">‹</button><b id="cal-mes"></b><button type="button" class="btn btn-line btn-sm" id="cal-sig" aria-label="Mes siguiente">›</button></div>
+            <div class="cal" id="a-cal"></div>
+            <p style="margin:16px 0 10px;font-size:14px;font-weight:600" id="a-hora-t">Elige un día para ver las horas</p>
+            <div class="horas" id="a-horas"></div>
           </div>
-          <div class="kpi-grid">
-            <article class="kpi"><div class="kpi-top"><span>Citas de hoy</span><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></div><div class="kpi-value" id="stat-appointments">8</div><div class="kpi-foot"><em>3 por confirmar</em> · agenda activa</div></article>
-            <article class="kpi"><div class="kpi-top"><span>Pacientes atendidos</span><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></span></div><div class="kpi-value" id="stat-patients">124</div><div class="kpi-foot"><em>+12 este mes</em> · historias clínicas</div></article>
-            <article class="kpi"><div class="kpi-top"><span>Ingresos del mes</span><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M7 15h3"/></svg></span></div><div class="kpi-value" id="income-month">$ 4.820.000</div><div class="kpi-foot"><em>↑ 8,4%</em> frente al mes pasado</div></article>
-            <article class="kpi"><div class="kpi-top"><span>Por cobrar</span><span class="kpi-icon" style="color:#b77957;background:var(--yellow-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="kpi-value" id="receivable-total">$ 240.000</div><div class="kpi-foot">2 pagos pendientes de registrar</div></article>
-          </div>
-          <div class="columns">
-            <section class="panel">
-              <div class="panel-head"><div><h2 class="panel-title">Agenda de hoy</h2><p class="panel-sub" id="agenda-date">Tus próximas consultas</p></div><button class="text-link" type="button" data-view="agenda">Ver agenda →</button></div>
-              <div class="appointment-list" id="today-appointments"></div>
-            </section>
-            <div>
-              <section class="welcome-card"><div class="welcome-label">Un día para sonreír</div><h2>Una buena atención empieza con una buena agenda.</h2><p>Tu consultorio, organizado en un solo lugar.</p><button class="btn" type="button" data-view="agenda">Revisar mi agenda <span aria-hidden="true">→</span></button></section>
-              <section class="panel" style="margin-top:13px">
-                <div class="panel-head"><div><h2 class="panel-title">Esta semana</h2><p class="panel-sub">Noviembre · vista rápida</p></div></div>
-                <div class="week" id="week-days"></div>
-              </section>
+          <div class="bloque"><h3><span>4</span>Tus datos</h3>
+            <div class="campos">
+              <label class="f">Nombre completo<input id="a-nombre" maxlength="50" autocomplete="name"></label>
+              <label class="f">Cédula<input id="a-cc" inputmode="numeric" maxlength="11"></label>
+              <label class="f">Celular<input id="a-cel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="300 000 0000"></label>
+              <label class="f">EPS o medicina prepagada<select id="a-eps"><option>Particular</option><option>Colsanitas</option><option>Sura prepagada</option><option>Coomeva MP</option></select></label>
             </div>
           </div>
-          <div class="panel-head" style="padding:0 2px 12px;border:0"><h2 class="panel-title">Accesos rápidos</h2></div>
-          <div class="quick-grid">
-            <button class="quick-card" type="button" data-modal="patient"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span><strong>Nuevo paciente</strong><span>Crear ficha básica</span></span></button>
-            <button class="quick-card" type="button" data-modal="payment"><span class="quick-icon" style="color:#5679af;background:var(--blue-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M7 15h3"/></svg></span><span><strong>Registrar pago</strong><span>Actualizar caja</span></span></button>
-            <button class="quick-card" type="button" data-view="tratamientos"><span class="quick-icon" style="color:#b77957;background:var(--coral-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-2-2-7-1-8 3-1 5 2 14 5 15 2 1 2-5 3-5s1 6 3 5c3-1 6-10 5-15-1-4-6-5-8-3z"/></svg></span><span><strong>Ver tratamientos</strong><span>Servicios y precios</span></span></button>
-          </div>
-        </section>
-        <section class="view" id="view-agenda">
-          <div class="page-head"><div><div class="eyebrow">Organización diaria</div><h1>Agenda de citas</h1><p class="subtitle">Consultas y procedimientos programados.</p></div><button class="btn btn-primary" type="button" data-modal="appointment">＋ <span> Nueva cita</span></button></div>
-          <div class="toolbar"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="appointment-search" type="search" placeholder="Buscar paciente o tratamiento" aria-label="Buscar cita"></div><input class="btn btn-quiet" id="date-filter" type="date" aria-label="Filtrar citas por fecha"></div>
-          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Citas programadas</h2><p class="panel-sub" id="appointment-count">Consultorio principal</p></div><span class="status">Abierto</span></div><div class="appointment-list" id="all-appointments"></div></section>
-        </section>
-        <section class="view" id="view-pacientes">
-          <div class="page-head"><div><div class="eyebrow">Atención cercana</div><h1>Pacientes</h1><p class="subtitle">Directorio de pacientes del consultorio.</p></div><button class="btn btn-primary" type="button" data-modal="patient">＋ <span> Nuevo paciente</span></button></div>
-          <div class="toolbar"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="patient-search" type="search" placeholder="Buscar por nombre o teléfono" aria-label="Buscar paciente"></div></div>
-          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Directorio</h2><p class="panel-sub" id="patient-count">Pacientes registrados</p></div></div><div class="table-wrap"><table><thead><tr><th>Paciente</th><th>Teléfono</th><th>Última visita</th><th>Próxima cita</th><th>Estado</th></tr></thead><tbody id="patients-table"></tbody></table></div></section>
-        </section>
-        <section class="view" id="view-tratamientos">
-          <div class="page-head"><div><div class="eyebrow">Servicios del consultorio</div><h1>Tratamientos</h1><p class="subtitle">Tarifas de referencia para esta simulación.</p></div><button class="btn btn-primary" type="button" data-modal="service">＋ <span> Nuevo servicio</span></button></div>
-          <div class="treatment-grid" id="treatments-grid"></div>
-        </section>
-        <section class="view" id="view-caja">
-          <div class="page-head"><div><div class="eyebrow">Control sencillo</div><h1>Caja y pagos</h1><p class="subtitle">Resumen de ingresos y pagos recientes.</p></div><button class="btn btn-primary" type="button" data-modal="payment">＋ <span> Registrar pago</span></button></div>
-          <div class="summary-grid"><div class="summary-box"><span>Ingresos este mes</span><strong id="cash-income">$ 4.820.000</strong></div><div class="summary-box"><span>Pagos registrados</span><strong id="payment-count">36</strong></div><div class="summary-box"><span>Saldo pendiente</span><strong id="cash-receivable">$ 240.000</strong></div></div>
-          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Pagos recientes</h2><p class="panel-sub">Movimientos de demostración</p></div></div><div class="table-wrap"><table><thead><tr><th>Paciente</th><th>Concepto</th><th>Fecha</th><th>Método</th><th>Valor</th></tr></thead><tbody id="payments-table"></tbody></table></div></section>
-        </section>
-        <section class="view" id="view-inventario">
-          <div class="page-head"><div><div class="eyebrow">Materiales clínicos</div><h1>Inventario</h1><p class="subtitle">Suministros de uso frecuente del consultorio.</p></div></div>
-          <div class="summary-grid"><div class="summary-box"><span>Productos registrados</span><strong>6 insumos</strong></div><div class="summary-box"><span>Por reponer</span><strong class="stock-low" id="low-stock-count">2 alertas</strong></div><div class="summary-box"><span>Última revisión</span><strong style="font-size:15px">Hoy</strong></div></div>
-          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Insumos disponibles</h2><p class="panel-sub">Existencias de ejemplo</p></div></div><div class="table-wrap"><table><thead><tr><th>Insumo</th><th>Categoría</th><th>Existencia</th><th>Mínimo</th><th>Estado</th></tr></thead><tbody id="inventory-table"></tbody></table></div></section>
-        </section>
-        <section class="view" id="view-historias">
-          <div class="page-head"><div><div class="eyebrow">Registro de demostración</div><h1>Historias clínicas</h1><p class="subtitle">Notas ficticias para explorar el flujo de atención.</p></div><button class="btn btn-primary" type="button" data-modal="record">＋ <span> Nueva nota</span></button></div>
-          <div class="disclaimer">⚠ Simulador: no introduzcas datos clínicos reales. Esta página no es un sistema clínico seguro ni reemplaza una historia clínica oficial.</div>
-          <div class="toolbar"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="record-search" type="search" placeholder="Buscar por paciente o motivo" aria-label="Buscar historia clínica"></div></div>
-          <div class="record-grid" id="records-list"></div>
-        </section>
-        <section class="view" id="view-planes">
-          <div class="page-head"><div><div class="eyebrow">Programas del consultorio</div><h1>Planes de cuidado</h1><p class="subtitle">Paquetes informativos de ejemplo; valoración profesional según cada caso.</p></div><button class="btn btn-primary" type="button" data-modal="plan">＋ <span> Crear plan</span></button></div>
-          <div class="treatment-grid" id="plans-grid"></div>
-        </section>
-        <section class="view" id="view-gastos">
-          <div class="page-head"><div><div class="eyebrow">Administración</div><h1>Gastos del consultorio</h1><p class="subtitle">Seguimiento de gastos de operación de demostración.</p></div><button class="btn btn-primary" type="button" data-modal="expense">＋ <span> Registrar gasto</span></button></div>
-          <div class="summary-grid"><div class="summary-box"><span>Gastos del mes</span><strong id="expense-total">$ 1.240.000</strong></div><div class="summary-box"><span>Movimientos</span><strong id="expense-count">4</strong></div><div class="summary-box"><span>Último registro</span><strong style="font-size:15px">Hoy</strong></div></div>
-          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Movimientos recientes</h2><p class="panel-sub">Costos y gastos</p></div></div><div class="table-wrap"><table><thead><tr><th>Concepto</th><th>Categoría</th><th>Fecha</th><th>Método</th><th>Valor</th></tr></thead><tbody id="expenses-table"></tbody></table></div></section>
-        </section>
-        <section class="view" id="view-facturas">
-          <div class="page-head"><div><div class="eyebrow">Documentos de ejemplo</div><h1>Facturas y cobros</h1><p class="subtitle">Control interno de servicios y saldos simulados.</p></div><button class="btn btn-primary" type="button" data-modal="invoice">＋ <span> Crear cobro</span></button></div>
-          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Facturas recientes</h2><p class="panel-sub">No son documentos fiscales válidos</p></div></div><div class="table-wrap"><table><thead><tr><th>Número</th><th>Paciente</th><th>Concepto</th><th>Fecha</th><th>Total</th><th>Estado</th></tr></thead><tbody id="invoices-table"></tbody></table></div></section>
-        </section>
-        <section class="view" id="view-informes">
-          <div class="page-head"><div><div class="eyebrow">Actividad del consultorio</div><h1>Informes</h1><p class="subtitle">Indicadores y movimientos ficticios para esta demostración.</p></div></div>
-          <div class="kpi-grid">
-            <article class="kpi"><div class="kpi-top"><span>Atenciones del mes</span><span class="kpi-icon">✚</span></div><div class="kpi-value" id="report-visits">86</div><div class="kpi-foot">Consultas y controles</div></article>
-            <article class="kpi"><div class="kpi-top"><span>Tratamiento más solicitado</span><span class="kpi-icon">↗</span></div><div class="kpi-value" style="font-size:19px">Limpieza</div><div class="kpi-foot">22 atenciones</div></article>
-            <article class="kpi"><div class="kpi-top"><span>Ticket promedio</span><span class="kpi-icon">$</span></div><div class="kpi-value">$ 142 mil</div><div class="kpi-foot">Ingresos / atenciones</div></article>
-            <article class="kpi"><div class="kpi-top"><span>Ocupación agenda</span><span class="kpi-icon">◷</span></div><div class="kpi-value">76%</div><div class="kpi-foot">Horas reservadas del mes</div></article>
-          </div>
-          <div class="report-grid">
-            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Ingresos por semana</h2><p class="panel-sub">Valores de ejemplo · COP</p></div></div><div class="panel-body"><div class="report-bars" id="report-bars"></div></div></section>
-            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Servicios del mes</h2><p class="panel-sub">Distribución simulada</p></div></div><div class="panel-body" id="report-services"></div></section>
-          </div>
-        </section>
+        </div>
+        <aside class="resumen" aria-live="polite" id="resumen">
+          <h3>Tu cita</h3>
+          <dl>
+            <div><dt>Motivo</dt><dd id="r-motivo">—</dd></div>
+            <div><dt>Especialista</dt><dd id="r-doc">—</dd></div>
+            <div><dt>Fecha</dt><dd id="r-fecha">—</dd></div>
+            <div><dt>Hora</dt><dd id="r-hora">—</dd></div>
+            <div><dt>Valor consulta</dt><dd id="r-valor">—</dd></div>
+          </dl>
+          <button class="btn" type="button" id="r-ok">Confirmar cita</button>
+          <p class="error" id="r-error" role="alert"></p>
+          <p class="nota">Si no puedes venir, avísanos con 24 horas para darle el espacio a otro paciente.</p>
+        </aside>
       </div>
-    </main>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil"></nav>
-  </div>
-  <div id="patient-app" class="patient-site" hidden>
-    <header class="patient-header">
-      <a class="patient-brand" href="#" aria-label="Consultorio Luisa, inicio"><span class="brand-mark" aria-hidden="true">✦</span>Consultorio Luisa</a>
-      <nav class="patient-links" aria-label="Navegación para pacientes"><a href="#portal-services">Servicios</a><a href="#portal-booking">Reservar cita</a><a href="#portal-about">El consultorio</a></nav>
-      <button class="mode-switch" type="button" data-mode="admin">Panel del consultorio</button>
-    </header>
-    <main>
-      <section class="patient-hero">
-        <div class="patient-hero-inner">
-          <div><div class="eyebrow">Odontología integral · Atención con cita previa</div><h1>Una sonrisa cuidada empieza aquí.</h1><p>Agenda tu consulta con la doctora Luisa. Revisa los servicios, elige el horario que te convenga y envía tu solicitud en unos pasos.</p><div class="patient-hero-actions"><a class="btn btn-primary" href="#portal-booking">Agendar una cita →</a><a class="btn btn-quiet" href="#portal-services">Ver servicios</a></div></div>
-          <aside class="hero-note"><div class="tooth" aria-hidden="true">✦</div><div><strong>Atención cercana y clara</strong><span>Primero conversamos sobre tus necesidades; cada tratamiento se define en consulta.</span></div></aside>
+    </div>
+  </section>
+
+  <section class="sec" id="ortodoncia">
+    <div class="wrap">
+      <div class="sec-h"><small>Ortodoncia</small><h2>¿Cuánto pagarías al mes por tus brackets?</h2></div>
+      <div class="orto">
+        <div>
+          <label>Tipo de ortodoncia<select id="o-tipo" style="height:46px;border:1.5px solid var(--linea);border-radius:12px;padding:0 12px;background:var(--fondo)"><option value="3200000">Brackets metálicos · $3.200.000</option><option value="4600000">Brackets estéticos (zafiro) · $4.600.000</option><option value="7900000">Alineadores transparentes · $7.900.000</option></select></label>
+          <label>Cuota inicial: <b id="o-ini-t"></b><input type="range" id="o-ini" min="20" max="50" step="5" value="30"></label>
+          <label>Número de cuotas: <b id="o-n-t"></b><input type="range" id="o-n" min="3" max="12" step="1" value="10"></label>
+          <p style="font-size:13px;color:var(--suave)">Sin intereses con el consultorio. Los controles mensuales están incluidos durante todo el tratamiento.</p>
         </div>
-      </section>
-      <section class="portal-section" id="portal-services"><div class="portal-section-head"><div><div class="eyebrow">Servicios</div><h2>¿En qué podemos ayudarte?</h2><p>Conoce algunos de los servicios del consultorio. El diagnóstico y el plan final se acuerdan durante la valoración.</p></div></div><div class="portal-treatments" id="portal-treatments"></div></section>
-      <section class="portal-section" id="portal-booking" style="padding-top:12px"><div class="portal-section-head"><div><div class="eyebrow">Reserva en línea</div><h2>Solicita tu cita</h2><p>Completa tus datos y el consultorio confirmará la disponibilidad.</p></div></div>
-        <div class="portal-booking">
-          <aside class="portal-booking-aside"><div class="tooth" aria-hidden="true">✦</div><h3>Tu próxima visita, más fácil.</h3><p>Elige servicio y horario de preferencia. Esta demostración no envía datos ni confirma citas reales.</p><ul><li>Solicitud sin pago en línea</li><li>Confirmación pendiente del consultorio</li><li>Datos de prueba solamente</li></ul></aside>
-          <form class="portal-form" id="public-booking-form">
-            <div class="field"><label for="public-name">Nombre completo</label><input id="public-name" name="name" autocomplete="name" placeholder="Tu nombre" required></div>
-            <div class="field"><label for="public-phone">Teléfono</label><input id="public-phone" name="phone" type="tel" autocomplete="tel" placeholder="Número de contacto" required minlength="7"></div>
-            <div class="field"><label for="public-treatment">Servicio de interés</label><select id="public-treatment" name="treatment" required></select></div>
-            <div class="field"><label for="public-date">Fecha preferida</label><input id="public-date" name="date" type="date" required></div>
-            <div class="field"><label for="public-time">Hora preferida</label><select id="public-time" name="time" required><option value="">Selecciona un horario</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></div>
-            <div class="field"><label for="public-email">Correo (opcional)</label><input id="public-email" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com"></div>
-            <button class="btn btn-primary" type="submit">Solicitar disponibilidad →</button>
-          </form>
+        <div class="res">
+          <div><span>Cuota inicial</span><b id="o-ini-v"></b></div>
+          <div><span>Cuota mensual</span><span class="grande" id="o-cuota"></span></div>
+          <div><span>Duración estimada</span><b id="o-dur"></b></div>
+          <a class="btn" style="width:100%;margin-top:12px" href="#agendar" id="o-agendar">Agendar valoración de ortodoncia</a>
         </div>
-      </section>
-      <section class="portal-section" id="portal-about" style="padding-top:5px"><div class="portal-section-head"><div><div class="eyebrow">Consultorio</div><h2>Atención con confianza y claridad</h2><p>La valoración inicial permite conversar sobre tus objetivos y resolver tus dudas antes de decidir los siguientes pasos. Horarios sujetos a confirmación.</p></div></div></section>
-    </main>
-    <footer class="portal-foot"><div class="portal-foot-inner"><div><strong>Consultorio Luisa · Odontología integral</strong><p style="margin-top:5px">Sitio de demostración · No se realizan cobros ni se confirman citas reales.</p></div><button class="mode-switch" type="button" data-mode="admin">Acceso al panel</button></div></footer>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="preguntas">
+    <div class="wrap">
+      <div class="sec-h"><small>Preguntas</small><h2>Lo que más nos preguntan</h2></div>
+      <div class="faq">
+        <details><summary>¿La valoración incluye radiografía?</summary><p>Sí. Tomamos una radiografía panorámica digital en el consultorio y te la enviamos al correo.</p></details>
+        <details><summary>¿Atienden niños?</summary><p>Desde los 3 años. La primera cita es corta y de juego, para que se acostumbren a la silla.</p></details>
+        <details><summary>¿Reciben prepagada?</summary><p>Tenemos convenio con Colsanitas, Sura y Coomeva MP. Trae tu carné y la orden si tu plan la pide.</p></details>
+        <details><summary>¿Qué pasa si tengo dolor fuerte?</summary><p>Escríbenos al WhatsApp. Siempre guardamos dos espacios al día para urgencias.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="ubica">
+        <iframe title="Mapa de Cabecera, Bucaramanga" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Cabecera%20del%20Llano%2C%20Bucaramanga&output=embed"></iframe>
+        <div class="txt">
+          <b>Carrera 35 #48-20, consultorio 304<br>Edificio Torre Médica, Cabecera</b>
+          <table class="horario">
+            <tr><td>Lunes a viernes</td><td>7:00 a. m. – 6:00 p. m.</td></tr>
+            <tr><td>Sábados</td><td>8:00 a. m. – 12:00 m.</td></tr>
+            <tr><td>Urgencias</td><td>317 660 4250</td></tr>
+          </table>
+          <p style="color:var(--suave);font-size:14.5px">El edificio tiene parqueadero para pacientes en el sótano 1. Pide el sello en recepción.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Sonríe Odontología · Cabecera, Bucaramanga · Negocio ficticio: ejemplo hecho por CD Sistemas.</span>
+    <button type="button" class="link" data-ir="panel">Entrar como consultorio</button>
   </div>
-  <div class="overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <form class="modal" id="modal-form">
-      <div class="modal-head"><div><h2 id="modal-title"></h2><p id="modal-description"></p></div><button class="close" type="button" id="close-modal" aria-label="Cerrar">×</button></div>
-      <div class="form-grid" id="modal-fields"></div>
-      <div class="modal-actions"><button class="btn btn-quiet" type="button" id="cancel-modal">Cancelar</button><button class="btn btn-primary" type="submit">Guardar</button></div>
-    </form>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-    (function () {
-      const icon = {
-        inicio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg>',
-        agenda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
-        pacientes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg>',
-        tratamientos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-2-2-7-1-8 3-1 5 2 14 5 15 2 1 2-5 3-5s1 6 3 5c3-1 6-10 5-15-1-4-6-5-8-3z"/></svg>',
-        caja: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M7 15h3"/></svg>',
-        inventario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5M12 13v8"/></svg>',
-        historias: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>',
-        planes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="18" cy="19" r="2"/></svg>',
-        gastos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v16h16"/><path d="m7 9 4 4 3-3 5 5"/></svg>',
-        facturas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
-        informes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg>'
-      };
-      const pages = [
-        { id: 'inicio', label: 'Inicio' }, { id: 'agenda', label: 'Agenda' },
-        { id: 'pacientes', label: 'Pacientes' }, { id: 'historias', label: 'Historias clínicas' },
-        { id: 'tratamientos', label: 'Tratamientos' }, { id: 'planes', label: 'Planes de cuidado' },
-        { id: 'inventario', label: 'Inventario' }, { id: 'caja', label: 'Caja y pagos' },
-        { id: 'gastos', label: 'Gastos' }, { id: 'facturas', label: 'Facturas' },
-        { id: 'informes', label: 'Informes' }
-      ];
-      const today = new Date();
-      const localDate = function (date) {
-        return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
-      };
-      const dayName = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).format(today);
-      document.getElementById('today-label').textContent = dayName;
-      document.getElementById('agenda-date').textContent = dayName + ' · Consultorio principal';
+</footer>
+</div>
 
-      document.getElementById('side-nav').innerHTML = pages.map(function (page) {
-        return '<button class="nav-item' + (page.id === 'inicio' ? ' active' : '') + '" type="button" data-view="' + page.id + '">' + icon[page.id] + '<span>' + page.label + '</span></button>';
-      }).join('');
-      const mobileNav = document.getElementById('mobile-nav');
-      mobileNav.innerHTML = pages.slice(0, 3).concat([pages[7]]).map(function (page) {
-        return '<button class="mobile-item' + (page.id === 'inicio' ? ' active' : '') + '" type="button" data-view="' + page.id + '">' + icon[page.id] + '<span>' + page.label.split(' ')[0] + '</span></button>';
-      }).join('') + '<button class="mobile-item" type="button" data-more-toggle aria-expanded="false">' + icon.inventario + '<span>Más</span></button><div class="mobile-more" id="mobile-more">' +
-        pages.filter(function (page) { return !['inicio', 'agenda', 'pacientes', 'caja'].includes(page.id); }).map(function (page) {
-          return '<button type="button" data-view="' + page.id + '">' + icon[page.id] + '<span>' + page.label + '</span></button>';
-        }).join('') + '</div>';
+<div id="panel" class="app" hidden>
+  <aside class="lado">
+    <a class="logo" href="#" data-ir="sitio"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#fff"/><path d="M9 17c1.6 2.4 3.6 3.5 6 3.5s4.4-1.1 6-3.5" fill="none" stroke="#0F4C5C" stroke-width="2.2" stroke-linecap="round"/><circle cx="21.5" cy="10" r="2" fill="#E36F52"/></svg><span><b>Sonríe</b><small>consultorio</small></span></a>
+    <button class="nav on" type="button" data-v="hoy"><svg><use href="#i-casa"/></svg>Hoy</button>
+    <button class="nav" type="button" data-v="agenda"><svg><use href="#i-cal"/></svg>Agenda <span class="badge" id="b-pend">0</span></button>
+    <button class="nav" type="button" data-v="pacientes"><svg><use href="#i-gente"/></svg>Pacientes</button>
+    <button class="nav" type="button" data-v="recordatorios"><svg><use href="#i-bell"/></svg>Recordatorios</button>
+    <button class="nav" type="button" data-ir="sitio"><svg><use href="#i-diente"/></svg>Ver la página</button>
+    <div class="pie"><b>Dra. Luisa Pinzón</b>Directora · recepción: Diana</div>
+  </aside>
+  <main class="main" id="vista"></main>
+</div>
 
-      const patients = [
-        { name: 'Valentina Rojas', phone: '300 456 7821', last: '10 nov', next: 'Hoy · 9:00', tone: 'pink' },
-        { name: 'Mateo Fernández', phone: '315 208 1140', last: '06 nov', next: 'Hoy · 10:30', tone: '' },
-        { name: 'Isabella Castro', phone: '310 671 9032', last: '28 oct', next: 'Hoy · 11:15', tone: 'gold' },
-        { name: 'Sebastián Gómez', phone: '318 435 6201', last: '22 oct', next: 'Mañana · 8:30', tone: '' },
-        { name: 'Camila Torres', phone: '301 550 4812', last: '15 oct', next: 'Sin cita', tone: 'pink' }
-      ];
-      const appointments = [
-        { time: '09:00', patient: 'Valentina Rojas', treatment: 'Limpieza dental', status: 'Confirmada', tone: 'pink' },
-        { time: '10:30', patient: 'Mateo Fernández', treatment: 'Valoración inicial', status: 'Por confirmar', tone: '' },
-        { time: '11:15', patient: 'Isabella Castro', treatment: 'Control de ortodoncia', status: 'Confirmada', tone: 'gold' },
-        { time: '14:00', patient: 'Sebastián Gómez', treatment: 'Resina · pieza 16', status: 'Confirmada', tone: '' },
-        { time: '15:30', patient: 'Camila Torres', treatment: 'Blanqueamiento', status: 'Por confirmar', tone: 'pink' }
-      ];
-      appointments.forEach(function (appointment) { appointment.date = localDate(today); });
-      const treatments = [
-        ['◌', 'Valoración inicial', 'Revisión y diagnóstico general.', '$ 60.000', '30 min'],
-        ['✦', 'Limpieza dental', 'Profilaxis y cuidado preventivo.', '$ 120.000', '45 min'],
-        ['⌁', 'Resina estética', 'Restauración dental en resina.', '$ 180.000', '60 min'],
-        ['◉', 'Blanqueamiento', 'Tratamiento estético de sonrisa.', '$ 450.000', '90 min'],
-        ['⌘', 'Control ortodoncia', 'Seguimiento y ajuste mensual.', '$ 100.000', '30 min'],
-        ['＋', 'Extracción sencilla', 'Procedimiento odontológico básico.', '$ 160.000', '45 min']
-      ];
-      const payments = [
-        ['Valentina Rojas', 'Limpieza dental', 'Hoy', 'Transferencia', '$ 120.000'],
-        ['Daniela Muñoz', 'Control ortodoncia', 'Ayer', 'Tarjeta', '$ 100.000'],
-        ['Juan David López', 'Resina estética', 'Ayer', 'Efectivo', '$ 180.000'],
-        ['Isabella Castro', 'Valoración inicial', '12 nov', 'Transferencia', '$ 60.000']
-      ];
-      const inventory = [
-        ['Guantes de nitrilo', 'Bioseguridad', '12 cajas', '5 cajas'],
-        ['Mascarillas', 'Bioseguridad', '8 cajas', '5 cajas'],
-        ['Resina compuesta', 'Material clínico', '3 unidades', '4 unidades'],
-        ['Anestesia local', 'Material clínico', '18 unidades', '10 unidades'],
-        ['Vasos desechables', 'Desechables', '2 paquetes', '4 paquetes'],
-        ['Hilo dental', 'Higiene oral', '15 unidades', '8 unidades']
-      ];
-      const clinicalRecords = [
-        { id: 'HC-1024', patient: 'Valentina Rojas', date: '12 nov', reason: 'Control preventivo', notes: 'Registro de muestra: seguimiento general y próxima revisión sugerida en consulta.' },
-        { id: 'HC-1023', patient: 'Mateo Fernández', date: '06 nov', reason: 'Valoración inicial', notes: 'Registro ficticio de valoración; plan pendiente de revisión profesional.' },
-        { id: 'HC-1022', patient: 'Isabella Castro', date: '28 oct', reason: 'Control de ortodoncia', notes: 'Nota de ejemplo; confirmar indicaciones directamente con la profesional tratante.' },
-        { id: 'HC-1021', patient: 'Sebastián Gómez', date: '22 oct', reason: 'Restauración dental', notes: 'Resumen clínico de demostración sin datos médicos reales.' }
-      ];
-      const carePlans = [
-        ['Prevención', '2 controles y limpieza según valoración profesional.', '$ 220.000', 'Ciclo de cuidado'],
-        ['Sonrisa', 'Valoración estética y opciones de tratamiento personalizadas.', 'Desde $ 180.000', 'Sujeto a consulta'],
-        ['Familiar', 'Acompañamiento para organizar las citas de la familia.', 'Personalizado', 'Cotizar en consulta']
-      ];
-      const expenses = [
-        ['Material de bioseguridad', 'Insumos', 'Hoy', 'Transferencia', 320000],
-        ['Servicios públicos', 'Operación', 'Ayer', 'Transferencia', 285000],
-        ['Mantenimiento de equipo', 'Mantenimiento', '10 nov', 'Efectivo', 410000],
-        ['Papelería', 'Administración', '08 nov', 'Tarjeta', 225000]
-      ];
-      const invoices = [
-        ['FV-0248', 'Valentina Rojas', 'Limpieza dental', 'Hoy', '$ 120.000', 'Pagada'],
-        ['FV-0247', 'Mateo Fernández', 'Valoración inicial', 'Ayer', '$ 60.000', 'Pendiente'],
-        ['FV-0246', 'Isabella Castro', 'Control ortodoncia', '12 nov', '$ 100.000', 'Pagada'],
-        ['FV-0245', 'Sebastián Gómez', 'Resina estética', '11 nov', '$ 180.000', 'Pendiente']
-      ];
-      let monthIncome = 4820000;
-      const initials = function (name) { return name.split(' ').slice(0, 2).map(function (part) { return part[0]; }).join('').toUpperCase(); };
-      const escapeHtml = function (value) {
-        return String(value).replace(/[&<>"']/g, function (char) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
-        });
-      };
-      function appointmentMarkup(item, index) {
-        const statusClass = item.status === 'Atendida' ? 'done' : (item.status === 'Por confirmar' ? 'pending' : '');
-        return '<div class="appointment"><span class="time">' + escapeHtml(item.time) + '</span><div class="patient-line"><span class="patient-avatar ' + escapeHtml(item.tone || '') + '">' + escapeHtml(initials(item.patient)) + '</span><span class="patient-info"><strong>' + escapeHtml(item.patient) + '</strong><span>' + escapeHtml(item.treatment) + '</span></span></div><button class="status ' + statusClass + '" type="button" data-appointment="' + index + '" aria-label="Cambiar estado de ' + escapeHtml(item.patient) + '">' + escapeHtml(item.status) + '</button></div>';
-      }
-      function renderAppointments(query) {
-        const selectedDate = document.getElementById('date-filter').value || localDate(today);
-        const filtered = appointments.map(function (item, index) { return { item: item, index: index }; }).filter(function (entry) {
-          return entry.item.date === selectedDate && (!query || (entry.item.patient + ' ' + entry.item.treatment).toLowerCase().includes(query.toLowerCase()));
-        });
-        const todayAppointments = appointments.map(function (item, index) { return { item: item, index: index }; }).filter(function (entry) { return entry.item.date === localDate(today); });
-        document.getElementById('today-appointments').innerHTML = todayAppointments.slice(0, 4).map(function (entry) { return appointmentMarkup(entry.item, entry.index); }).join('') || '<div class="empty">No tienes citas agendadas para hoy.</div>';
-        document.getElementById('all-appointments').innerHTML = filtered.length ? filtered.map(function (entry) { return appointmentMarkup(entry.item, entry.index); }).join('') : '<div class="empty">No encontramos citas con esa búsqueda.</div>';
-        document.getElementById('appointment-count').textContent = filtered.length + ' consultas · Consultorio principal';
-        document.getElementById('stat-appointments').textContent = todayAppointments.length + 3;
-        document.querySelectorAll('#today-appointments .status').forEach(function (button) { button.disabled = true; });
-      }
-      function renderPatients(query) {
-        const filtered = patients.filter(function (patient) { return !query || (patient.name + ' ' + patient.phone).toLowerCase().includes(query.toLowerCase()); });
-        document.getElementById('patients-table').innerHTML = filtered.map(function (patient) {
-          return '<tr><td><strong>' + escapeHtml(patient.name) + '</strong></td><td>' + escapeHtml(patient.phone) + '</td><td>' + escapeHtml(patient.last) + '</td><td>' + escapeHtml(patient.next) + '</td><td><span class="status">Activo</span></td></tr>';
-        }).join('') || '<tr><td colspan="5" class="empty">No encontramos pacientes con esa búsqueda.</td></tr>';
-        document.getElementById('patient-count').textContent = filtered.length + ' pacientes registrados';
-        document.getElementById('stat-patients').textContent = patients.length + 119;
-      }
-      function renderTreatments() {
-        document.getElementById('treatments-grid').innerHTML = treatments.map(function (item) {
-          return '<article class="treatment"><span class="treatment-icon">' + item[0] + '</span><h3>' + escapeHtml(item[1]) + '</h3><p>' + escapeHtml(item[2]) + '</p><div class="treatment-foot"><span class="price">' + escapeHtml(item[3]) + '</span><span class="duration">' + escapeHtml(item[4]) + '</span></div></article>';
-        }).join('');
-        document.getElementById('portal-treatments').innerHTML = treatments.map(function (item) {
-          return '<article class="portal-treatment"><span class="treatment-icon">' + item[0] + '</span><h3>' + escapeHtml(item[1]) + '</h3><p>' + escapeHtml(item[2]) + '</p><strong>' + escapeHtml(item[3]) + ' · ' + escapeHtml(item[4]) + '</strong></article>';
-        }).join('');
-        document.getElementById('public-treatment').innerHTML = '<option value="">Selecciona un servicio</option>' + treatments.map(function (item) {
-          return '<option value="' + escapeHtml(item[1]) + '">' + escapeHtml(item[1]) + '</option>';
-        }).join('');
-      }
-      function updatePublicSlots() {
-        const dateField = document.getElementById('public-date');
-        const timeField = document.getElementById('public-time');
-        const selected = timeField.value;
-        const times = ['08:00', '09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00'];
-        timeField.innerHTML = '<option value="">Selecciona un horario</option>' + times.map(function (time) {
-          const occupied = appointments.some(function (item) { return item.date === dateField.value && item.time === time; });
-          return '<option value="' + time + '"' + (occupied ? ' disabled' : '') + '>' + time + (occupied ? ' · No disponible' : '') + '</option>';
-        }).join('');
-        if (times.includes(selected) && !appointments.some(function (item) { return item.date === dateField.value && item.time === selected; })) timeField.value = selected;
-      }
-      function renderRecords(query) {
-        const filtered = clinicalRecords.filter(function (record) { return !query || (record.patient + ' ' + record.reason).toLowerCase().includes(query.toLowerCase()); });
-        document.getElementById('records-list').innerHTML = filtered.map(function (record) {
-          return '<article class="record-card"><h3>' + escapeHtml(record.patient) + '</h3><p>' + escapeHtml(record.reason) + ' · ' + escapeHtml(record.date) + '</p><div class="record-foot"><span>' + escapeHtml(record.id) + '</span><button class="text-link" type="button" data-record-open="' + escapeHtml(record.id) + '">Ver nota →</button></div></article>';
-        }).join('') || '<div class="empty">No hay notas clínicas para esa búsqueda.</div>';
-      }
-      function renderInventory() {
-        document.getElementById('inventory-table').innerHTML = inventory.map(function (row, index) {
-          const low = parseInt(row[2], 10) < parseInt(row[3], 10);
-          return '<tr><td><strong>' + escapeHtml(row[0]) + '</strong></td><td>' + escapeHtml(row[1]) + '</td><td>' + escapeHtml(row[2]) + '</td><td>' + escapeHtml(row[3]) + '</td><td><span class="status ' + (low ? 'pending' : '') + '">' + (low ? 'Reponer' : 'Disponible') + '</span> <button class="text-link" type="button" data-stock="' + index + '">+5</button></td></tr>';
-        }).join('');
-        const lowCount = inventory.filter(function (row) { return parseInt(row[2], 10) < parseInt(row[3], 10); }).length;
-        document.getElementById('low-stock-count').textContent = lowCount + ' alertas';
-      }
-      function renderPayments() {
-        document.getElementById('payments-table').innerHTML = payments.map(function (row) {
-          return '<tr>' + row.map(function (cell, index) { return '<td>' + (index === 0 ? '<strong>' + escapeHtml(cell) + '</strong>' : escapeHtml(cell)) + '</td>'; }).join('') + '</tr>';
-        }).join('');
-        document.getElementById('payment-count').textContent = payments.length + 32;
-        renderFinancialSummary();
-      }
-      function renderExpenses() {
-        document.getElementById('expenses-table').innerHTML = expenses.map(function (row) {
-          return '<tr><td><strong>' + escapeHtml(row[0]) + '</strong></td><td>' + escapeHtml(row[1]) + '</td><td>' + escapeHtml(row[2]) + '</td><td>' + escapeHtml(row[3]) + '</td><td>$ ' + Number(row[4]).toLocaleString('es-CO') + '</td></tr>';
-        }).join('');
-        const total = expenses.reduce(function (sum, row) { return sum + Number(row[4]); }, 0);
-        document.getElementById('expense-total').textContent = '$ ' + total.toLocaleString('es-CO');
-        document.getElementById('expense-count').textContent = expenses.length;
-      }
-      function renderInvoices() {
-        document.getElementById('invoices-table').innerHTML = invoices.map(function (row, index) {
-          return '<tr><td>' + escapeHtml(row[0]) + '</td><td><strong>' + escapeHtml(row[1]) + '</strong></td><td>' + escapeHtml(row[2]) + '</td><td>' + escapeHtml(row[3]) + '</td><td>' + escapeHtml(row[4]) + '</td><td><button class="status ' + (row[5] === 'Pagada' ? '' : 'pending') + '" type="button" data-invoice-status="' + index + '">' + escapeHtml(row[5]) + '</button></td></tr>';
-        }).join('');
-        renderFinancialSummary();
-      }
-      function renderFinancialSummary() {
-        const receivable = invoices.reduce(function (sum, row) {
-          return sum + (row[5] === 'Pendiente' ? Number(row[4].replace(/[^\d]/g, '')) : 0);
-        }, 0);
-        const income = '$ ' + monthIncome.toLocaleString('es-CO');
-        const balance = '$ ' + receivable.toLocaleString('es-CO');
-        document.getElementById('income-month').textContent = income;
-        document.getElementById('cash-income').textContent = income;
-        document.getElementById('receivable-total').textContent = balance;
-        document.getElementById('cash-receivable').textContent = balance;
-      }
-      document.getElementById('plans-grid').innerHTML = carePlans.map(function (plan) {
-        return '<article class="treatment"><span class="treatment-icon">✦</span><h3>' + escapeHtml(plan[0]) + '</h3><p>' + escapeHtml(plan[1]) + '</p><div class="treatment-foot"><span class="price">' + escapeHtml(plan[2]) + '</span><span class="duration">' + escapeHtml(plan[3]) + '</span></div></article>';
-      }).join('');
-      renderTreatments();
-      document.getElementById('public-date').min = localDate(today);
-      document.getElementById('public-date').value = localDate(today);
-      updatePublicSlots();
-      document.getElementById('public-date').addEventListener('change', updatePublicSlots);
-      renderRecords('');
-      renderInventory();
-      renderPayments();
-      renderExpenses();
-      renderInvoices();
-      document.getElementById('report-bars').innerHTML = [62, 79, 53, 92, 70, 84, 61].map(function (height, index) {
-        return '<div class="report-bar"><i style="height:' + height + '%"></i><span>S' + (index + 1) + '</span></div>';
-      }).join('');
-      document.getElementById('report-services').innerHTML = [['Limpiezas y controles', 34], ['Restauraciones', 26], ['Valoraciones', 22], ['Otros servicios', 18]].map(function (row) {
-        return '<div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin:9px 0;color:var(--muted);font-size:11px"><span>' + row[0] + '</span><strong style="color:var(--text)">' + row[1] + '%</strong><span style="grid-column:1/-1;height:5px;border-radius:8px;background:linear-gradient(90deg,var(--teal) ' + row[1] + '%,var(--mint) ' + row[1] + '%)"></span></div>';
-      }).join('');
+<div class="toast" id="toast" hidden></div>
 
-      const week = document.getElementById('week-days');
-      const start = new Date(today);
-      start.setDate(today.getDate() - ((today.getDay() + 6) % 7));
-      week.innerHTML = Array.from({ length: 7 }, function (_, index) {
-        const date = new Date(start);
-        date.setDate(start.getDate() + index);
-        const isToday = localDate(date) === localDate(today);
-        return '<span class="day' + (isToday ? ' today' : '') + '"><span>' + new Intl.DateTimeFormat('es-CO', { weekday: 'short' }).format(date).replace('.', '') + '</span><b>' + date.getDate() + '</b>' + (index === 1 || index === 3 || isToday ? '<i></i>' : '<i style="visibility:hidden"></i>') + '</span>';
-      }).join('');
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var WA = '573176604250';
+  var KEY = 'sonrie_v1';
+  var pesos = function (n) { return '$' + Math.round(n).toLocaleString('es-CO'); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  var DIASL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var hoy = new Date(); var HOY = iso(hoy);
+  var masDias = function (n) { return iso(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + n)); };
+  var fechaL = function (k) { var f = new Date(k + 'T12:00:00'); return DIASL[f.getDay()] + ' ' + f.getDate() + ' de ' + MESES[f.getMonth()]; };
+  var fechaC = function (k) { var f = new Date(k + 'T12:00:00'); return DIAS[f.getDay()] + ' ' + f.getDate() + ' ' + MESES[f.getMonth()].slice(0, 3); };
+  var digitos = function (t) { var d = String(t || '').replace(/\D/g, ''); return d.length === 12 && d.indexOf('57') === 0 ? d.slice(2) : d; };
+  var celB = function (c) { return String(c).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3'); };
+  function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2400); }
 
-      function show(view) {
-        if (!pages.some(function (page) { return page.id === view; })) return;
-        document.querySelectorAll('.view').forEach(function (element) { element.classList.toggle('active', element.id === 'view-' + view); });
-        document.querySelectorAll('[data-view]').forEach(function (button) { button.classList.toggle('active', button.dataset.view === view); });
-        document.getElementById('crumb').textContent = pages.find(function (page) { return page.id === view; }).label;
-        const moreMenu = document.getElementById('mobile-more');
-        moreMenu.classList.remove('open');
-        const moreButton = document.querySelector('[data-more-toggle]');
-        moreButton.setAttribute('aria-expanded', 'false');
-        moreButton.classList.toggle('active', !['inicio', 'agenda', 'pacientes', 'caja'].includes(view));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      document.addEventListener('click', function (event) {
-        const viewButton = event.target.closest('[data-view]');
-        if (viewButton) show(viewButton.dataset.view);
-        const moreButton = event.target.closest('[data-more-toggle]');
-        if (moreButton) {
-          const menu = document.getElementById('mobile-more');
-          const open = menu.classList.toggle('open');
-          moreButton.setAttribute('aria-expanded', String(open));
-        }
-        const modalButton = event.target.closest('[data-modal]');
-        if (modalButton) openModal(modalButton.dataset.modal);
-        const statusButton = event.target.closest('[data-appointment]');
-        if (statusButton && !statusButton.disabled) {
-          const item = appointments[Number(statusButton.dataset.appointment)];
-          item.status = item.status === 'Atendida' ? 'Confirmada' : 'Atendida';
-          renderAppointments(document.getElementById('appointment-search').value);
-          toast(item.status === 'Atendida' ? 'Cita marcada como atendida.' : 'Cita confirmada.');
-        }
-        const stockButton = event.target.closest('[data-stock]');
-        if (stockButton) {
-          const item = inventory[Number(stockButton.dataset.stock)];
-          const quantity = parseInt(item[2], 10) + 5;
-          item[2] = quantity + item[2].replace(/^\d+\s*/, '');
-          renderInventory();
-          toast('Existencia actualizada: ' + item[0] + '.');
-        }
-        const invoiceButton = event.target.closest('[data-invoice-status]');
-        if (invoiceButton) {
-          const invoice = invoices[Number(invoiceButton.dataset.invoiceStatus)];
-          invoice[5] = invoice[5] === 'Pagada' ? 'Pendiente' : 'Pagada';
-          renderInvoices();
-          toast(invoice[5] === 'Pagada' ? 'Cobro marcado como pagado.' : 'Cobro pendiente nuevamente.');
-        }
-        const recordButton = event.target.closest('[data-record-open]');
-        if (recordButton) openRecord(recordButton.dataset.record);
-        const modeButton = event.target.closest('[data-mode]');
-        if (modeButton) setMode(modeButton.dataset.mode);
-      });
-      document.getElementById('appointment-search').addEventListener('input', function (event) { renderAppointments(event.target.value); });
-      document.getElementById('date-filter').value = localDate(today);
-      document.getElementById('date-filter').addEventListener('change', function () { renderAppointments(document.getElementById('appointment-search').value); });
-      document.getElementById('patient-search').addEventListener('input', function (event) { renderPatients(event.target.value); });
-      document.getElementById('record-search').addEventListener('input', function (event) { renderRecords(event.target.value); });
-      function setMode(mode) {
-        const patientMode = mode === 'patient';
-        document.getElementById('admin-app').hidden = patientMode;
-        document.getElementById('patient-app').hidden = !patientMode;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      function openRecord(id) {
-        const record = clinicalRecords.find(function (item) { return item.id === id; });
-        if (!record) return;
-        document.getElementById('modal-title').textContent = 'Nota clínica de demostración';
-        document.getElementById('modal-description').textContent = record.patient + ' · ' + record.date + ' · ' + record.id;
-        document.getElementById('modal-fields').innerHTML = '<div class="disclaimer field full">Información ficticia. No es una historia clínica oficial.</div><div class="field full"><label>Motivo o servicio</label><div>' + escapeHtml(record.reason) + '</div></div><div class="field full"><label>Nota</label><div>' + escapeHtml(record.notes) + '</div></div>';
-        document.querySelector('#modal-form .modal-actions').hidden = true;
-        document.getElementById('modal-form').dataset.type = 'detail';
-        overlay.classList.add('open');
-      }
+  var DOCS = [
+    { id: 'luisa', nombre: 'Dra. Luisa Pinzón', corto: 'Dra. Luisa', esp: 'Odontología general y estética', c: '#0F4C5C', bio: 'Directora del consultorio. Diseño de sonrisa, resinas y blanqueamiento. Paciente con los nervios de la silla.', reg: 'U. Santo Tomás · RM 68-2210', dias: [1, 2, 3, 4, 5, 6] },
+    { id: 'mauricio', nombre: 'Dr. Mauricio Ortiz', corto: 'Dr. Mauricio', esp: 'Ortodoncia', c: '#3A6BB0', bio: 'Brackets y alineadores para niños y adultos. Atiende controles los martes, jueves y sábados.', reg: 'U. Javeriana · RM 68-1874', dias: [2, 4, 6] },
+    { id: 'camila', nombre: 'Dra. Camila Reyes', corto: 'Dra. Camila', esp: 'Endodoncia', c: '#B25A44', bio: 'Tratamientos de conducto con microscopio. Si te dijeron que había que sacar el diente, pide una segunda opinión.', reg: 'U. Nacional · RM 68-2541', dias: [1, 3, 5] }
+  ];
+  var MOTIVOS = [
+    { id: 'valoracion', nombre: 'Valoración', val: 60000, docs: ['luisa', 'mauricio', 'camila'], min: 30 },
+    { id: 'limpieza', nombre: 'Limpieza', val: 120000, docs: ['luisa'], min: 60 },
+    { id: 'dolor', nombre: 'Dolor o urgencia', val: 80000, docs: ['luisa', 'camila'], min: 30 },
+    { id: 'blanqueamiento', nombre: 'Blanqueamiento', val: 650000, docs: ['luisa'], min: 60 },
+    { id: 'ortodoncia', nombre: 'Ortodoncia', val: 60000, docs: ['mauricio'], min: 30 },
+    { id: 'control', nombre: 'Control', val: 0, docs: ['luisa', 'mauricio', 'camila'], min: 30 }
+  ];
+  var TRATS = [
+    { ic: 'i-escudo', n: 'Limpieza y profilaxis', d: 'Retiramos sarro, pulimos y aplicamos flúor. Lo ideal es cada seis meses.', v: 'Desde $120.000' },
+    { ic: 'i-diente', n: 'Resinas', d: 'Arreglamos caries y dientes partidos con resina del color de tu diente.', v: 'Desde $140.000' },
+    { ic: 'i-raiz', n: 'Endodoncia', d: 'Tratamiento de conducto para salvar el diente cuando el nervio está afectado.', v: 'Desde $480.000' },
+    { ic: 'i-bracket', n: 'Ortodoncia', d: 'Brackets metálicos, estéticos o alineadores. Controles incluidos.', v: 'Desde $3.200.000' },
+    { ic: 'i-brillo', n: 'Blanqueamiento', d: 'Una sesión en consultorio más kit para la casa. Hasta tres tonos más claro.', v: '$650.000' },
+    { ic: 'i-nino', n: 'Odontopediatría', d: 'Sellantes, flúor y primeras caries, con calma y sin regaños.', v: 'Desde $70.000' }
+  ];
+  var motivo = function (id) { return MOTIVOS.filter(function (m) { return m.id === id; })[0]; };
+  var doc = function (id) { return DOCS.filter(function (d) { return d.id === id; })[0]; };
 
-      const overlay = document.getElementById('modal-overlay');
-      const form = document.getElementById('modal-form');
-      const templates = {
-        appointment: {
-          title: 'Agendar una cita', description: 'Añade una consulta a la agenda del consultorio.',
-          fields: [
-            ['Paciente', 'patient', 'text', 'Nombre completo', true],
-            ['Teléfono', 'phone', 'tel', 'Número de contacto', true],
-            ['Tratamiento', 'treatment', 'select', '', true],
-            ['Fecha', 'date', 'date', '', true],
-            ['Hora', 'time', 'time', '', true]
-          ]
-        },
-        patient: {
-          title: 'Nuevo paciente', description: 'Registra los datos básicos para su ficha.',
-          fields: [
-            ['Nombre completo', 'name', 'text', 'Nombre y apellidos', true],
-            ['Teléfono', 'phone', 'tel', 'Número de contacto', true],
-            ['Correo electrónico', 'email', 'email', 'nombre@correo.com', false],
-            ['Última visita', 'last', 'text', 'Primera consulta', false]
-          ]
-        },
-        payment: {
-          title: 'Registrar un pago', description: 'Guarda el pago de una consulta o tratamiento.',
-          fields: [
-            ['Paciente', 'patient', 'text', 'Nombre del paciente', true],
-            ['Concepto', 'concept', 'text', 'Tratamiento o servicio', true],
-            ['Valor (COP)', 'amount', 'number', 'Ej. 120000', true],
-            ['Método de pago', 'method', 'select', '', true]
-          ]
-        },
-        expense: {
-          title: 'Registrar un gasto', description: 'Añade un movimiento de caja de demostración.',
-          fields: [
-            ['Concepto', 'concept', 'text', 'Ej. Material clínico', true],
-            ['Categoría', 'category', 'select', '', true],
-            ['Valor (COP)', 'amount', 'number', 'Ej. 120000', true],
-            ['Método de pago', 'method', 'select', '', true]
-          ]
-        },
-        invoice: {
-          title: 'Crear un cobro', description: 'Registra un cobro interno; no genera factura fiscal.',
-          fields: [
-            ['Paciente', 'patient', 'text', 'Nombre del paciente', true],
-            ['Concepto', 'concept', 'text', 'Tratamiento o servicio', true],
-            ['Valor (COP)', 'amount', 'number', 'Ej. 120000', true]
-          ]
-        },
-        record: {
-          title: 'Agregar nota clínica', description: 'Solo datos ficticios para probar este flujo.',
-          fields: [
-            ['Paciente', 'patient', 'select', '', true],
-            ['Fecha', 'date', 'date', '', true],
-            ['Motivo o servicio', 'reason', 'text', 'Motivo de consulta', true],
-            ['Nota de demostración', 'notes', 'textarea', 'Resumen ficticio de la consulta', true]
-          ]
-        },
-        plan: {
-          title: 'Crear plan de cuidado', description: 'Agrega un paquete informativo al catálogo.',
-          fields: [
-            ['Nombre del plan', 'name', 'text', 'Nombre', true],
-            ['Precio o referencia', 'price', 'text', 'Ej. $ 250.000', true],
-            ['Descripción', 'description', 'textarea', 'Descripción breve del plan', true],
-            ['Duración o nota', 'duration', 'text', 'Ej. 3 meses', true]
-          ]
-        },
-        service: {
-          title: 'Agregar tratamiento', description: 'Añade un servicio de referencia al catálogo.',
-          fields: [
-            ['Nombre del servicio', 'name', 'text', 'Nombre del tratamiento', true],
-            ['Precio (COP)', 'price', 'number', 'Ej. 120000', true],
-            ['Descripción', 'description', 'textarea', 'Descripción breve', true],
-            ['Duración estimada', 'duration', 'text', 'Ej. 45 min', true]
-          ]
-        }
-      };
-      function openModal(type) {
-        const config = templates[type];
-        form.dataset.type = type;
-        form.querySelector('.modal-actions').hidden = false;
-        document.getElementById('modal-title').textContent = config.title;
-        document.getElementById('modal-description').textContent = config.description;
-        document.getElementById('modal-fields').innerHTML = config.fields.map(function (field) {
-          let control;
-          if (field[2] === 'select') {
-            const options = field[1] === 'treatment' ? treatments.map(function (treatment) { return treatment[1]; }) :
-              field[1] === 'patient' ? patients.map(function (patient) { return patient.name; }) :
-              field[1] === 'category' ? ['Insumos', 'Operación', 'Mantenimiento', 'Administración'] : ['Efectivo', 'Transferencia', 'Tarjeta'];
-            control = '<select name="' + field[1] + '" required><option value="">Selecciona una opción</option>' + options.map(function (option) { return '<option>' + escapeHtml(option) + '</option>'; }).join('') + '</select>';
-          } else if (field[2] === 'textarea') {
-            control = '<textarea name="' + field[1] + '" rows="3" placeholder="' + escapeHtml(field[3]) + '"' + (field[4] ? ' required' : '') + '></textarea>';
-          } else {
-            control = '<input name="' + field[1] + '" type="' + field[2] + '" placeholder="' + escapeHtml(field[3]) + '"' + (field[2] === 'date' ? ' value="' + localDate(today) + '" min="' + localDate(today) + '"' : '') + (field[4] ? ' required' : '') + (field[1] === 'amount' ? ' min="1" step="1000"' : '') + '>';
-          }
-          return '<div class="field' + (['concept', 'email', 'reason', 'notes', 'description'].includes(field[1]) ? ' full' : '') + '"><label>' + escapeHtml(field[0]) + '</label>' + control + '</div>';
-        }).join('');
-        overlay.classList.add('open');
-        setTimeout(function () { const first = form.querySelector('input,select'); if (first) first.focus(); }, 40);
-      }
-      function closeModal() { overlay.classList.remove('open'); form.reset(); }
-      document.getElementById('close-modal').addEventListener('click', closeModal);
-      document.getElementById('cancel-modal').addEventListener('click', closeModal);
-      overlay.addEventListener('click', function (event) { if (event.target === overlay) closeModal(); });
-      document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
-      document.getElementById('public-booking-form').addEventListener('submit', function (event) {
-        event.preventDefault();
-        const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-        const conflict = appointments.some(function (item) { return item.date === data.date && item.time === data.time; });
-        if (conflict) {
-          toast('Ese horario ya tiene una solicitud. Elige otra hora.');
-          document.getElementById('public-time').focus();
-          return;
-        }
-        appointments.push({ time: data.time, date: data.date, patient: data.name, treatment: data.treatment, status: 'Por confirmar', tone: 'pink' });
-        appointments.sort(function (a, b) { return a.date.localeCompare(b.date) || a.time.localeCompare(b.time); });
-        if (!patients.some(function (patient) { return patient.phone.replace(/\D/g, '') === data.phone.replace(/\D/g, ''); })) {
-          patients.push({ name: data.name, phone: data.phone, last: 'Paciente nuevo', next: data.time + ' · ' + new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short' }).format(new Date(data.date + 'T00:00:00')), tone: 'pink' });
-        }
-        document.getElementById('date-filter').value = data.date;
-        updatePublicSlots();
-        renderAppointments(document.getElementById('appointment-search').value);
-        renderPatients(document.getElementById('patient-search').value);
-        event.currentTarget.reset();
-        document.getElementById('public-date').min = localDate(today);
-        document.getElementById('public-date').value = localDate(today);
-        updatePublicSlots();
-        toast('Solicitud registrada · código LU-' + String(appointments.length + 100).padStart(4, '0') + '. El consultorio debe confirmar la cita.');
-      });
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        const data = Object.fromEntries(new FormData(form).entries());
-        if (form.dataset.type === 'appointment') {
-          if (appointments.some(function (item) { return item.date === data.date && item.time === data.time; })) {
-            toast('Ese horario ya está ocupado. Elige otra hora.');
-            return;
-          }
-          const appointmentDate = new Date(data.date + 'T00:00:00');
-          const time = data.time;
-          appointments.push({ time: time, date: data.date, patient: data.patient, treatment: data.treatment, status: 'Confirmada', tone: '' });
-          appointments.sort(function (a, b) { return a.time.localeCompare(b.time); });
-          if (!patients.some(function (patient) { return patient.phone.replace(/\D/g, '') === data.phone.replace(/\D/g, ''); })) {
-            patients.push({ name: data.patient, phone: data.phone, last: 'Primera consulta', next: time + ' · ' + new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short' }).format(appointmentDate), tone: '' });
-          }
-          document.getElementById('date-filter').value = data.date;
-          updatePublicSlots();
-          renderAppointments(document.getElementById('appointment-search').value);
-          renderPatients(document.getElementById('patient-search').value);
-          toast('Cita agendada correctamente.');
-        } else if (form.dataset.type === 'patient') {
-          patients.push({ name: data.name, phone: data.phone, last: data.last || 'Primera consulta', next: 'Sin cita', tone: '' });
-          renderPatients(document.getElementById('patient-search').value);
-          toast('Paciente agregado al directorio.');
-        } else if (form.dataset.type === 'payment') {
-          payments.unshift([data.patient, data.concept, 'Hoy', data.method, '$ ' + Number(data.amount).toLocaleString('es-CO')]);
-          monthIncome += Number(data.amount);
-          renderPayments();
-          toast('Pago registrado correctamente.');
-        } else if (form.dataset.type === 'expense') {
-          expenses.unshift([data.concept, data.category, 'Hoy', data.method, Number(data.amount)]);
-          renderExpenses();
-          toast('Gasto agregado al registro.');
-        } else if (form.dataset.type === 'invoice') {
-          const number = 'FV-' + String(249 + invoices.length - 4).padStart(4, '0');
-          invoices.unshift([number, data.patient, data.concept, 'Hoy', '$ ' + Number(data.amount).toLocaleString('es-CO'), 'Pendiente']);
-          renderInvoices();
-          toast('Cobro agregado · ' + number + '.');
-        } else if (form.dataset.type === 'record') {
-          clinicalRecords.unshift({
-            id: 'HC-' + String(1025 + clinicalRecords.length - 4),
-            patient: data.patient,
-            date: new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short' }).format(new Date(data.date + 'T00:00:00')),
-            reason: data.reason,
-            notes: data.notes
-          });
-          renderRecords(document.getElementById('record-search').value);
-          toast('Nota de demostración agregada.');
-        } else if (form.dataset.type === 'plan') {
-          carePlans.push([data.name, data.description, data.price, data.duration]);
-          document.getElementById('plans-grid').innerHTML = carePlans.map(function (plan) {
-            return '<article class="treatment"><span class="treatment-icon">✦</span><h3>' + escapeHtml(plan[0]) + '</h3><p>' + escapeHtml(plan[1]) + '</p><div class="treatment-foot"><span class="price">' + escapeHtml(plan[2]) + '</span><span class="duration">' + escapeHtml(plan[3]) + '</span></div></article>';
-          }).join('');
-          toast('Plan añadido al catálogo de demostración.');
-        } else if (form.dataset.type === 'service') {
-          treatments.push(['✦', data.name, data.description, '$ ' + Number(data.price).toLocaleString('es-CO'), data.duration]);
-          renderTreatments();
-          toast('Servicio añadido al catálogo.');
-        }
-        closeModal();
-      });
+  function horasDe(k) {
+    var d = new Date(k + 'T12:00:00').getDay(); var out = [];
+    var fin = d === 6 ? 12 : 18; var ini = d === 6 ? 8 : 7;
+    for (var h = ini; h < fin; h++) { if (h === 12 || h === 13) continue; out.push(String(h).padStart(2, '0') + ':00', String(h).padStart(2, '0') + ':30'); }
+    return out;
+  }
 
-      let toastTimer;
-      function toast(message) {
-        const element = document.getElementById('toast');
-        element.textContent = message;
-        element.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { element.classList.remove('show'); }, 2600);
-      }
-      renderAppointments('');
-      renderPatients('');
-    })();
-  </script>
+  /* ---------- Datos ---------- */
+  function semilla() {
+    var P = [
+      { cc: '1098765432', nombre: 'Andrea Carolina Ruiz', cel: '3104452210', nac: '1991-03-14', eps: 'Colsanitas', alergia: 'Penicilina', ultimo: masDias(-190) },
+      { cc: '91254880', nombre: 'Jorge Enrique Mantilla', cel: '3157789012', nac: '1968-08-02', eps: 'Particular', alergia: '', ultimo: masDias(-30) },
+      { cc: '1095821344', nombre: 'Valeria Sánchez Díaz', cel: '3002219987', nac: '2008-11-21', eps: 'Sura prepagada', alergia: '', ultimo: masDias(-25) },
+      { cc: '63542871', nombre: 'Martha Lucía Gómez', cel: '3186650043', nac: '1975-01-09', eps: 'Particular', alergia: 'Látex', ultimo: masDias(-200) },
+      { cc: '1102378655', nombre: 'Daniel Felipe Rojas', cel: '3016678823', nac: '1999-06-30', eps: 'Coomeva MP', alergia: '', ultimo: masDias(-8) },
+      { cc: '1005123987', nombre: 'Sofía Peña Arenas', cel: '3123345678', nac: '2015-04-17', eps: 'Colsanitas', alergia: '', ultimo: masDias(-178) },
+      { cc: '13870221', nombre: 'Hernando Villamizar', cel: '3209981234', nac: '1958-12-01', eps: 'Particular', alergia: '', ultimo: masDias(-60) },
+      { cc: '1098602214', nombre: 'Paula Andrea Toloza', cel: '3045519087', nac: '1994-07-22', eps: 'Colsanitas', alergia: '', ultimo: masDias(-186) },
+      { cc: '91512733', nombre: 'Ricardo Ardila Plata', cel: '3172230456', nac: '1979-10-05', eps: 'Particular', alergia: 'Ibuprofeno', ultimo: masDias(-232) },
+      { cc: '1099874102', nombre: 'Laura Camila Duarte', cel: '3218874455', nac: '2001-02-11', eps: 'Sura prepagada', alergia: '', ultimo: masDias(-201) }
+    ];
+    var odo = {
+      '1098765432': { 16: 'obturado', 26: 'caries', 36: 'endodoncia', 46: 'corona', 18: 'ausente' },
+      '91254880': { 17: 'corona', 27: 'corona', 36: 'ausente', 46: 'obturado', 47: 'obturado', 11: 'obturado' },
+      '1095821344': { 14: 'ausente', 24: 'ausente', 34: 'ausente', 44: 'ausente' },
+      '63542871': { 15: 'caries', 25: 'obturado', 37: 'endodoncia', 38: 'ausente', 48: 'ausente' },
+      '1102378655': { 36: 'caries', 46: 'caries' },
+      '1005123987': {},
+      '13870221': { 18: 'ausente', 28: 'ausente', 16: 'corona', 26: 'corona', 36: 'corona', 46: 'ausente', 21: 'obturado' }
+    };
+    var evol = {
+      '1098765432': [[masDias(-190), 'Profilaxis y flúor. Caries incipiente en 26, se deja en observación.']],
+      '91254880': [[masDias(-60), 'Valoración. Se planea corona en 27.'], [masDias(-30), 'Cementación de corona en 27. Paciente conforme.']],
+      '1095821344': [[masDias(-120), 'Inicio de ortodoncia. Exodoncias de premolares previas.'], [masDias(-25), 'Control de ortodoncia. Cambio de arco 0.016 NiTi.']],
+      '1102378655': [[masDias(-8), 'Valoración. Caries en 36 y 46. Se envía presupuesto.']]
+    };
+    var C = [
+      [HOY, '07:30', 'luisa', '1102378655', 'limpieza', 'atendida'],
+      [HOY, '08:30', 'camila', '63542871', 'valoracion', 'atendida'],
+      [HOY, '09:30', 'luisa', '1098765432', 'control', 'confirmada'],
+      [HOY, '10:30', 'luisa', '13870221', 'valoracion', 'confirmada'],
+      [HOY, '11:00', 'camila', '91254880', 'dolor', 'pendiente'],
+      [HOY, '14:30', 'luisa', '1005123987', 'control', 'pendiente'],
+      [HOY, '16:00', 'mauricio', '1095821344', 'ortodoncia', 'confirmada'],
+      [masDias(1), '08:00', 'luisa', '91254880', 'control', 'pendiente'],
+      [masDias(1), '09:00', 'mauricio', '1095821344', 'control', 'pendiente'],
+      [masDias(2), '10:00', 'camila', '1102378655', 'valoracion', 'pendiente']
+    ].map(function (c, i) { return { id: 'C' + (2401 + i), dia: c[0], hora: c[1], doc: c[2], cc: c[3], motivo: c[4], estado: c[5] }; });
+    var pres = { '1102378655': [['Resina 36 (oclusal)', 160000], ['Resina 46 (ocluso-distal)', 190000], ['Profilaxis', 120000]], '1098765432': [['Resina 26', 160000]], '63542871': [['Endodoncia 37', 520000], ['Resina 15', 140000]] };
+    return { pacientes: P, citas: C, odo: odo, evol: evol, pres: pres };
+  }
+  var DB = (function () { try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.citas) return d; } catch (e) { /* nada */ } return semilla(); })();
+  function guardar() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* sin almacenamiento */ } }
+  var paciente = function (cc) { return DB.pacientes.filter(function (p) { return p.cc === cc; })[0]; };
+  function ocupada(dia, d, h) { return DB.citas.some(function (c) { return c.dia === dia && c.doc === d && c.hora === h && c.estado !== 'cancelada'; }); }
+  function libre(dia, d, h) {
+    if (ocupada(dia, d, h)) return false;
+    var dd = new Date(dia + 'T12:00:00').getDay();
+    if (doc(d).dias.indexOf(dd) < 0) return false;
+    if (dia === HOY && parseInt(h, 10) * 60 + parseInt(h.slice(3), 10) <= hoy.getHours() * 60 + hoy.getMinutes() + 60) return false;
+    return true;
+  }
+
+  /* ---------- Página ---------- */
+  $('lista-trats').innerHTML = TRATS.map(function (t) {
+    return '<article class="trat"><span class="ic"><svg><use href="#' + t.ic + '"/></svg></span><h3>' + t.n + '</h3><p>' + t.d + '</p><div class="val"><span>Valor</span><b>' + t.v + '</b></div></article>';
+  }).join('');
+  $('lista-docs').innerHTML = DOCS.map(function (d) {
+    var ini = d.nombre.replace(/^(Dra?\.) /, '').split(' ').map(function (x) { return x[0]; }).join('');
+    return '<article class="doc"><div class="foto" style="--c:' + d.c + '">' + ini + '</div><div class="txt"><h3>' + d.nombre + '</h3><div class="esp">' + d.esp + '</div><p>' + d.bio + '</p><div class="reg">' + d.reg + ' · atiende ' + d.dias.map(function (x) { return DIAS[x]; }).join(', ') + '</div></div></article>';
+  }).join('');
+  function primeraLibre(d) {
+    for (var i = 0; i < 14; i++) { var k = masDias(i); var h = horasDe(k).filter(function (x) { return libre(k, d, x); })[0]; if (h && new Date(k + 'T12:00:00').getDay() !== 0) return [k, h]; }
+    return null;
+  }
+  function pintarProximas() {
+    $('proximas').innerHTML = DOCS.map(function (d) {
+      var p = primeraLibre(d.id);
+      var ini = d.nombre.replace(/^(Dra?\.) /, '').split(' ').map(function (x) { return x[0]; }).join('');
+      return '<div class="doc-mini"><span class="av" style="--c:' + d.c + '">' + ini + '</span><div><b>' + d.corto + '</b><small>' + d.esp + '</small></div><div class="prox">' + (p ? (p[0] === HOY ? 'Hoy' : p[0] === masDias(1) ? 'Mañana' : fechaC(p[0])) + '<br><b>' + p[1] + '</b>' : 'Sin cupo') + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------- Agendar ---------- */
+  var sel = { motivo: 'valoracion', doc: 'luisa', dia: '', hora: '' };
+  var mesVista = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  $('a-motivos').innerHTML = MOTIVOS.map(function (m) { return '<button type="button" class="chip" data-m="' + m.id + '">' + m.nombre + '</button>'; }).join('');
+  function pintarDocs() {
+    var m = motivo(sel.motivo);
+    if (m.docs.indexOf(sel.doc) < 0) { sel.doc = m.docs[0]; sel.hora = ''; }
+    $('a-docs').innerHTML = DOCS.map(function (d) {
+      var ok = m.docs.indexOf(d.id) >= 0;
+      var ini = d.nombre.replace(/^(Dra?\.) /, '').split(' ').map(function (x) { return x[0]; }).join('');
+      return '<button type="button" data-d="' + d.id + '"' + (sel.doc === d.id ? ' class="on"' : '') + (ok ? '' : ' disabled') + '><span class="av" style="--c:' + d.c + '">' + ini + '</span><span><b>' + d.corto + '</b><small>' + d.esp.split(' ')[0] + (d.esp.indexOf(' ') > 0 ? '…' : '') + '</small></span></button>';
+    }).join('');
+    document.querySelectorAll('#a-motivos .chip').forEach(function (c) { c.classList.toggle('on', c.dataset.m === sel.motivo); });
+  }
+  function pintarCal() {
+    var y = mesVista.getFullYear(), mo = mesVista.getMonth();
+    $('cal-mes').textContent = MESES[mo] + ' ' + y;
+    $('cal-prev').disabled = y === hoy.getFullYear() && mo === hoy.getMonth();
+    var html = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(function (d) { return '<span class="dn">' + d + '</span>'; }).join('');
+    var primero = (new Date(y, mo, 1).getDay() + 6) % 7;
+    for (var i = 0; i < primero; i++) html += '<span></span>';
+    var n = new Date(y, mo + 1, 0).getDate();
+    var limite = masDias(45);
+    for (var d = 1; d <= n; d++) {
+      var k = iso(new Date(y, mo, d));
+      var ok = k >= HOY && k <= limite && horasDe(k).some(function (h) { return libre(k, sel.doc, h); }) && new Date(k + 'T12:00:00').getDay() !== 0;
+      html += '<button type="button" data-k="' + k + '"' + (sel.dia === k ? ' class="on"' : '') + (ok ? '' : ' disabled') + '>' + d + '</button>';
+    }
+    $('a-cal').innerHTML = html;
+  }
+  function pintarHoras() {
+    if (!sel.dia) { $('a-horas').innerHTML = ''; $('a-hora-t').textContent = 'Elige un día para ver las horas'; return; }
+    var hs = horasDe(sel.dia); var libres = 0;
+    $('a-horas').innerHTML = hs.map(function (h) { var ok = libre(sel.dia, sel.doc, h); if (ok) libres++; if (!ok && sel.hora === h) sel.hora = ''; return '<button type="button" class="hora' + (sel.hora === h ? ' on' : '') + '" data-h="' + h + '"' + (ok ? '' : ' disabled') + '>' + h + '</button>'; }).join('');
+    $('a-hora-t').textContent = fechaL(sel.dia) + ' · ' + libres + ' horas libres con ' + doc(sel.doc).corto;
+  }
+  function pintarResumen() {
+    var m = motivo(sel.motivo);
+    $('r-motivo').textContent = m.nombre;
+    $('r-doc').textContent = doc(sel.doc).corto;
+    $('r-fecha').textContent = sel.dia ? fechaC(sel.dia) : '—';
+    $('r-hora').textContent = sel.hora || '—';
+    $('r-valor').textContent = m.val ? pesos(m.val) : 'Sin costo';
+  }
+  function todo() { pintarDocs(); if (sel.dia && !horasDe(sel.dia).some(function (h) { return libre(sel.dia, sel.doc, h); })) { sel.dia = ''; sel.hora = ''; } pintarCal(); pintarHoras(); pintarResumen(); }
+  $('a-motivos').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) { sel.motivo = b.dataset.m; todo(); } });
+  $('a-docs').addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b && !b.disabled) { sel.doc = b.dataset.d; sel.hora = ''; todo(); } });
+  $('a-cal').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b && !b.disabled) { sel.dia = b.dataset.k; sel.hora = ''; pintarCal(); pintarHoras(); pintarResumen(); } });
+  $('a-horas').addEventListener('click', function (e) { var b = e.target.closest('[data-h]'); if (b && !b.disabled) { sel.hora = b.dataset.h; pintarHoras(); pintarResumen(); } });
+  $('cal-prev').addEventListener('click', function () { mesVista = new Date(mesVista.getFullYear(), mesVista.getMonth() - 1, 1); pintarCal(); });
+  $('cal-sig').addEventListener('click', function () { mesVista = new Date(mesVista.getFullYear(), mesVista.getMonth() + 1, 1); pintarCal(); });
+
+  var RES_HTML = $('resumen').innerHTML;
+  $('resumen').addEventListener('click', function (e) {
+    if (e.target.id === 'r-otra') { this.innerHTML = RES_HTML; pintarResumen(); return; }
+    if (e.target.id !== 'r-ok') return;
+    var nombre = $('a-nombre').value.trim(); var cc = digitos($('a-cc').value); var cel = digitos($('a-cel').value);
+    var err = !sel.hora ? 'Elige fecha y hora.' : nombre.split(' ').filter(Boolean).length < 2 ? 'Escribe nombre y apellido.' : !/^\d{6,10}$/.test(cc) ? 'Revisa la cédula.' : !/^3\d{9}$/.test(cel) ? 'El celular debe tener 10 dígitos y empezar por 3.' : '';
+    if (!err && !libre(sel.dia, sel.doc, sel.hora)) err = 'Esa hora se acaba de ocupar.';
+    $('r-error').textContent = err; if (err) return;
+    if (!paciente(cc)) DB.pacientes.push({ cc: cc, nombre: nombre, cel: cel, nac: '', eps: $('a-eps').value, alergia: '', ultimo: '' });
+    var c = { id: 'C' + (2401 + DB.citas.length), dia: sel.dia, hora: sel.hora, doc: sel.doc, cc: cc, motivo: sel.motivo, estado: 'pendiente', nueva: true };
+    DB.citas.push(c); guardar();
+    var msg = 'Hola, Sonríe. Agendé ' + motivo(c.motivo).nombre.toLowerCase() + ' con ' + doc(c.doc).corto + ' el ' + fechaL(c.dia) + ' a las ' + c.hora + '. Cita ' + c.id + ' a nombre de ' + nombre + '.';
+    this.innerHTML = '<div class="hecho"><h3>¡Listo, ' + esc(nombre.split(' ')[0]) + '!</h3><div class="cod">' + c.id + '</div><p>' + fechaL(c.dia) + ' a las ' + c.hora + ' con ' + doc(c.doc).corto + '. Llega 10 minutos antes con tu cédula.</p>' +
+      '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '">Confirmar por WhatsApp</a><br><button type="button" class="link" style="color:#cfe1e4;margin-top:12px" id="r-otra">Agendar otra cita</button></div>';
+    sel.hora = ''; pintarCal(); pintarHoras(); pintarProximas();
+  });
+
+  /* ---------- Ortodoncia ---------- */
+  function orto() {
+    var t = Number($('o-tipo').value), ini = Number($('o-ini').value), n = Number($('o-n').value);
+    $('o-ini-t').textContent = ini + ' %'; $('o-n-t').textContent = n + ' cuotas';
+    $('o-ini-v').textContent = pesos(t * ini / 100);
+    $('o-cuota').textContent = pesos(t * (1 - ini / 100) / n);
+    $('o-dur').textContent = t > 7000000 ? '12 a 18 meses' : '18 a 24 meses';
+  }
+  ['o-tipo', 'o-ini', 'o-n'].forEach(function (id) { $(id).addEventListener('input', orto); });
+  $('o-agendar').addEventListener('click', function () { sel.motivo = 'ortodoncia'; todo(); });
+
+  /* ---------- Panel ---------- */
+  var vista = 'hoy'; var pacAbierto = ''; var marca = 'caries'; var filtroAg = 'todos'; var diaAg = HOY;
+  var ESTADOS = { pendiente: 'Pendiente', confirmada: 'Confirmada', atendida: 'Atendida', noasistio: 'No asistió' };
+  var SIG = { pendiente: 'confirmada', confirmada: 'atendida', atendida: 'noasistio', noasistio: 'pendiente' };
+  var MARCAS = [['sano', 'Sano', '#cfcbc0', '#fff'], ['caries', 'Caries', '#E36F52', '#F6C9BD'], ['obturado', 'Resina', '#3A6BB0', '#CFE0F5'], ['endodoncia', 'Endodoncia', '#7A4FB0', '#fff'], ['corona', 'Corona', '#B48A1E', '#F5E6B8'], ['ausente', 'Ausente', '#999', 'transparent']];
+
+  function filaCita(c, conFecha) {
+    var p = paciente(c.cc) || { nombre: c.cc };
+    return '<div class="cita-f"><span class="h">' + c.hora + (conFecha ? '<small>' + fechaC(c.dia) + '</small>' : '<small>' + motivo(c.motivo).min + ' min</small>') + '</span><div><b>' + esc(p.nombre) + '</b>' + (c.nueva ? ' <span class="estado est-pendiente" style="padding:2px 8px">web</span>' : '') +
+      '<div class="q">' + motivo(c.motivo).nombre + ' · ' + doc(c.doc).corto + (p.alergia ? ' · <b style="color:#B1412A">alergia: ' + esc(p.alergia) + '</b>' : '') + '</div></div>' +
+      '<button type="button" class="estado est-' + c.estado + '" data-est="' + c.id + '" title="Cambiar estado">' + ESTADOS[c.estado] + '</button></div>';
+  }
+  function vHoy() {
+    var hoyC = DB.citas.filter(function (c) { return c.dia === HOY; }).sort(function (a, b) { return a.hora.localeCompare(b.hora); });
+    var aten = hoyC.filter(function (c) { return c.estado === 'atendida'; });
+    var ingreso = aten.reduce(function (s, c) { return s + motivo(c.motivo).val; }, 0);
+    var pend = DB.citas.filter(function (c) { return c.dia >= HOY && c.estado === 'pendiente'; });
+    var sem = '';
+    for (var i = 0; i < 6; i++) {
+      var k = masDias(i); if (new Date(k + 'T12:00:00').getDay() === 0) continue;
+      var n = DB.citas.filter(function (c) { return c.dia === k && c.estado !== 'cancelada'; }).length;
+      var cap = DOCS.reduce(function (s, d) { return s + (d.dias.indexOf(new Date(k + 'T12:00:00').getDay()) >= 0 ? horasDe(k).length : 0); }, 0);
+      sem += '<div class="sd"><small>' + (i === 0 ? 'hoy' : DIAS[new Date(k + 'T12:00:00').getDay()]) + '</small><b>' + n + '</b><div class="barra"><i style="width:' + Math.min(100, Math.round(n / Math.max(cap, 1) * 100 * 4)) + '%"></i></div></div>';
+    }
+    return '<div class="main-h"><div><h2>' + (hoy.getHours() < 12 ? 'Buenos días' : hoy.getHours() < 19 ? 'Buenas tardes' : 'Buenas noches') + ', Diana</h2><p>' + fechaL(HOY) + ' · ' + hoyC.length + ' citas en el consultorio</p></div><button class="btn btn-sm" type="button" data-v="agenda">Ver agenda completa</button></div>' +
+      '<div class="kpis"><div class="kpi"><small>Citas hoy</small><b>' + hoyC.length + '</b><span>' + aten.length + ' atendidas</span></div>' +
+      '<div class="kpi"><small>Por confirmar</small><b>' + pend.length + '</b><span>esta semana</span></div>' +
+      '<div class="kpi"><small>Ingresos de hoy</small><b>' + pesos(ingreso) + '</b><span>consultas atendidas</span></div>' +
+      '<div class="kpi"><small>Controles vencidos</small><b>' + porRecordar().length + '</b><span>más de 6 meses</span></div></div>' +
+      '<div class="dos-col"><div class="caja"><div class="caja-h"><h3>Agenda de hoy</h3><small>toca el estado para cambiarlo</small></div>' + (hoyC.length ? hoyC.map(function (c) { return filaCita(c); }).join('') : '<p style="padding:18px;color:var(--suave)">No hay citas hoy.</p>') + '</div>' +
+      '<div><div class="caja"><div class="caja-h"><h3>Esta semana</h3></div><div class="semana">' + sem + '</div></div>' +
+      '<div class="caja" style="margin-top:16px"><div class="caja-h"><h3>Por confirmar</h3><small>' + pend.length + '</small></div>' + pend.slice(0, 5).map(function (c) {
+        var p = paciente(c.cc);
+        var msg = 'Hola ' + p.nombre.split(' ')[0] + ', te escribimos de Sonríe Odontología para confirmar tu cita del ' + fechaL(c.dia) + ' a las ' + c.hora + ' con ' + doc(c.doc).corto + '. ¿Nos confirmas tu asistencia?';
+        return '<div class="recordar"><div>' + esc(p.nombre) + '<small>' + fechaC(c.dia) + ' · ' + c.hora + '</small></div><a class="btn btn-sm btn-line" target="_blank" rel="noopener" href="https://wa.me/57' + p.cel + '?text=' + encodeURIComponent(msg) + '">Confirmar</a></div>';
+      }).join('') + '</div></div></div>';
+  }
+  function vAgenda() {
+    var dias = ''; for (var i = -1; i < 10; i++) { var k = masDias(i); if (new Date(k + 'T12:00:00').getDay() === 0) continue; dias += '<option value="' + k + '"' + (k === diaAg ? ' selected' : '') + '>' + (i === 0 ? 'Hoy · ' : '') + fechaC(k) + '</option>'; }
+    var lista = DB.citas.filter(function (c) { return c.dia === diaAg && (filtroAg === 'todos' || c.doc === filtroAg); }).sort(function (a, b) { return a.hora.localeCompare(b.hora); });
+    return '<div class="main-h"><div><h2>Agenda</h2><p>' + fechaL(diaAg) + '</p></div></div>' +
+      '<div class="filtros"><select class="buscar" style="flex:0 0 auto" id="ag-dia">' + dias + '</select>' +
+      ['todos'].concat(DOCS.map(function (d) { return d.id; })).map(function (d) { return '<button type="button" class="chip' + (filtroAg === d ? ' on' : '') + '" data-fd="' + d + '">' + (d === 'todos' ? 'Todos' : doc(d).corto) + '</button>'; }).join('') + '</div>' +
+      '<div class="caja">' + (lista.length ? lista.map(function (c) { return filaCita(c); }).join('') : '<p style="padding:18px;color:var(--suave)">No hay citas este día.</p>') + '</div>';
+  }
+  function vPacientes() {
+    if (pacAbierto) return vFicha(paciente(pacAbierto));
+    return '<div class="main-h"><div><h2>Pacientes</h2><p>' + DB.pacientes.length + ' pacientes registrados</p></div></div>' +
+      '<div class="filtros"><input class="buscar" id="p-buscar" placeholder="Buscar por nombre o cédula"></div>' +
+      '<div class="caja scroll"><table class="tabla"><thead><tr><th>Paciente</th><th>Cédula</th><th>Celular</th><th>Plan</th><th>Última visita</th></tr></thead><tbody id="p-filas">' + filasPac('') + '</tbody></table></div>';
+  }
+  function filasPac(q) {
+    q = q.toLowerCase();
+    return DB.pacientes.filter(function (p) { return !q || p.nombre.toLowerCase().indexOf(q) >= 0 || p.cc.indexOf(q) >= 0; }).map(function (p) {
+      return '<tr class="clic" data-pac="' + p.cc + '"><td><b>' + esc(p.nombre) + '</b>' + (p.alergia ? '<br><small style="color:#B1412A">Alergia: ' + esc(p.alergia) + '</small>' : '') + '</td><td>' + p.cc + '</td><td>' + celB(p.cel) + '</td><td>' + esc(p.eps) + '</td><td>' + (p.ultimo ? fechaC(p.ultimo) : 'Nuevo') + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" style="color:var(--suave)">Sin resultados.</td></tr>';
+  }
+  function edad(nac) { if (!nac) return '—'; var n = new Date(nac + 'T12:00:00'); var e = hoy.getFullYear() - n.getFullYear(); if (hoy < new Date(hoy.getFullYear(), n.getMonth(), n.getDate())) e--; return e + ' años'; }
+  function vFicha(p) {
+    var od = DB.odo[p.cc] || (DB.odo[p.cc] = {});
+    var arriba = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
+    var abajo = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38];
+    var dientes = function (l) { return l.map(function (n) { return '<button type="button" class="diente ' + (od[n] || '') + '" data-diente="' + n + '" title="Diente ' + n + '"><i></i><small>' + n + '</small></button>'; }).join(''); };
+    var cuenta = {}; Object.keys(od).forEach(function (k) { cuenta[od[k]] = (cuenta[od[k]] || 0) + 1; });
+    var pres = DB.pres[p.cc] || [];
+    var ini = p.nombre.split(' ').slice(0, 2).map(function (x) { return x[0]; }).join('');
+    var ev = (DB.evol[p.cc] || []).slice().reverse();
+    var prox = DB.citas.filter(function (c) { return c.cc === p.cc && c.dia >= HOY; }).sort(function (a, b) { return (a.dia + a.hora).localeCompare(b.dia + b.hora); })[0];
+    return '<div class="main-h"><div><button type="button" class="link" id="volver" style="margin-bottom:8px">← Pacientes</button><h2>' + esc(p.nombre) + '</h2><p>Historia clínica odontológica</p></div></div>' +
+      '<div class="ficha"><div class="caja ficha-p"><span class="av" style="--c:var(--pino)">' + ini + '</span><h3>' + esc(p.nombre) + '</h3><dl>' +
+      '<div><dt>Cédula</dt><dd>' + p.cc + '</dd></div><div><dt>Edad</dt><dd>' + edad(p.nac) + '</dd></div><div><dt>Celular</dt><dd>' + celB(p.cel) + '</dd></div><div><dt>Plan</dt><dd>' + esc(p.eps) + '</dd></div>' +
+      '<div><dt>Próxima cita</dt><dd>' + (prox ? fechaC(prox.dia) + ' · ' + prox.hora + ' · ' + doc(prox.doc).corto : 'Sin cita') + '</dd></div></dl>' +
+      (p.alergia ? '<div class="alerta">Alergia: ' + esc(p.alergia) + '</div>' : '') +
+      '<a class="btn btn-sm btn-line" style="width:100%;margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/57' + p.cel + '">Escribir por WhatsApp</a></div>' +
+      '<div><div class="caja"><div class="caja-h"><h3>Odontograma</h3><small>' + (Object.keys(cuenta).map(function (k) { return cuenta[k] + ' ' + MARCAS.filter(function (m) { return m[0] === k; })[0][1].toLowerCase(); }).join(' · ') || 'sin hallazgos') + '</small></div><div class="odonto">' +
+      '<div class="arcada">' + dientes(arriba) + '</div><div class="arcada inf">' + dientes(abajo) + '</div>' +
+      '<p style="margin-top:14px;font-size:13px;color:var(--suave)">Elige un hallazgo y toca el diente para marcarlo.</p><div class="leyenda">' + MARCAS.map(function (m) { return '<button type="button" data-marca="' + m[0] + '"' + (marca === m[0] ? ' class="on"' : '') + '><i style="--c:' + m[2] + ';--b:' + m[3] + '"></i>' + m[1] + '</button>'; }).join('') + '</div></div></div>' +
+      '<div class="dos-col" style="margin-top:16px"><div class="caja"><div class="caja-h"><h3>Evolución</h3></div><div class="evol"><form id="evol-f"><input id="evol-t" maxlength="200" placeholder="Escribe lo que se hizo hoy…"><button class="btn btn-sm" type="submit">Agregar</button></form><ul>' +
+      (ev.length ? ev.map(function (e) { return '<li><span>' + fechaC(e[0]) + '</span>' + esc(e[1]) + '</li>'; }).join('') : '<li><span></span>Sin notas todavía.</li>') + '</ul></div></div>' +
+      '<div class="caja"><div class="caja-h"><h3>Presupuesto</h3></div>' + (pres.length ? '<table class="pres">' + pres.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + pesos(x[1]) + '</td></tr>'; }).join('') + '<tr class="total"><td>Total</td><td>' + pesos(pres.reduce(function (s, x) { return s + x[1]; }, 0)) + '</td></tr></table>' +
+        '<div style="padding:14px 18px"><a class="btn btn-sm" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/57' + p.cel + '?text=' + encodeURIComponent('Hola ' + p.nombre.split(' ')[0] + ', te compartimos tu presupuesto de Sonríe Odontología:\n' + pres.map(function (x) { return '- ' + x[0] + ': ' + pesos(x[1]); }).join('\n') + '\nTotal: ' + pesos(pres.reduce(function (s, x) { return s + x[1]; }, 0))) + '">Enviar presupuesto</a></div>' : '<p style="padding:18px;color:var(--suave)">Marca caries en el odontograma y se arma el presupuesto solo.</p>') + '</div></div></div></div>';
+  }
+  function porRecordar() {
+    return DB.pacientes.filter(function (p) { return p.ultimo && p.ultimo <= masDias(-170) && !DB.citas.some(function (c) { return c.cc === p.cc && c.dia >= HOY; }); });
+  }
+  function vRecordatorios() {
+    var l = porRecordar();
+    var man = DB.citas.filter(function (c) { return c.dia === masDias(1) && c.estado !== 'cancelada'; });
+    return '<div class="main-h"><div><h2>Recordatorios</h2><p>Mensajes listos para enviar por WhatsApp</p></div></div>' +
+      '<div class="dos-col"><div class="caja"><div class="caja-h"><h3>Control de 6 meses</h3><small>' + l.length + ' pacientes</small></div>' + (l.length ? l.map(function (p) {
+        var msg = 'Hola ' + p.nombre.split(' ')[0] + ', te escribimos de Sonríe Odontología. Ya van seis meses desde tu última limpieza. ¿Te agendamos el control esta semana?';
+        return '<div class="recordar"><div>' + esc(p.nombre) + '<small>Última visita: ' + fechaC(p.ultimo) + '</small></div><a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/57' + p.cel + '?text=' + encodeURIComponent(msg) + '">Enviar</a></div>';
+      }).join('') : '<p style="padding:18px;color:var(--suave)">Todos al día.</p>') + '</div>' +
+      '<div class="caja"><div class="caja-h"><h3>Citas de mañana</h3><small>' + man.length + '</small></div>' + (man.length ? man.map(function (c) {
+        var p = paciente(c.cc);
+        var msg = 'Hola ' + p.nombre.split(' ')[0] + ', te recordamos tu cita de mañana a las ' + c.hora + ' con ' + doc(c.doc).corto + ' en Sonríe Odontología (Cra. 35 #48-20, cons. 304).';
+        return '<div class="recordar"><div>' + esc(p.nombre) + '<small>' + c.hora + ' · ' + motivo(c.motivo).nombre + '</small></div><a class="btn btn-sm btn-line" target="_blank" rel="noopener" href="https://wa.me/57' + p.cel + '?text=' + encodeURIComponent(msg) + '">Recordar</a></div>';
+      }).join('') : '<p style="padding:18px;color:var(--suave)">No hay citas mañana.</p>') + '</div></div>';
+  }
+  function pintarPanel() {
+    $('b-pend').textContent = DB.citas.filter(function (c) { return c.dia >= HOY && c.estado === 'pendiente'; }).length;
+    document.querySelectorAll('.lado .nav[data-v]').forEach(function (n) { n.classList.toggle('on', n.dataset.v === vista); });
+    $('vista').innerHTML = vista === 'hoy' ? vHoy() : vista === 'agenda' ? vAgenda() : vista === 'pacientes' ? vPacientes() : vRecordatorios();
+  }
+  document.addEventListener('click', function (e) {
+    var v = e.target.closest('[data-v]'); if (v) { vista = v.dataset.v; pacAbierto = ''; pintarPanel(); window.scrollTo(0, 0); return; }
+    var st = e.target.closest('[data-est]');
+    if (st) { DB.citas.forEach(function (c) { if (c.id === st.dataset.est) { c.estado = SIG[c.estado]; if (c.estado === 'atendida') { var p = paciente(c.cc); if (p) p.ultimo = c.dia; } } }); guardar(); pintarPanel(); return; }
+    var fd = e.target.closest('[data-fd]'); if (fd) { filtroAg = fd.dataset.fd; pintarPanel(); return; }
+    var pc = e.target.closest('[data-pac]'); if (pc) { pacAbierto = pc.dataset.pac; pintarPanel(); window.scrollTo(0, 0); return; }
+    if (e.target.id === 'volver') { pacAbierto = ''; pintarPanel(); return; }
+    var mk = e.target.closest('[data-marca]'); if (mk) { marca = mk.dataset.marca; pintarPanel(); return; }
+    var dt = e.target.closest('[data-diente]');
+    if (dt && pacAbierto) {
+      var od = DB.odo[pacAbierto]; var n = dt.dataset.diente;
+      if (marca === 'sano' || od[n] === marca) delete od[n]; else od[n] = marca;
+      /* El presupuesto se arma con las caries marcadas. */
+      var car = Object.keys(od).filter(function (k) { return od[k] === 'caries'; });
+      var base = (DB.pres[pacAbierto] || []).filter(function (x) { return !/^Resina \d\d$/.test(x[0]) || car.indexOf(x[0].slice(7)) >= 0; });
+      car.forEach(function (k) { if (!base.some(function (x) { return x[0].indexOf('Resina ' + k) === 0; })) base.push(['Resina ' + k, 160000]); });
+      DB.pres[pacAbierto] = base; guardar(); pintarPanel();
+    }
+  });
+  document.addEventListener('change', function (e) { if (e.target.id === 'ag-dia') { diaAg = e.target.value; pintarPanel(); } });
+  document.addEventListener('input', function (e) { if (e.target.id === 'p-buscar') $('p-filas').innerHTML = filasPac(e.target.value.trim()); });
+  document.addEventListener('submit', function (e) {
+    if (e.target.id !== 'evol-f') return; e.preventDefault();
+    var t = $('evol-t').value.trim(); if (!t) return;
+    (DB.evol[pacAbierto] = DB.evol[pacAbierto] || []).push([HOY, t]);
+    var p = paciente(pacAbierto); p.ultimo = HOY;
+    guardar(); pintarPanel(); toast('Nota agregada');
+  });
+
+  function ir(v) {
+    var p = v === 'panel';
+    $('sitio').hidden = p; $('panel').hidden = !p;
+    if (p) { pintarPanel(); if (location.hash !== '#panel') history.replaceState(null, '', '#panel'); }
+    else { pintarProximas(); todo(); if (location.hash === '#panel') history.replaceState(null, '', location.pathname); }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-ir]'); if (b) { e.preventDefault(); ir(b.dataset.ir); } });
+
+  pintarProximas(); todo(); orto();
+  if (location.hash === '#panel') ir('panel');
+})();
+</script>
 </body>
 </html>

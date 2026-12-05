@@ -27,46 +27,12 @@
       max-width: 60ch;
     }
 
-    /* Controles de Filtro */
-    .filter-container {
-      margin: 40px 0 50px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      position: relative;
-      z-index: 5;
-    }
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--line);
-      color: var(--ink-soft);
-      padding: 8px 18px;
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .filter-btn:hover {
-      border-color: var(--line-strong);
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.05);
-    }
-    .filter-btn.active {
-      background: var(--paper);
-      color: #000;
-      border-color: var(--paper);
-    }
-
     /* Grid de Ejemplos */
     .examples-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
-      margin-bottom: 100px;
+      margin: 40px 0 100px;
     }
     .example-card {
       background: var(--bg-panel);
@@ -187,6 +153,14 @@
         gap: 20px;
       }
     }
+
+    /* Navegación del encabezado: en celular solo quedan el logo y el botón */
+    .main-nav { display: flex; gap: 28px; font-size: 14px; }
+    .main-nav a { color: inherit; text-decoration: none; opacity: .8; }
+    .main-nav a:hover { opacity: 1; }
+    @media (max-width: 760px) {
+      .main-nav { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -226,14 +200,6 @@
   <!-- CONTENIDO DE LA GALERÍA -->
   <div class="wrap section-container">
     
-    <!-- Filtros de categoría -->
-    <div class="filter-container" id="filterContainer">
-      <button class="filter-btn active" data-filter="TODOS">TODOS</button>
-      <button class="filter-btn" data-filter="SISTEMA">SISTEMAS</button>
-      <button class="filter-btn" data-filter="APLICACIÓN">APLICACIONES</button>
-      <button class="filter-btn" data-filter="WEB">PÁGINAS WEB</button>
-    </div>
-
     <!-- Grid dinámico -->
     <div class="examples-grid" id="examplesGrid">
       <noscript>
@@ -297,41 +263,17 @@
   // Establece el año actual en el pie de página
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Elementos del DOM
   const examplesGrid = document.getElementById('examplesGrid');
-  const filterContainer = document.getElementById('filterContainer');
 
-  // Función para renderizar los ejemplos
-  function renderExamples(filter = 'TODOS') {
+  function renderExamples() {
     examplesGrid.innerHTML = '';
-    
-    // Filtrar los datos
-    const filteredExamples = ejemplosData.filter(item => {
-      if (filter === 'TODOS') return true;
-      // Comprobar si la categoría del ejemplo contiene la palabra del filtro (ej. "SISTEMA" en "SISTEMA DE INVENTARIO")
-      return (item.tipo || item.categoria).toUpperCase().includes(filter.toUpperCase());
-    });
-
-    if (filteredExamples.length === 0) {
-      examplesGrid.innerHTML = `
-        <div class="no-js-msg" style="grid-column: 1 / -1; border-style: dashed;">
-          No se encontraron ejemplos para la categoría seleccionada.
-        </div>
-      `;
-      return;
-    }
-
-    // Dibujar las tarjetas
-    filteredExamples.forEach((ejemplo, index) => {
+    ejemplosData.forEach((ejemplo, index) => {
       const card = document.createElement('article');
       card.className = 'example-card reveal';
-      
-      // Formatear el índice para que siempre tenga dos dígitos (01, 02...)
       const numStr = String(index + 1).padStart(2, '0');
-
       card.innerHTML = `
         <div class="card-header-meta">
-          <span class="example-tag">${ejemplo.categoria}</span>
+          <span class="example-tag">${numStr}</span>
           <div class="status-badge">
             <span class="status-dot"></span>
             <span>DEMO ACTIVA</span>
@@ -343,15 +285,12 @@
         </div>
         <div class="example-action">
           <a class="btn btn-outline" href="${ejemplo.archivo}" target="_blank" rel="noopener">
-            Abrir Demo <span class="btn-arrow">→</span>
+            Abrir demo <span class="btn-arrow">→</span>
           </a>
         </div>
       `;
-
       examplesGrid.appendChild(card);
     });
-
-    // Inicializar el IntersectionObserver para las nuevas tarjetas (scroll reveal)
     initScrollReveal();
   }
 
@@ -372,24 +311,9 @@
     cards.forEach(card => observer.observe(card));
   }
 
-  // Gestión de Filtros
-  filterContainer.addEventListener('click', (e) => {
-    if (e.target.classList.contains('filter-btn')) {
-      // Remover clase active de todos los botones
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      
-      // Agregar clase active al seleccionado
-      e.target.classList.add('active');
-      
-      // Renderizar los ejemplos filtrados
-      const filterValue = e.target.getAttribute('data-filter');
-      renderExamples(filterValue);
-    }
-  });
-
   // Renderizar todos al inicio
   document.addEventListener('DOMContentLoaded', () => {
-    renderExamples('TODOS');
+    renderExamples();
   });
 </script>
 <script src="../mail-popover.js"></script>

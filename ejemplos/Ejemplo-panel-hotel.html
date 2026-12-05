@@ -1,802 +1,621 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hotel Sotomayor · Recepción</title>
-  <link rel="icon" type="image/png" href="../assets/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared.css">
-  <style>
-    .hotel-main { display: flex; min-height: 100vh; }
-    .hotel-content { flex: 1; margin-left: 240px; padding: 24px; min-height: 100vh; }
-    .hotel-topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-    .hotel-view { display: none; }
-    .hotel-view.active { display: block; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
-    .chart-area { background: var(--cd-bg-panel); border: 1px solid var(--cd-line); border-radius: var(--cd-radius); padding: 24px; margin-bottom: 28px; }
-    .chart-title { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
-    .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; }
-    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .bar-fill { width: 100%; border-radius: 4px 4px 0 0; transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1); min-height: 4px; }
-    .bar-label { font-size: 11px; color: var(--cd-ink-soft); font-family: var(--cd-font-display); }
-    .bar-value { font-size: 10px; font-weight: 700; color: var(--cd-ink); font-family: var(--cd-font-display); }
-    .upcoming-section { margin-bottom: 28px; }
-    .checkin-list { display: flex; flex-direction: column; gap: 8px; }
-    .checkin-item { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: var(--cd-bg-panel); border: 1px solid var(--cd-line); border-radius: var(--cd-radius); transition: all 0.2s ease; }
-    .checkin-item:hover { border-color: var(--cd-line-strong); background: var(--cd-bg-panel-soft); }
-    .checkin-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--cd-bg-elevated); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--cd-accent); border: 1px solid var(--cd-line); }
-    .checkin-info { flex: 1; }
-    .checkin-name { font-size: 14px; font-weight: 600; }
-    .checkin-detail { font-size: 12px; color: var(--cd-ink-soft); }
-    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-    .room-card { background: var(--cd-bg-panel); border: 1px solid var(--cd-line); border-radius: var(--cd-radius); padding: 18px; cursor: pointer; transition: all 0.2s ease; position: relative; overflow: hidden; }
-    .room-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
-    .room-card.status-disponible::before { background: #25D366; }
-    .room-card.status-ocupada::before { background: #EA4335; }
-    .room-card.status-mantenimiento::before { background: #FBBC04; }
-    .room-card:hover { transform: translateY(-3px); box-shadow: var(--cd-shadow); border-color: var(--cd-line-strong); }
-    .room-number { font-family: var(--cd-font-display); font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-    .room-type { font-size: 12px; color: var(--cd-ink-soft); margin-bottom: 12px; }
-    .room-status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
-    .room-status-badge.disponible { color: #25D366; background: rgba(37, 211, 102, 0.1); }
-    .room-status-badge.ocupada { color: #EA4335; background: rgba(234, 67, 53, 0.1); }
-    .room-status-badge.mantenimiento { color: #FBBC04; background: rgba(251, 188, 4, 0.1); }
-    .room-price { font-size: 13px; color: var(--cd-ink-soft); margin-top: 10px; font-family: var(--cd-font-display); }
-    .filters-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-    .filter-chip { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--cd-line); background: none; color: var(--cd-ink-soft); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
-    .filter-chip:hover { border-color: var(--cd-line-strong); color: var(--cd-ink); }
-    .filter-chip.active { background: var(--cd-ink); color: var(--cd-bg); border-color: var(--cd-ink); }
-    .table-actions { display: flex; gap: 6px; }
-    .badge-confirmada { color: #25D366; background: rgba(37, 211, 102, 0.1); border: 1px solid rgba(37, 211, 102, 0.3); }
-    .badge-pendiente { color: #FBBC04; background: rgba(251, 188, 4, 0.1); border: 1px solid rgba(251, 188, 4, 0.3); }
-    .badge-cancelada { color: #EA4335; background: rgba(234, 67, 53, 0.1); border: 1px solid rgba(234, 67, 53, 0.3); }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-group { margin-bottom: 16px; }
-    .form-group.full { grid-column: 1 / -1; }
-    .price-summary { background: var(--cd-bg); border: 1px solid var(--cd-line); border-radius: var(--cd-radius-sm); padding: 16px; margin-top: 8px; }
-    .price-line { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
-    .price-line.total { font-weight: 700; font-size: 15px; border-top: 1px solid var(--cd-line); padding-top: 8px; margin-top: 4px; }
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-    .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 99; }
-    .mobile-overlay.active { display: block; }
-    .cd-sidebar .cd-sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--cd-line); margin-top: auto; }
-    .cd-sidebar .cd-sidebar-footer a { font-size: 12px; color: var(--cd-ink-soft); display: flex; align-items: center; gap: 8px; transition: color 0.2s ease; }
-    .cd-sidebar .cd-sidebar-footer a:hover { color: var(--cd-ink); }
-    .cd-sidebar .cd-sidebar-footer a svg { width: 14px; height: 14px; }
-    .room-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .room-detail-item label { font-size: 11px; color: var(--cd-ink-soft); text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--cd-font-display); font-weight: 700; display: block; margin-bottom: 4px; }
-    .room-detail-item span { font-size: 14px; font-weight: 600; }
-    @media (max-width: 1024px) {
-      .hotel-content { margin-left: 0; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 768px) {
-      .kpi-grid { grid-template-columns: 1fr 1fr; }
-      .rooms-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-      .form-grid { grid-template-columns: 1fr; }
-      .filters-bar { gap: 8px; }
-      .hotel-content { padding: 16px; }
-    }
-    @media (max-width: 480px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .rooms-grid { grid-template-columns: 1fr 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Sotomayor · Casa colonial en Barichara</title>
+<meta name="description" content="Doce habitaciones en una casa de tapia pisada a dos cuadras del parque principal de Barichara, Santander. Desayuno incluido.">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cal:#F4EFE6;
+  --cal-2:#EAE2D3;
+  --blanco:#FFFDF9;
+  --piedra:#3B342C;
+  --suave:#776C5F;
+  --linea:#DCD2C1;
+  --teja:#B5552F;
+  --teja-2:#97431F;
+  --olivo:#5B6B3A;
+  --azul:#2F5D7C;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Mulish",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cal);color:var(--piedra);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--teja);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:1px solid var(--teja);border-radius:2px;background:var(--teja);color:#fff;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.btn:hover{background:var(--teja-2);border-color:var(--teja-2)}
+.btn-l{background:transparent;color:var(--piedra);border-color:var(--piedra)}
+.btn-l:hover{background:var(--piedra);color:var(--cal)}
+.btn-s{min-height:34px;padding:0 14px;font-size:12px}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:30;background:rgba(244,239,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;gap:30px;height:70px}
+.logo{text-decoration:none;text-align:center;line-height:1}
+.logo b{display:block;font:600 26px/1 var(--serif);letter-spacing:.04em}
+.logo small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--suave)}
+.menu{display:flex;gap:28px;margin-left:auto}
+.menu a{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.menu a:hover{color:var(--piedra)}
+
+/* Portada */
+.portada{position:relative;min-height:78vh;display:grid;align-items:end;padding:0 0 56px;color:#fff;overflow:hidden;background:#6b4a33}
+.fachada{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(40,28,18,.05) 30%,rgba(40,28,18,.65) 100%),
+  linear-gradient(180deg,#9BB7C9 0 26%,transparent 26%),
+  linear-gradient(180deg,transparent 26%,#7A4A2E 26% 31%,transparent 31%),
+  repeating-linear-gradient(90deg,transparent 0 6%,rgba(0,0,0,.06) 6% 6.3%),
+  linear-gradient(180deg,transparent 31%,#EDE4D3 31%)}
+.fachada .puerta,.fachada .ventana{position:absolute;bottom:0;background:#4F6B3C;border:6px solid #7A4A2E;border-bottom:0}
+.fachada .puerta{left:44%;width:12%;height:42%;border-radius:2px 2px 0 0}
+.fachada .ventana{bottom:auto;top:44%;width:9%;height:22%;background:repeating-linear-gradient(90deg,#4F6B3C 0 22%,#2e3b24 22% 26%)}
+.fachada .v1{left:16%}.fachada .v2{left:28%}.fachada .v3{left:63%}.fachada .v4{left:75%}
+.fachada .buganvil{position:absolute;top:22%;right:0;width:26%;height:40%;background:
+  radial-gradient(circle at 12% 20%,#C8336A 0 3%,transparent 3.5%),radial-gradient(circle at 22% 12%,#D9487C 0 2.6%,transparent 3%),radial-gradient(circle at 30% 26%,#B92B5E 0 3.2%,transparent 3.6%),
+  radial-gradient(circle at 40% 14%,#E0517F 0 2.8%,transparent 3.2%),radial-gradient(circle at 52% 22%,#C8336A 0 3.4%,transparent 3.8%),radial-gradient(circle at 64% 10%,#D9487C 0 2.6%,transparent 3%),
+  radial-gradient(circle at 74% 24%,#B92B5E 0 3%,transparent 3.4%),radial-gradient(circle at 86% 14%,#E0517F 0 3.2%,transparent 3.6%),radial-gradient(circle at 18% 36%,#D9487C 0 2.4%,transparent 2.8%),
+  radial-gradient(circle at 60% 36%,#C8336A 0 2.6%,transparent 3%),radial-gradient(circle at 90% 34%,#B92B5E 0 2.8%,transparent 3.2%),radial-gradient(circle at 36% 44%,#E0517F 0 2%,transparent 2.4%),
+  radial-gradient(ellipse at 50% 18%,#4E6630 0 30%,transparent 46%),radial-gradient(ellipse at 80% 40%,#4E6630 0 12%,transparent 24%),radial-gradient(ellipse at 20% 50%,#4E6630 0 8%,transparent 18%);opacity:.95}
+.portada .txt{position:relative}
+.portada small{font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.9}
+.portada h1{margin-top:14px;font:500 clamp(46px,7.5vw,96px)/.95 var(--serif);max-width:12ch}
+.portada h1 em{font-style:italic}
+.portada p{margin-top:18px;max-width:46ch;font-size:18px;opacity:.95}
+
+/* Buscador de disponibilidad */
+.reservar{position:relative;z-index:2;margin-top:-34px}
+.buscador{display:grid;grid-template-columns:1fr 1fr 1fr auto;background:var(--blanco);border:1px solid var(--linea);box-shadow:0 20px 50px -24px rgba(59,52,44,.35)}
+.buscador label{display:grid;gap:2px;padding:14px 20px;border-right:1px solid var(--linea);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.buscador input,.buscador select{border:0;padding:0;background:transparent;font:500 17px var(--sans);color:var(--piedra);text-transform:none;letter-spacing:0}
+.buscador input:focus,.buscador select:focus{outline:none}
+.buscador .btn{min-height:auto;height:100%;border-radius:0}
+
+section.sec{padding:84px 0}
+.sec-h{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.sec-h small{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--teja);font-weight:700}
+.sec-h h2{margin-top:10px;font:500 clamp(36px,4.6vw,56px)/1 var(--serif)}
+.sec-h p{color:var(--suave)}
+
+/* Habitaciones */
+.habs{display:grid;gap:22px}
+.hab{display:grid;grid-template-columns:1.1fr 1fr;background:var(--blanco);border:1px solid var(--linea)}
+.hab:nth-child(even) .foto{order:2}
+.foto{min-height:300px;position:relative;background:var(--f)}
+.foto::after{content:attr(data-n);position:absolute;left:16px;bottom:14px;font:italic 500 15px var(--serif);color:rgba(255,255,255,.9)}
+.hab .txt{padding:34px;display:flex;flex-direction:column;gap:12px}
+.hab h3{font:500 34px/1 var(--serif)}
+.hab .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--suave);font-weight:600}
+.hab p{color:var(--suave)}
+.hab ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:14px}
+.hab li::before{content:"· ";color:var(--teja);font-weight:700}
+.hab .pie{margin-top:auto;padding-top:16px;border-top:1px solid var(--linea);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hab .precio{font:600 28px/1 var(--serif)}
+.hab .precio small{font:400 13px var(--sans);color:var(--suave)}
+.hab .disp{font-size:13px;font-weight:700}
+.disp.si{color:var(--olivo)}
+.disp.no{color:var(--teja)}
+
+/* Experiencias */
+.exps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.exp{padding:26px;background:var(--cal)}
+.exp b{display:block;font:500 24px/1.1 var(--serif);margin-bottom:8px}
+.exp p{font-size:14.5px;color:var(--suave)}
+.exp span{display:block;margin-top:12px;font-size:13px;font-weight:700;color:var(--teja)}
+
+/* Reserva (resumen) */
+.panel-res{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.panel-res>*{min-width:0}
+.caja{background:var(--blanco);border:1px solid var(--linea);padding:26px}
+.caja h3{font:500 26px/1.1 var(--serif);margin-bottom:16px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:grid;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+label.f input,label.f select{height:46px;padding:0 12px;border:1px solid var(--linea);background:var(--cal);font:500 15px var(--sans);letter-spacing:0;text-transform:none;color:var(--piedra)}
+label.f input:focus,label.f select:focus{outline:none;border-color:var(--piedra)}
+.extras{display:grid;gap:8px;margin-top:16px}
+.extras label{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--linea);font-size:14.5px}
+.extras label span{margin-left:auto;font-weight:700}
+.resumen{position:sticky;top:90px;background:var(--piedra);color:var(--cal);padding:26px}
+.resumen h3{font:500 28px/1.1 var(--serif)}
+.resumen .hab-sel{margin-top:6px;color:#cbbfae;font-size:14px}
+.resumen dl{margin:18px 0 0;display:grid;gap:8px;font-size:14.5px}
+.resumen dl div{display:flex;justify-content:space-between;gap:12px}
+.resumen dt{color:#cbbfae}
+.resumen dd{margin:0;text-align:right}
+.resumen .tot{margin-top:14px;padding-top:14px;border-top:1px solid #5b5247;display:flex;justify-content:space-between;align-items:baseline}
+.resumen .tot b{font:600 32px/1 var(--serif)}
+.resumen .btn{width:100%;margin-top:18px}
+.resumen .nota{margin-top:12px;font-size:12.5px;color:#cbbfae}
+.error{min-height:20px;margin-top:10px;color:#FFB59A;font-size:13.5px}
+.confirmada{text-align:center}
+.confirmada .cod{font:600 40px/1 var(--serif);letter-spacing:.06em;margin:12px 0}
+
+.ubica{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linea);background:var(--blanco)}
+.ubica iframe{width:100%;height:100%;min-height:340px;border:0;filter:sepia(.3)}
+.ubica .txt{padding:34px;display:grid;gap:14px;align-content:start}
+.ubica .txt b{font:500 30px/1.1 var(--serif)}
+.ubica .txt p{color:var(--suave)}
+.citas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cita{padding:26px;border-top:2px solid var(--piedra)}
+.cita p{font:italic 500 21px/1.35 var(--serif)}
+.cita span{display:block;margin-top:14px;font-size:13px;color:var(--suave);font-weight:600}
+
+footer{padding:34px 0 70px;border-top:1px solid var(--linea);font-size:13.5px;color:var(--suave)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.link{background:none;border:0;padding:0;color:var(--suave);text-decoration:underline;font-size:13.5px}
+
+/* ---------- Recepción ---------- */
+.recep{min-height:100vh;background:#EFEAE0}
+.r-top{display:flex;align-items:center;gap:20px;height:60px;padding:0 20px;background:var(--piedra);color:var(--cal)}
+.r-top .logo b{font-size:22px}
+.r-top .logo small{color:#cbbfae}
+.r-tabs{display:flex;gap:2px;height:100%;margin-left:18px;overflow-x:auto}
+.r-tab{height:100%;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:#cbbfae;font-weight:700;font-size:13.5px;white-space:nowrap}
+.r-tab.on{color:#fff;border-bottom-color:var(--teja)}
+.r-top .salir{margin-left:auto}
+.r-main{padding:20px;max-width:1400px;margin-inline:auto}
+.r-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.r-kpi{padding:14px 16px;background:var(--blanco);border:1px solid var(--linea)}
+.r-kpi small{font-size:12px;font-weight:700;color:var(--suave);letter-spacing:.06em;text-transform:uppercase}
+.r-kpi b{display:block;font:600 30px/1.2 var(--serif)}
+.r-kpi span{font-size:12.5px;color:var(--suave)}
+.r-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.r-caja{background:var(--blanco);border:1px solid var(--linea)}
+.r-caja-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--linea)}
+.r-caja-h h3{font:600 20px/1.1 var(--serif)}
+.r-caja-h small{font-size:12.5px;color:var(--suave)}
+.cuartos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px}
+.cuarto{padding:12px;border:1px solid var(--linea);border-left:4px solid var(--c);background:var(--cal);text-align:left}
+.cuarto b{font:600 22px/1 var(--serif)}
+.cuarto small{display:block;font-size:12px;color:var(--suave)}
+.cuarto .est{margin-top:6px;font-size:12px;font-weight:700;color:var(--c)}
+.mov{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--linea);font-size:14px}
+.mov:last-child{border-bottom:0}
+.mov .hab-n{font:600 20px/1 var(--serif);min-width:36px}
+.mov small{display:block;color:var(--suave);font-size:12.5px}
+.vacio{padding:18px 16px;color:var(--suave);font-size:14px}
+.ley{display:flex;gap:12px;flex-wrap:wrap;padding:0 14px 14px;font-size:12.5px;color:var(--suave)}
+.ley span{display:flex;align-items:center;gap:6px}
+.ley i{width:10px;height:10px;background:var(--c)}
+/* Calendario de ocupación */
+.cal-scroll{overflow-x:auto}
+.cal{border-collapse:collapse;min-width:900px;width:100%;font-size:13px}
+.cal th,.cal td{border:1px solid var(--linea);padding:0;height:40px}
+.cal th{background:var(--cal);font-weight:700;font-size:12px;padding:6px 4px;text-align:center}
+.cal th.hoy{background:var(--piedra);color:#fff}
+.cal th.fin{background:var(--cal-2)}
+.cal td.hn{padding:0 10px;white-space:nowrap;background:var(--cal);font-weight:700;width:150px}
+.cal td.hn small{display:block;font-weight:500;color:var(--suave);font-size:11.5px}
+.cal td.celda{position:relative;min-width:56px}
+.barra-res{position:absolute;top:5px;bottom:5px;left:2px;z-index:1;display:flex;align-items:center;padding:0 8px;border:0;border-radius:3px;background:var(--c);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.libre-btn{position:absolute;inset:0;border:0;background:none}
+.libre-btn:hover{background:rgba(181,85,47,.08)}
+.r-tabla{width:100%;border-collapse:collapse;font-size:14px}
+.r-tabla th{text-align:left;padding:10px 14px;font-size:12px;font-weight:700;color:var(--suave);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--linea)}
+.r-tabla td{padding:11px 14px;border-bottom:1px solid var(--linea)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.p-confirmada{background:#E4EAD6;color:var(--olivo)}
+.p-hospedado{background:#DCE7EF;color:var(--azul)}
+.p-salida{background:#EEE;color:#777}
+.p-web{background:#F6E0D5;color:var(--teja-2)}
+.scroll{overflow-x:auto}
+.velo{position:fixed;inset:0;z-index:60;background:rgba(59,52,44,.55);display:grid;place-items:center;padding:16px}
+.modal{width:min(460px,100%);background:var(--blanco);border:1px solid var(--linea)}
+.modal .cuerpo{padding:18px;display:grid;gap:10px;font-size:14.5px}
+.modal .fila{display:flex;justify-content:space-between;gap:12px}
+.modal .fila span{color:var(--suave)}
+.modal .pie{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--linea)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:70;transform:translateX(-50%);padding:12px 20px;background:var(--piedra);color:var(--cal);font-weight:700;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+
+@media (max-width:960px){
+  .buscador{grid-template-columns:1fr 1fr}
+  .buscador label:nth-child(2){border-right:0}
+  .buscador label{border-bottom:1px solid var(--linea)}
+  .buscador .btn{grid-column:1/-1;min-height:52px}
+  .sec-h,.hab,.panel-res,.ubica,.r-cols{grid-template-columns:1fr}
+  .hab:nth-child(even) .foto{order:0}
+  .foto{min-height:220px}
+  .exps{grid-template-columns:1fr 1fr}
+  .citas{grid-template-columns:1fr}
+  .resumen{position:static}
+  .r-kpis{grid-template-columns:1fr 1fr}
+  .cuartos{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+  .menu{display:none}
+  .top .btn{margin-left:auto}
+  .buscador{grid-template-columns:1fr}
+  .buscador label{border-right:0}
+  .campos,.hab ul,.exps{grid-template-columns:1fr}
+  .hab .txt{padding:22px}
+  .cuartos{grid-template-columns:1fr 1fr}
+  .r-top .logo small{display:none}
+  .r-top{gap:8px;padding:0 10px}
+  .r-tabs{margin-left:0}
+}
+</style>
 </head>
 <body>
-  <a href="#main-content" class="cd-skip-link">Saltar al contenido principal</a>
 
-  <div class="hotel-main">
-    <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
-
-    <aside class="cd-sidebar" id="sidebar" aria-label="Navegación principal">
-      <div class="cd-sidebar-brand">
-        <span>Hotel Sotomayor</span>
-      </div>
-      <nav class="cd-sidebar-nav" aria-label="Menú de navegación">
-        <button class="cd-sidebar-item active" data-view="dashboard" aria-current="page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Dashboard
-        </button>
-        <button class="cd-sidebar-item" data-view="habitaciones">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7a2 2 0 012-2h6a2 2 0 012 2v14"/><path d="M13 21V11a2 2 0 012-2h4a2 2 0 012 2v10"/><path d="M3 21h18"/></svg>
-          Habitaciones
-        </button>
-        <button class="cd-sidebar-item" data-view="reservas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Reservas
-        </button>
-        <button class="cd-sidebar-item" data-view="huespedes">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-          Huéspedes
-        </button>
-      </nav>
-      <div class="cd-sidebar-footer">
-        <a href="../index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          Volver al catálogo
-        </a>
-      </div>
-    </aside>
-
-    <main class="hotel-content" id="main-content" role="main">
-
-      <div class="hotel-topbar">
-        <button class="cd-hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-        <div>
-          <h1 class="cd-title" id="viewTitle">Dashboard</h1>
-          <p class="cd-text-sm" id="viewSubtitle">Resumen general del hotel</p>
-        </div>
-      </div>
-
-      <!-- DASHBOARD VIEW -->
-      <section class="hotel-view active" id="view-dashboard" aria-label="Dashboard">
-        <div class="kpi-grid" aria-live="polite" id="kpiContainer"></div>
-
-        <div class="chart-area">
-          <div class="chart-title">Ocupación — Últimos 7 días</div>
-          <div class="bar-chart" id="barChart" role="img" aria-label="Gráfico de barras de ocupación de los últimos 7 días"></div>
-        </div>
-
-        <div class="upcoming-section">
-          <div class="section-header">
-            <h2 class="cd-subtitle">Check-ins de hoy</h2>
-            <span class="cd-badge cd-badge-info" id="checkinCount">0</span>
-          </div>
-          <div class="checkin-list" id="checkinList" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- HABITACIONES VIEW -->
-      <section class="hotel-view" id="view-habitaciones" aria-label="Habitaciones">
-        <div class="section-header">
-          <div class="cd-flex cd-gap-sm" style="flex-wrap:wrap;">
-            <button class="filter-chip active" data-room-filter="todas">Todas</button>
-            <button class="filter-chip" data-room-filter="disponible">Disponibles</button>
-            <button class="filter-chip" data-room-filter="ocupada">Ocupadas</button>
-            <button class="filter-chip" data-room-filter="mantenimiento">Mantenimiento</button>
-          </div>
-        </div>
-        <div class="rooms-grid" id="roomsGrid" aria-live="polite"></div>
-      </section>
-
-      <!-- RESERVAS VIEW -->
-      <section class="hotel-view" id="view-reservas" aria-label="Reservas">
-        <div class="filters-bar">
-          <div class="cd-search" style="flex:1;max-width:320px;">
-            <svg class="cd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" class="cd-search-input" id="searchReservas" placeholder="Buscar por huésped..." aria-label="Buscar reserva por nombre de huésped">
-          </div>
-          <div class="cd-flex cd-gap-sm" style="flex-wrap:wrap;">
-            <button class="filter-chip active" data-res-filter="todas">Todas</button>
-            <button class="filter-chip" data-res-filter="Confirmada">Confirmada</button>
-            <button class="filter-chip" data-res-filter="Pendiente">Pendiente</button>
-            <button class="filter-chip" data-res-filter="Cancelada">Cancelada</button>
-          </div>
-          <button class="cd-btn cd-btn-success cd-btn-sm" id="btnNewReserva" style="margin-left:auto;">+ Nueva Reserva</button>
-        </div>
-        <div class="cd-table-wrap">
-          <table class="cd-table" aria-label="Tabla de reservas">
-            <thead>
-              <tr>
-                <th scope="col">Código</th>
-                <th scope="col">Huésped</th>
-                <th scope="col">Habitación</th>
-                <th scope="col">Check-in</th>
-                <th scope="col">Check-out</th>
-                <th scope="col">Estado</th>
-                <th scope="col">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="reservasTableBody" aria-live="polite"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- HUESPEDES VIEW -->
-      <section class="hotel-view" id="view-huespedes" aria-label="Huéspedes">
-        <div class="cd-table-wrap">
-          <table class="cd-table" aria-label="Tabla de huéspedes">
-            <thead>
-              <tr>
-                <th scope="col">Nombre</th>
-                <th scope="col">Documento</th>
-                <th scope="col">Email</th>
-                <th scope="col">Teléfono</th>
-                <th scope="col">Habitación actual</th>
-              </tr>
-            </thead>
-            <tbody id="huespedesTableBody" aria-live="polite"></tbody>
-          </table>
-        </div>
-      </section>
-
-    </main>
+<div id="sitio">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" data-ir="sitio"><b>Sotomayor</b><small>Barichara · 1784</small></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#habitaciones">Habitaciones</a>
+      <a href="#experiencias">El pueblo</a>
+      <a href="#reserva">Reservar</a>
+      <a href="#llegar">Cómo llegar</a>
+    </nav>
+    <a class="btn btn-s" href="#reserva">Reservar</a>
   </div>
+</header>
 
-  <!-- NEW RESERVATION MODAL -->
-  <div class="cd-modal-overlay" id="reservaModal" role="dialog" aria-modal="true" aria-labelledby="reservaModalTitle" aria-hidden="true">
-    <div class="cd-modal">
-      <div class="cd-modal-header">
-        <h2 class="cd-subtitle" id="reservaModalTitle">Nueva Reserva</h2>
-        <button class="cd-modal-close" aria-label="Cerrar modal" id="closeReservaModal">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div class="cd-modal-body">
-        <form id="reservaForm" novalidate>
-          <div class="form-grid">
-            <div class="form-group full">
-              <label class="cd-label-form" for="resHuesped">Huésped</label>
-              <select class="cd-input cd-select" id="resHuesped" required aria-required="true">
-                <option value="">Seleccionar huésped...</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="cd-label-form" for="resTipoHab">Tipo de habitación</label>
-              <select class="cd-input cd-select" id="resTipoHab" required aria-required="true">
-                <option value="Individual">Individual</option>
-                <option value="Doble">Doble</option>
-                <option value="Suite">Suite</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="cd-label-form" for="resHabitacion">Habitación</label>
-              <select class="cd-input cd-select" id="resHabitacion" required aria-required="true">
-                <option value="">Seleccionar...</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="cd-label-form" for="resCheckin">Check-in</label>
-              <input type="date" class="cd-input" id="resCheckin" required aria-required="true">
-            </div>
-            <div class="form-group">
-              <label class="cd-label-form" for="resCheckout">Check-out</label>
-              <input type="date" class="cd-input" id="resCheckout" required aria-required="true">
-            </div>
-          </div>
-          <div class="price-summary" id="priceSummary" aria-live="polite">
-            <div class="price-line"><span>Noches</span><span id="nightsCount">0</span></div>
-            <div class="price-line"><span>Precio por noche</span><span id="nightPrice">$0</span></div>
-            <div class="price-line total"><span>Total</span><span id="totalPrice">$0</span></div>
-          </div>
-        </form>
-      </div>
-      <div class="cd-modal-footer">
-        <button class="cd-btn cd-btn-ghost" id="cancelReservaModal">Cancelar</button>
-        <button class="cd-btn cd-btn-success" id="saveReservaModal">Guardar Reserva</button>
-      </div>
+<main>
+  <div class="portada">
+    <div class="fachada" aria-hidden="true"><span class="ventana v1"></span><span class="ventana v2"></span><span class="puerta"></span><span class="ventana v3"></span><span class="ventana v4"></span><span class="buganvil"></span></div>
+    <div class="wrap txt">
+      <small>Hotel boutique · Barichara, Santander</small>
+      <h1>Una casa de tapia con <em>doce</em> puertas verdes.</h1>
+      <p>Construida en 1784 y restaurada piedra por piedra. A dos cuadras del parque y a cinco minutos del Camino Real a Guane.</p>
     </div>
   </div>
 
-  <!-- ROOM DETAIL MODAL -->
-  <div class="cd-modal-overlay" id="roomDetailModal" role="dialog" aria-modal="true" aria-labelledby="roomDetailTitle" aria-hidden="true">
-    <div class="cd-modal">
-      <div class="cd-modal-header">
-        <h2 class="cd-subtitle" id="roomDetailTitle">Detalle de Habitación</h2>
-        <button class="cd-modal-close" aria-label="Cerrar modal" id="closeRoomDetail">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div class="cd-modal-body">
-        <div class="room-detail-grid" id="roomDetailContent"></div>
-      </div>
-      <div class="cd-modal-footer">
-        <button class="cd-btn cd-btn-ghost" id="closeRoomDetailBtn">Cerrar</button>
-        <button class="cd-btn cd-btn-outline" id="toggleRoomStatus">Cambiar Estado</button>
-      </div>
-    </div>
+  <div class="wrap reservar">
+    <form class="buscador" id="buscador">
+      <label>Llegada<input type="date" id="b-in" required></label>
+      <label>Salida<input type="date" id="b-out" required></label>
+      <label>Huéspedes<select id="b-pax"><option value="1">1 adulto</option><option value="2" selected>2 adultos</option><option value="3">3 adultos</option><option value="4">4 adultos</option></select></label>
+      <button class="btn" type="submit">Ver disponibilidad</button>
+    </form>
   </div>
 
-  <!-- TOAST CONTAINER -->
-  <div class="cd-toast-container" id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
+  <section class="sec" id="habitaciones">
+    <div class="wrap">
+      <div class="sec-h"><div><small>Habitaciones</small><h2>Cuatro maneras de quedarse</h2></div><p id="hab-nota">Todas con desayuno santandereano, agua caliente, wifi y ventilador de techo. Las noches de viernes y sábado tienen tarifa de fin de semana.</p></div>
+      <div class="habs" id="lista-habs"></div>
+    </div>
+  </section>
 
-  <script>
-    (function() {
-      'use strict';
+  <section class="sec" id="experiencias" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><div><small>El pueblo</small><h2>Qué hacer en Barichara</h2></div><p>Recepción te ayuda a reservar cualquiera de estos planes. Pregunta el día que llegues.</p></div>
+      <div class="exps">
+        <div class="exp"><b>Camino Real a Guane</b><p>Nueve kilómetros de piedra colonial, de bajada. Sal temprano y vuelve en bus.</p><span>3 horas · gratis</span></div>
+        <div class="exp"><b>Taller de papel de fique</b><p>En la Fundación San Lorenzo, a tres cuadras. Te llevas tu propia hoja.</p><span>2 horas · $45.000</span></div>
+        <div class="exp"><b>Cena en la terraza</b><p>Cabro con pepitoria y mute los sábados, con vista a la cordillera.</p><span>Sáb. 7 p. m. · $78.000</span></div>
+        <div class="exp"><b>Cañón del Chicamocha</b><p>Teleférico y Panachi. Coordinamos el transporte desde el hotel.</p><span>Día completo · desde $160.000</span></div>
+      </div>
+    </div>
+  </section>
 
-      /* ─── Storage keys ─── */
-      const STORAGE_KEY = 'hotel_panel_data';
+  <section class="sec" id="reserva" style="background:var(--cal-2)">
+    <div class="wrap">
+      <div class="sec-h"><div><small>Reservar</small><h2>Tu estadía</h2></div><p>Confirmamos por WhatsApp en menos de una hora. Pagas el 30 % para asegurar y el resto al llegar.</p></div>
+      <div class="panel-res">
+        <div class="caja">
+          <h3>Datos de la reserva</h3>
+          <div class="campos">
+            <label class="f">Habitación<select id="r-hab"></select></label>
+            <label class="f">Huéspedes<select id="r-pax"><option value="1">1 adulto</option><option value="2" selected>2 adultos</option><option value="3">3 adultos</option><option value="4">4 adultos</option></select></label>
+            <label class="f">Llegada<input type="date" id="r-in"></label>
+            <label class="f">Salida<input type="date" id="r-out"></label>
+            <label class="f">Nombre completo<input id="r-nombre" maxlength="50" autocomplete="name"></label>
+            <label class="f">Celular (WhatsApp)<input id="r-cel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="300 000 0000"></label>
+          </div>
+          <div class="extras">
+            <label><input type="checkbox" id="x-trans"> Transporte desde la terminal de San Gil<span>$60.000</span></label>
+            <label><input type="checkbox" id="x-cena"> Cena de bienvenida para dos<span>$156.000</span></label>
+            <label><input type="checkbox" id="x-tarde"> Salida tarde (hasta las 4 p. m.)<span>$50.000</span></label>
+          </div>
+        </div>
+        <aside class="resumen" id="resumen" aria-live="polite">
+          <h3 id="s-hab">Elige tu habitación</h3>
+          <p class="hab-sel" id="s-fechas">—</p>
+          <dl id="s-detalle"></dl>
+          <div class="tot"><span>Total</span><b id="s-total">$0</b></div>
+          <button class="btn" type="button" id="s-ok">Solicitar reserva</button>
+          <p class="error" id="s-err" role="alert"></p>
+          <p class="nota">Cancelación sin costo hasta 7 días antes de la llegada. Check-in desde las 3 p. m., salida hasta las 12 m.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-      /* ─── Default data ─── */
-      const DEFAULT_DATA = {
-        rooms: [
-          { id: 1, number: '101', type: 'Individual', status: 'disponible', price: 120000 },
-          { id: 2, number: '102', type: 'Individual', status: 'ocupada', price: 120000 },
-          { id: 3, number: '103', type: 'Doble', status: 'disponible', price: 180000 },
-          { id: 4, number: '104', type: 'Doble', status: 'ocupada', price: 180000 },
-          { id: 5, number: '105', type: 'Doble', status: 'mantenimiento', price: 180000 },
-          { id: 6, number: '106', type: 'Suite', status: 'disponible', price: 320000 },
-          { id: 7, number: '107', type: 'Individual', status: 'ocupada', price: 120000 },
-          { id: 8, number: '108', type: 'Doble', status: 'disponible', price: 180000 },
-          { id: 9, number: '109', type: 'Suite', status: 'ocupada', price: 320000 },
-          { id: 10, number: '110', type: 'Individual', status: 'disponible', price: 120000 },
-          { id: 11, number: '111', type: 'Doble', status: 'ocupada', price: 180000 },
-          { id: 12, number: '112', type: 'Suite', status: 'disponible', price: 320000 }
-        ],
-        guests: [
-          { id: 1, name: 'Carlos Andrés Martínez', document: '1023456789', email: 'carlos.martinez@email.com', phone: '+57 310 234 5678' },
-          { id: 2, name: 'María Fernanda López', document: '1098765432', email: 'maria.lopez@email.com', phone: '+57 315 876 5432' },
-          { id: 3, name: 'Juan David Ramírez', document: '1122334455', email: 'juan.ramirez@email.com', phone: '+57 320 111 2233' },
-          { id: 4, name: 'Laura Valentina García', document: '1033445566', email: 'laura.garcia@email.com', phone: '+57 301 445 5667' },
-          { id: 5, name: 'Andrés Felipe Herrera', document: '1044556677', email: 'andres.herrera@email.com', phone: '+57 318 778 8990' },
-          { id: 6, name: 'Daniela Alejandra Rojas', document: '1055667788', email: 'daniela.rojas@email.com', phone: '+57 312 334 4556' }
-        ],
-        reservations: [
-          { id: 1, code: 'RES-001', guestId: 1, roomId: 2, checkin: '2026-07-22', checkout: '2026-07-25', status: 'Confirmada' },
-          { id: 2, code: 'RES-002', guestId: 2, roomId: 4, checkin: '2026-07-22', checkout: '2026-07-24', status: 'Confirmada' },
-          { id: 3, code: 'RES-003', guestId: 3, roomId: 7, checkin: '2026-07-22', checkout: '2026-07-28', status: 'Confirmada' },
-          { id: 4, code: 'RES-004', guestId: 4, roomId: 9, checkin: '2026-07-23', checkout: '2026-07-26', status: 'Pendiente' },
-          { id: 5, code: 'RES-005', guestId: 5, roomId: 11, checkin: '2026-07-24', checkout: '2026-07-27', status: 'Cancelada' }
-        ],
-        nextResId: 6
-      };
+  <section class="sec">
+    <div class="wrap citas">
+      <div class="cita"><p>«Nos despertaban los pájaros del patio. El desayuno con arepa de maíz pelao vale el viaje.»</p><span>Natalia y Andrés · Bogotá</span></div>
+      <div class="cita"><p>«La habitación de la terraza tiene la mejor vista del pueblo. Volvemos en diciembre.»</p><span>Familia Rueda · Bucaramanga</span></div>
+      <div class="cita"><p>«Doña Rosa en recepción nos armó todo el plan del Chicamocha. Atención de casa.»</p><span>Jorge M. · Medellín</span></div>
+    </div>
+  </section>
 
-      /* ─── Helpers ─── */
-      function loadData() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) return JSON.parse(raw);
-        } catch (e) { /* ignore */ }
-        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  <section class="sec" id="llegar" style="padding-top:0">
+    <div class="wrap">
+      <div class="ubica">
+        <iframe title="Mapa de Barichara, Santander" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Barichara%2C%20Santander&output=embed"></iframe>
+        <div class="txt">
+          <b>Calle 6 #7-41<br>Barichara, Santander</b>
+          <p>Desde Bucaramanga: 3 horas por la vía a San Gil. Desde San Gil hay buses cada 30 minutos (45 minutos de recorrido) o te recogemos en la terminal.</p>
+          <p>Recepción: 315 774 2290 · reservas@hotelsotomayor.co</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Hotel Sotomayor · RNT 48213 · Barichara · Negocio ficticio: ejemplo hecho por CD Sistemas.</span>
+    <button type="button" class="link" data-ir="recep">Entrar como recepción</button>
+  </div>
+</footer>
+</div>
+
+<div id="recep" class="recep" hidden>
+  <header class="r-top">
+    <a class="logo" href="#" data-ir="sitio" style="color:#fff"><b>Sotomayor</b><small>recepción</small></a>
+    <nav class="r-tabs">
+      <button class="r-tab on" type="button" data-rt="hoy">Hoy</button>
+      <button class="r-tab" type="button" data-rt="ocupacion">Ocupación</button>
+      <button class="r-tab" type="button" data-rt="reservas">Reservas</button>
+    </nav>
+    <button class="btn btn-s btn-l salir" type="button" data-ir="sitio" style="color:var(--cal);border-color:#776c5f">Ver la página</button>
+  </header>
+  <main class="r-main" id="r-main"></main>
+</div>
+
+<div class="velo" id="velo" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var WA = '573157742290';
+  var KEY = 'sotomayor_v1';
+  var pesos = function (n) { return '$' + Math.round(n).toLocaleString('es-CO'); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var hoy = new Date(); var HOY = iso(hoy);
+  var mas = function (n, base) { var b = base ? new Date(base + 'T12:00:00') : hoy; return iso(new Date(b.getFullYear(), b.getMonth(), b.getDate() + n)); };
+  var corta = function (k) { var f = new Date(k + 'T12:00:00'); return DIAS[f.getDay()] + ' ' + f.getDate() + ' ' + MES[f.getMonth()]; };
+  var noches = function (a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5); };
+  var digitos = function (t) { var d = String(t || '').replace(/\D/g, ''); return d.length === 12 && d.indexOf('57') === 0 ? d.slice(2) : d; };
+  function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2400); }
+
+  var TIPOS = [
+    { id: 'patio', nombre: 'Habitación Patio', cap: 2, cama: 'Cama doble', m2: 18, sem: 280000, fin: 340000, f: 'linear-gradient(160deg,#C9B89A,#8E7454)', foto: 'Ventana al patio de naranjos', desc: 'Da al patio interior con la fuente de piedra. Tranquila, fresca y la más pedida por parejas.', inc: ['Baño privado', 'Ventana al patio', 'Hamaca en el corredor', 'Caja fuerte'] },
+    { id: 'terraza', nombre: 'Habitación Terraza', cap: 2, cama: 'Cama king', m2: 26, sem: 390000, fin: 460000, f: 'linear-gradient(160deg,#9BB7C9 0 45%,#B98E63 45%)', foto: 'Vista a la cordillera de los Yariguíes', desc: 'En el segundo piso, con terraza privada mirando al cañón. Ideal para ver el atardecer.', inc: ['Terraza privada', 'Ducha con ventana', 'Minibar', 'Bata y pantuflas'] },
+    { id: 'familiar', nombre: 'Familiar', cap: 4, cama: 'Doble + dos sencillas', m2: 34, sem: 460000, fin: 540000, f: 'linear-gradient(160deg,#D8C7A8,#A0603E)', foto: 'Dos ambientes con arco de ladrillo', desc: 'Dos ambientes separados por un arco de ladrillo. Cabe la familia sin estar uno encima del otro.', inc: ['Dos ambientes', 'Baño con tina', 'Nevera', 'Juegos de mesa'] },
+    { id: 'suite', nombre: 'Suite Sotomayor', cap: 2, cama: 'Cama king con dosel', m2: 40, sem: 620000, fin: 720000, f: 'linear-gradient(160deg,#5F4A3A,#2E241C)', foto: 'Techo de caña brava original', desc: 'La alcoba principal de la casa original, con techo de caña brava y piso de piedra. Incluye una botella de vino.', inc: ['Tina de piedra', 'Sala privada', 'Vino de bienvenida', 'Desayuno en la habitación'] }
+  ];
+  var CUARTOS = [['101', 'patio'], ['102', 'patio'], ['103', 'patio'], ['104', 'patio'], ['105', 'familiar'], ['106', 'familiar'], ['201', 'terraza'], ['202', 'terraza'], ['203', 'terraza'], ['204', 'terraza'], ['205', 'suite'], ['206', 'suite']];
+  var tipo = function (id) { return TIPOS.filter(function (t) { return t.id === id; })[0]; };
+  var tipoDe = function (n) { return tipo(CUARTOS.filter(function (c) { return c[0] === n; })[0][1]); };
+  var EXTRAS = { trans: ['Transporte San Gil', 60000], cena: ['Cena de bienvenida', 156000], tarde: ['Salida tarde', 50000] };
+
+  function tarifa(t, a, b) {
+    var total = 0; var fin = 0;
+    for (var i = 0; i < noches(a, b); i++) { var d = new Date(mas(i, a) + 'T12:00:00').getDay(); if (d === 5 || d === 6) { total += t.fin; fin++; } else total += t.sem; }
+    return { total: total, fin: fin, sem: noches(a, b) - fin };
+  }
+
+  function semilla() {
+    var g = [['Natalia Rangel', '3104452281', 'Bogotá'], ['Jorge Mejía', '3008871234', 'Medellín'], ['Familia Rueda', '3158823311', 'Bucaramanga'], ['Camille Durand', '3122209877', 'Francia'], ['Andrés Pico', '3176651200', 'Bogotá'], ['Laura Castillo', '3014456789', 'Cali'], ['Mauricio Lizarazo', '3209987766', 'Bucaramanga'], ['Sara Kim', '3185539911', 'Estados Unidos'], ['Diego Ortiz', '3112237788', 'Tunja'], ['Paola Blanco', '3165542210', 'Bogotá']];
+    var plan = [['101', -2, 2, 0, 'hospedado'], ['102', 0, 3, 1, 'confirmada'], ['201', -1, 3, 2, 'hospedado'], ['202', -3, 0, 3, 'hospedado'], ['205', 0, 2, 4, 'confirmada'], ['105', -1, 1, 2, 'hospedado'],
+      ['203', 1, 3, 5, 'confirmada'], ['103', 2, 4, 6, 'confirmada'], ['106', 4, 6, 7, 'confirmada'], ['206', 5, 7, 8, 'confirmada'], ['104', -4, -1, 9, 'salida'], ['204', 3, 5, 1, 'confirmada'], ['101', 6, 9, 0, 'confirmada'], ['202', 1, 2, 9, 'confirmada']];
+    var res = plan.map(function (p, i) {
+      var t = tipoDe(p[0]); var a = mas(p[1]); var b = mas(p[2] <= p[1] ? p[1] + 1 : p[2]);
+      return { id: 'SM-' + (3120 + i), cuarto: p[0], in: a, out: b, nombre: g[p[3]][0], cel: g[p[3]][1], origen: g[p[3]][2], pax: t.cap === 4 ? 4 : 2, total: tarifa(t, a, b).total, abono: Math.round(tarifa(t, a, b).total * 0.3), estado: p[4], extras: [] };
+    });
+    var limp = {}; ['104', '202'].forEach(function (c) { limp[c] = 'sucia'; }); limp['106'] = 'mant';
+    return { res: res, limp: limp, sig: 3120 + plan.length };
+  }
+  var DB = (function () { try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.res) return d; } catch (e) { /* nada */ } return semilla(); })();
+  function guardar() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* sin almacenamiento */ } }
+  var activa = function (r) { return r.estado !== 'cancelada'; };
+  function choca(c, a, b, ignorar) { return DB.res.some(function (r) { return r.id !== ignorar && activa(r) && r.estado !== 'salida' && r.cuarto === c && r.in < b && a < r.out; }); }
+  function libresDe(tid, a, b) { return CUARTOS.filter(function (c) { return c[1] === tid && !choca(c[0], a, b) && DB.limp[c[0]] !== 'mant'; }).map(function (c) { return c[0]; }); }
+
+  /* ---------- Sitio ---------- */
+  var busq = { in: mas(7), out: mas(9), pax: 2 };
+  $('b-in').value = busq.in; $('b-out').value = busq.out; $('b-in').min = HOY; $('b-out').min = mas(1);
+  function pintarHabs() {
+    var n = noches(busq.in, busq.out);
+    $('lista-habs').innerHTML = TIPOS.map(function (t) {
+      var libres = n > 0 ? libresDe(t.id, busq.in, busq.out) : [];
+      var cabe = t.cap >= busq.pax;
+      var tf = n > 0 ? tarifa(t, busq.in, busq.out) : null;
+      var disp = !cabe ? '<span class="disp no">Máximo ' + t.cap + ' huéspedes</span>' : libres.length ? '<span class="disp si">' + (libres.length === 1 ? 'Queda 1 para tus fechas' : libres.length + ' disponibles para tus fechas') + '</span>' : '<span class="disp no">Sin cupo en esas fechas</span>';
+      return '<article class="hab"><div class="foto" style="--f:' + t.f + '" data-n="' + t.foto + '"></div><div class="txt"><h3>' + t.nombre + '</h3><div class="meta"><span>' + t.cama + '</span><span>' + t.m2 + ' m²</span><span>Hasta ' + t.cap + ' personas</span></div><p>' + t.desc + '</p><ul>' + t.inc.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+        '<div class="pie"><div><div class="precio">' + pesos(t.sem) + ' <small>noche entre semana · ' + pesos(t.fin) + ' vie y sáb</small></div>' + disp + (tf ? '<div style="font-size:13px;color:var(--suave)">' + n + ' noches: <b style="color:var(--piedra)">' + pesos(tf.total) + '</b></div>' : '') + '</div>' +
+        '<button class="btn btn-s" type="button" data-elegir="' + t.id + '"' + (libres.length && cabe ? '' : ' disabled style="opacity:.4"') + '>Reservar</button></div></div></article>';
+    }).join('');
+  }
+  $('buscador').addEventListener('submit', function (e) {
+    e.preventDefault();
+    busq.in = $('b-in').value; busq.out = $('b-out').value; busq.pax = Number($('b-pax').value);
+    if (!busq.in || !busq.out || busq.out <= busq.in) { $('b-out').value = busq.out = mas(1, busq.in || HOY); }
+    $('r-in').value = busq.in; $('r-out').value = busq.out; $('r-pax').value = busq.pax;
+    pintarHabs(); pintarRes();
+    $('habitaciones').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('b-in').addEventListener('change', function () { if ($('b-out').value <= this.value) $('b-out').value = mas(1, this.value); $('b-out').min = mas(1, this.value); });
+
+  /* Reserva */
+  $('r-hab').innerHTML = TIPOS.map(function (t) { return '<option value="' + t.id + '">' + t.nombre + '</option>'; }).join('');
+  $('r-in').value = busq.in; $('r-out').value = busq.out; $('r-in').min = HOY;
+  var RES_HTML = $('resumen').innerHTML;
+  function pintarRes() {
+    if (!$('s-detalle')) return;
+    var t = tipo($('r-hab').value); var a = $('r-in').value; var b = $('r-out').value; var pax = Number($('r-pax').value);
+    $('s-hab').textContent = t.nombre;
+    var n = a && b ? noches(a, b) : 0;
+    if (n <= 0) { $('s-fechas').textContent = 'Revisa las fechas'; $('s-detalle').innerHTML = ''; $('s-total').textContent = '$0'; return; }
+    var tf = tarifa(t, a, b); var libres = libresDe(t.id, a, b);
+    var ex = Object.keys(EXTRAS).filter(function (k) { return $('x-' + k).checked; });
+    var total = tf.total + ex.reduce(function (s, k) { return s + EXTRAS[k][1]; }, 0);
+    $('s-fechas').textContent = corta(a) + ' → ' + corta(b) + ' · ' + n + (n === 1 ? ' noche' : ' noches') + ' · ' + pax + (pax === 1 ? ' huésped' : ' huéspedes');
+    $('s-detalle').innerHTML = (tf.sem ? '<div><dt>' + tf.sem + ' × entre semana</dt><dd>' + pesos(tf.sem * t.sem) + '</dd></div>' : '') + (tf.fin ? '<div><dt>' + tf.fin + ' × fin de semana</dt><dd>' + pesos(tf.fin * t.fin) + '</dd></div>' : '') +
+      ex.map(function (k) { return '<div><dt>' + EXTRAS[k][0] + '</dt><dd>' + pesos(EXTRAS[k][1]) + '</dd></div>'; }).join('') + '<div><dt>Desayuno</dt><dd>Incluido</dd></div>' +
+      '<div><dt>Para asegurar (30 %)</dt><dd>' + pesos(total * 0.3) + '</dd></div>' + (pax > t.cap ? '<div><dt style="color:#FFB59A">Esta habitación es para máximo ' + t.cap + '</dt><dd></dd></div>' : '') + (!libres.length ? '<div><dt style="color:#FFB59A">No hay cupo para esas fechas</dt><dd></dd></div>' : '');
+    $('s-total').textContent = pesos(total);
+  }
+  ['r-hab', 'r-in', 'r-out', 'r-pax', 'x-trans', 'x-cena', 'x-tarde'].forEach(function (id) { $(id).addEventListener('change', function () { if (id === 'r-in' && $('r-out').value <= this.value) $('r-out').value = mas(1, this.value); pintarRes(); }); });
+  $('lista-habs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-elegir]'); if (!b) return;
+    $('r-hab').value = b.dataset.elegir; $('r-in').value = busq.in; $('r-out').value = busq.out; $('r-pax').value = busq.pax;
+    pintarRes(); $('reserva').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('resumen').addEventListener('click', function (e) {
+    if (e.target.id === 's-otra') { this.innerHTML = RES_HTML; pintarRes(); return; }
+    if (e.target.id !== 's-ok') return;
+    var t = tipo($('r-hab').value); var a = $('r-in').value; var b = $('r-out').value; var pax = Number($('r-pax').value);
+    var nombre = $('r-nombre').value.trim(); var cel = digitos($('r-cel').value);
+    var libres = a && b && b > a ? libresDe(t.id, a, b) : [];
+    var err = !(a && b && b > a) ? 'Revisa las fechas.' : a < HOY ? 'La llegada no puede ser en el pasado.' : pax > t.cap ? 'Elige una habitación para ' + pax + ' personas.' : !libres.length ? 'No quedan ' + t.nombre.toLowerCase() + ' para esas fechas.' : nombre.split(' ').filter(Boolean).length < 2 ? 'Escribe nombre y apellido.' : !/^3\d{9}$/.test(cel) ? 'El celular debe tener 10 dígitos.' : '';
+    $('s-err').textContent = err; if (err) return;
+    var ex = Object.keys(EXTRAS).filter(function (k) { return $('x-' + k).checked; });
+    var total = tarifa(t, a, b).total + ex.reduce(function (s, k) { return s + EXTRAS[k][1]; }, 0);
+    var r = { id: 'SM-' + DB.sig++, cuarto: libres[0], in: a, out: b, nombre: nombre, cel: cel, origen: 'Web', pax: pax, total: total, abono: 0, estado: 'confirmada', extras: ex.map(function (k) { return EXTRAS[k][0]; }), web: true };
+    DB.res.push(r); guardar();
+    var msg = 'Hola, Hotel Sotomayor. Solicité la reserva ' + r.id + ': ' + t.nombre + ', del ' + corta(a) + ' al ' + corta(b) + ' (' + noches(a, b) + ' noches), ' + pax + ' huéspedes. Total ' + pesos(total) + '. A nombre de ' + nombre + '. ¿Me envían los datos para el abono del 30 %?';
+    this.innerHTML = '<div class="confirmada"><h3>Gracias, ' + esc(nombre.split(' ')[0]) + '</h3><div class="cod">' + r.id + '</div><p style="color:#cbbfae">' + t.nombre + ' · ' + corta(a) + ' → ' + corta(b) + '<br>Total ' + pesos(total) + ' · abono ' + pesos(total * 0.3) + '</p>' +
+      '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '">Enviar a recepción por WhatsApp</a><button type="button" class="link" id="s-otra" style="color:#cbbfae;margin-top:14px">Hacer otra reserva</button></div>';
+    pintarHabs();
+  });
+
+  /* ---------- Recepción ---------- */
+  var rt = 'hoy';
+  var COLORES = { libre: '#5B6B3A', ocupada: '#2F5D7C', llega: '#B5552F', sucia: '#C49A2C', mant: '#8A8178' };
+  var ETQ = { libre: 'Libre y lista', ocupada: 'Ocupada', llega: 'Llega hoy', sucia: 'Por limpiar', mant: 'Mantenimiento' };
+  function estadoCuarto(c) {
+    if (DB.limp[c] === 'mant') return 'mant';
+    var r = DB.res.filter(function (x) { return x.cuarto === c && activa(x) && x.in <= HOY && x.out > HOY && x.estado !== 'salida'; })[0];
+    if (r) return r.estado === 'hospedado' ? 'ocupada' : 'llega';
+    return DB.limp[c] === 'sucia' ? 'sucia' : 'libre';
+  }
+  function vHoy() {
+    var llegan = DB.res.filter(function (r) { return activa(r) && r.in === HOY && r.estado === 'confirmada'; });
+    var salen = DB.res.filter(function (r) { return activa(r) && r.out === HOY && r.estado === 'hospedado'; });
+    var dentro = DB.res.filter(function (r) { return r.estado === 'hospedado'; });
+    var ocup = CUARTOS.filter(function (c) { var e = estadoCuarto(c[0]); return e === 'ocupada' || e === 'llega'; }).length;
+    var huespedes = dentro.reduce(function (s, r) { return s + r.pax; }, 0);
+    var porCobrar = DB.res.filter(function (r) { return activa(r) && r.estado !== 'salida'; }).reduce(function (s, r) { return s + r.total - r.abono; }, 0);
+    var mov = function (r, tipo) {
+      return '<div class="mov"><span class="hab-n">' + r.cuarto + '</span><div><b>' + esc(r.nombre) + '</b>' + (r.web ? ' <span class="pill p-web">web</span>' : '') + '<small>' + tipoDe(r.cuarto).nombre + ' · ' + noches(r.in, r.out) + ' noches · ' + r.pax + ' pax · ' + esc(r.origen) + '</small></div>' +
+        (tipo === 'in' ? '<button class="btn btn-s" type="button" data-checkin="' + r.id + '">Check-in</button>' : '<button class="btn btn-s btn-l" type="button" data-checkout="' + r.id + '">Check-out · ' + pesos(r.total - r.abono) + '</button>') + '</div>';
+    };
+    return '<div class="r-kpis"><div class="r-kpi"><small>Ocupación hoy</small><b>' + Math.round(ocup / CUARTOS.length * 100) + ' %</b><span>' + ocup + ' de ' + CUARTOS.length + ' habitaciones</span></div>' +
+      '<div class="r-kpi"><small>Llegadas</small><b>' + llegan.length + '</b><span>pendientes de check-in</span></div><div class="r-kpi"><small>Salidas</small><b>' + salen.length + '</b><span>antes de las 12 m.</span></div>' +
+      '<div class="r-kpi"><small>Huéspedes en casa</small><b>' + huespedes + '</b><span>desayunos para mañana</span></div><div class="r-kpi"><small>Saldo por cobrar</small><b>' + pesos(porCobrar) + '</b><span>reservas activas</span></div></div>' +
+      '<div class="r-cols"><div class="r-caja"><div class="r-caja-h"><h3>Habitaciones</h3><small>toca una para cambiar su estado de limpieza</small></div><div class="cuartos">' +
+      CUARTOS.map(function (c) { var e = estadoCuarto(c[0]); return '<button type="button" class="cuarto" style="--c:' + COLORES[e] + '" data-cuarto="' + c[0] + '"><b>' + c[0] + '</b><small>' + tipo(c[1]).nombre + '</small><div class="est">' + ETQ[e] + '</div></button>'; }).join('') + '</div>' +
+      '<div class="ley">' + Object.keys(ETQ).map(function (k) { return '<span><i style="--c:' + COLORES[k] + '"></i>' + ETQ[k] + '</span>'; }).join('') + '</div></div>' +
+      '<div><div class="r-caja"><div class="r-caja-h"><h3>Llegan hoy</h3><small>' + llegan.length + '</small></div>' + (llegan.length ? llegan.map(function (r) { return mov(r, 'in'); }).join('') : '<p class="vacio">No hay llegadas pendientes.</p>') + '</div>' +
+      '<div class="r-caja" style="margin-top:16px"><div class="r-caja-h"><h3>Salen hoy</h3><small>' + salen.length + '</small></div>' + (salen.length ? salen.map(function (r) { return mov(r, 'out'); }).join('') : '<p class="vacio">No hay salidas pendientes.</p>') + '</div></div></div>';
+  }
+  function vOcupacion() {
+    var n = 14; var head = '<th style="text-align:left;padding-left:10px">Habitación</th>';
+    for (var i = 0; i < n; i++) { var k = mas(i); var d = new Date(k + 'T12:00:00').getDay(); head += '<th class="' + (i === 0 ? 'hoy' : d === 5 || d === 6 ? 'fin' : '') + '">' + DIAS[d] + '<br>' + new Date(k + 'T12:00:00').getDate() + '</th>'; }
+    var cols = { confirmada: 'var(--teja)', hospedado: 'var(--azul)' };
+    var filas = CUARTOS.map(function (c) {
+      var fila = '<td class="hn">' + c[0] + '<small>' + tipo(c[1]).nombre + '</small></td>';
+      for (var i = 0; i < n; i++) {
+        var k = mas(i);
+        var r = DB.res.filter(function (x) { return x.cuarto === c[0] && activa(x) && x.estado !== 'salida' && (x.in === k || (i === 0 && x.in < k && x.out > k)); })[0];
+        var barra = '';
+        if (r) { var desde = r.in < HOY ? HOY : r.in; var largo = Math.min(noches(desde, r.out), n - i); barra = '<button type="button" class="barra-res" style="--c:' + cols[r.estado] + ';width:calc(' + largo + '00% + ' + (largo - 1) + 'px - 4px)" data-ver="' + r.id + '">' + esc(r.nombre) + '</button>'; }
+        fila += '<td class="celda">' + barra + '<button type="button" class="libre-btn" data-nueva="' + c[0] + '|' + k + '" aria-label="Nueva reserva ' + c[0] + ' ' + k + '"></button></td>';
       }
+      return '<tr>' + fila + '</tr>';
+    }).join('');
+    return '<div class="r-caja"><div class="r-caja-h"><h3>Próximos 14 días</h3><small>toca una reserva para verla · toca un espacio vacío para reservar</small></div><div class="cal-scroll"><table class="cal"><thead><tr>' + head + '</tr></thead><tbody>' + filas + '</tbody></table></div>' +
+      '<div class="ley" style="padding-top:12px"><span><i style="--c:var(--azul)"></i>Hospedado</span><span><i style="--c:var(--teja)"></i>Confirmada</span><span><i style="--c:var(--cal-2)"></i>Viernes y sábado</span></div></div>';
+  }
+  function vReservas() {
+    var l = DB.res.filter(activa).slice().sort(function (a, b) { return a.in.localeCompare(b.in); });
+    var et = { confirmada: 'Confirmada', hospedado: 'Hospedado', salida: 'Salió' };
+    return '<div class="r-caja"><div class="r-caja-h"><h3>Reservas</h3><small>' + l.length + '</small></div><div class="scroll"><table class="r-tabla"><thead><tr><th>Código</th><th>Huésped</th><th>Hab.</th><th>Fechas</th><th>Estado</th><th style="text-align:right">Total</th><th style="text-align:right">Saldo</th></tr></thead><tbody>' +
+      l.map(function (r) {
+        var p = r.estado === 'hospedado' ? 'hospedado' : r.estado === 'salida' ? 'salida' : 'confirmada';
+        return '<tr style="cursor:pointer" data-ver="' + r.id + '"><td>' + r.id + (r.web ? ' <span class="pill p-web">web</span>' : '') + '</td><td>' + esc(r.nombre) + '<br><small style="color:var(--suave)">' + esc(r.origen) + '</small></td><td>' + r.cuarto + '</td><td>' + corta(r.in) + ' → ' + corta(r.out) + '</td><td><span class="pill p-' + p + '">' + et[r.estado] + '</span></td><td style="text-align:right">' + pesos(r.total) + '</td><td style="text-align:right">' + pesos(r.total - r.abono) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+  function pintarRecep() {
+    document.querySelectorAll('.r-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.rt === rt); });
+    $('r-main').innerHTML = rt === 'hoy' ? vHoy() : rt === 'ocupacion' ? vOcupacion() : vReservas();
+  }
+  function modal(html) { $('modal').innerHTML = html; $('velo').hidden = false; }
+  function cerrar() { $('velo').hidden = true; }
+  $('velo').addEventListener('click', function (e) { if (e.target.id === 'velo' || e.target.closest('[data-cerrar]')) cerrar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+  function verReserva(id) {
+    var r = DB.res.filter(function (x) { return x.id === id; })[0]; var t = tipoDe(r.cuarto);
+    modal('<div class="r-caja-h"><h3>' + esc(r.nombre) + '</h3><small>' + r.id + '</small></div><div class="cuerpo">' +
+      '<div class="fila"><span>Habitación</span><b>' + r.cuarto + ' · ' + t.nombre + '</b></div><div class="fila"><span>Fechas</span><b>' + corta(r.in) + ' → ' + corta(r.out) + ' (' + noches(r.in, r.out) + ' n)</b></div>' +
+      '<div class="fila"><span>Huéspedes</span><b>' + r.pax + '</b></div><div class="fila"><span>Procedencia</span><b>' + esc(r.origen) + '</b></div><div class="fila"><span>Celular</span><b>' + r.cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3') + '</b></div>' +
+      (r.extras.length ? '<div class="fila"><span>Extras</span><b>' + r.extras.join(', ') + '</b></div>' : '') +
+      '<div class="fila"><span>Total</span><b>' + pesos(r.total) + '</b></div><div class="fila"><span>Abonado</span><b>' + pesos(r.abono) + '</b></div><div class="fila"><span>Saldo</span><b style="font:600 22px var(--serif)">' + pesos(r.total - r.abono) + '</b></div></div>' +
+      '<div class="pie"><a class="btn btn-s btn-l" target="_blank" rel="noopener" href="https://wa.me/57' + r.cel + '?text=' + encodeURIComponent('Hola ' + r.nombre.split(' ')[0] + ', le escribimos del Hotel Sotomayor sobre su reserva ' + r.id + ' (' + corta(r.in) + ' al ' + corta(r.out) + ').') + '">WhatsApp</a>' +
+      (r.abono < r.total * 0.3 && r.estado === 'confirmada' ? '<button class="btn btn-s btn-l" type="button" data-abono30="' + r.id + '">Registrar abono 30 %</button>' : '') +
+      (r.estado === 'confirmada' ? '<button class="btn btn-s btn-l" type="button" data-cancelar="' + r.id + '">Cancelar</button>' : '') +
+      (r.estado === 'confirmada' && r.in <= HOY ? '<button class="btn btn-s" type="button" data-checkin="' + r.id + '">Check-in</button>' : '') +
+      (r.estado === 'hospedado' ? '<button class="btn btn-s" type="button" data-checkout="' + r.id + '">Check-out</button>' : '') + '</div>');
+  }
+  var reserva = function (id) { return DB.res.filter(function (x) { return x.id === id; })[0]; };
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-rt]'); if (t) { rt = t.dataset.rt; pintarRecep(); return; }
+    var v = e.target.closest('[data-ver]'); if (v) { verReserva(v.dataset.ver); return; }
+    var ci = e.target.closest('[data-checkin]'); if (ci) { var r = reserva(ci.dataset.checkin); r.estado = 'hospedado'; if (r.in > HOY) r.in = HOY; guardar(); cerrar(); pintarRecep(); toast('Check-in · habitación ' + r.cuarto); return; }
+    var co = e.target.closest('[data-checkout]'); if (co) { var r2 = reserva(co.dataset.checkout); r2.estado = 'salida'; r2.abono = r2.total; r2.out = HOY > r2.in ? HOY : r2.out; DB.limp[r2.cuarto] = 'sucia'; guardar(); cerrar(); pintarRecep(); toast('Check-out · ' + r2.cuarto + ' pasa a limpieza'); return; }
+    var ca = e.target.closest('[data-cancelar]'); if (ca) { reserva(ca.dataset.cancelar).estado = 'cancelada'; guardar(); cerrar(); pintarRecep(); toast('Reserva cancelada'); return; }
+    var ab = e.target.closest('[data-abono30]'); if (ab) { var r3 = reserva(ab.dataset.abono30); r3.abono = Math.round(r3.total * 0.3); guardar(); verReserva(r3.id); pintarRecep(); toast('Abono registrado'); return; }
+    var cu = e.target.closest('[data-cuarto]');
+    if (cu) { var c = cu.dataset.cuarto; var e1 = estadoCuarto(c); if (e1 === 'sucia') delete DB.limp[c]; else if (e1 === 'libre') DB.limp[c] = 'mant'; else if (e1 === 'mant') delete DB.limp[c]; else { toast('La ' + c + ' está ocupada'); return; } guardar(); pintarRecep(); return; }
+    var nv = e.target.closest('[data-nueva]');
+    if (nv) {
+      var p = nv.dataset.nueva.split('|');
+      modal('<div class="r-caja-h"><h3>Reserva en mostrador</h3><small>Habitación ' + p[0] + '</small></div><form class="cuerpo" id="f-mostrador" data-c="' + p[0] + '"><label class="f">Huésped<input name="nombre" required maxlength="40"></label><label class="f">Celular<input name="cel" inputmode="numeric" required maxlength="13"></label><div class="campos"><label class="f">Llegada<input name="in" type="date" value="' + p[1] + '" min="' + HOY + '"></label><label class="f">Noches<input name="n" type="number" min="1" max="20" value="2"></label></div><p class="error" id="m-err" style="color:var(--teja)"></p></form><div class="pie"><button class="btn btn-s btn-l" type="button" data-cerrar>Cancelar</button><button class="btn btn-s" type="submit" form="f-mostrador">Guardar</button></div>');
+    }
+  });
+  document.addEventListener('submit', function (e) {
+    if (e.target.id !== 'f-mostrador') return; e.preventDefault();
+    var f = e.target; var c = f.dataset.c; var a = f.in.value; var b = mas(Number(f.n.value), a); var cel = digitos(f.cel.value);
+    if (!/^3\d{9}$/.test(cel)) { $('m-err').textContent = 'Celular de 10 dígitos.'; return; }
+    if (choca(c, a, b)) { $('m-err').textContent = 'La ' + c + ' ya está ocupada en parte de esas fechas.'; return; }
+    var t = tipoDe(c);
+    DB.res.push({ id: 'SM-' + DB.sig++, cuarto: c, in: a, out: b, nombre: f.nombre.value.trim(), cel: cel, origen: 'Mostrador', pax: Math.min(2, t.cap), total: tarifa(t, a, b).total, abono: 0, estado: 'confirmada', extras: [] });
+    guardar(); cerrar(); pintarRecep(); toast('Reserva creada');
+  });
 
-      function saveData() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
-      }
+  function ir(v) {
+    var r = v === 'recep';
+    $('sitio').hidden = r; $('recep').hidden = !r;
+    if (r) { pintarRecep(); if (location.hash !== '#recepcion') history.replaceState(null, '', '#recepcion'); }
+    else { pintarHabs(); if (location.hash === '#recepcion') history.replaceState(null, '', location.pathname); }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-ir]'); if (b) { e.preventDefault(); ir(b.dataset.ir); } });
 
-      function formatCOP(v) {
-        return '$' + v.toLocaleString('es-CO');
-      }
-
-      function formatDate(d) {
-        if (!d) return '—';
-        const parts = d.split('-');
-        return parts[2] + '/' + parts[1] + '/' + parts[0];
-      }
-
-      function daysBetween(a, b) {
-        const da = new Date(a + 'T00:00:00');
-        const db = new Date(b + 'T00:00:00');
-        return Math.max(0, Math.round((db - da) / 86400000));
-      }
-
-      function todayStr() {
-        const d = new Date();
-        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-      }
-
-      function getGuest(id) { return data.guests.find(g => g.id === id); }
-      function getRoom(id) { return data.rooms.find(r => r.id === id); }
-
-      function showToast(msg, type) {
-        const c = document.getElementById('toastContainer');
-        const t = document.createElement('div');
-        t.className = 'cd-toast cd-toast-' + (type || 'success');
-        const icon = type === 'error'
-          ? '<svg class="cd-toast-icon" viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
-          : '<svg class="cd-toast-icon" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
-        t.innerHTML = icon + '<span>' + msg + '</span>';
-        c.appendChild(t);
-        setTimeout(function() {
-          t.style.animation = 'cd-toast-out 0.3s ease forwards';
-          setTimeout(function() { t.remove(); }, 300);
-        }, 3000);
-      }
-
-      /* ─── State ─── */
-      var data = loadData();
-      var currentView = 'dashboard';
-      var currentRoomFilter = 'todas';
-      var currentResFilter = 'todas';
-      var selectedRoomId = null;
-
-      /* ─── Navigation ─── */
-      var sidebarItems = document.querySelectorAll('.cd-sidebar-item');
-      var views = document.querySelectorAll('.hotel-view');
-      var viewTitles = { dashboard: ['Dashboard', 'Resumen general del hotel'], habitaciones: ['Habitaciones', 'Gestión de habitaciones del hotel'], reservas: ['Reservas', 'Administrar reservaciones'], huespedes: ['Huéspedes', 'Registro de huéspedes'] };
-
-      function switchView(view) {
-        currentView = view;
-        sidebarItems.forEach(function(item) {
-          const active = item.dataset.view === view;
-          item.classList.toggle('active', active);
-          item.setAttribute('aria-current', active ? 'page' : 'false');
-        });
-        views.forEach(function(v) { v.classList.toggle('active', v.id === 'view-' + view); });
-        document.getElementById('viewTitle').textContent = viewTitles[view][0];
-        document.getElementById('viewSubtitle').textContent = viewTitles[view][1];
-        closeSidebar();
-      }
-
-      sidebarItems.forEach(function(item) {
-        item.addEventListener('click', function() { switchView(item.dataset.view); });
-      });
-
-      /* ─── Sidebar mobile ─── */
-      var sidebar = document.getElementById('sidebar');
-      var overlay = document.getElementById('mobileOverlay');
-      var hamburger = document.getElementById('hamburgerBtn');
-
-      function closeSidebar() {
-        sidebar.classList.remove('open');
-        overlay.classList.remove('active');
-        overlay.setAttribute('aria-hidden', 'true');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-
-      hamburger.addEventListener('click', function() {
-        const isOpen = sidebar.classList.toggle('open');
-        overlay.classList.toggle('active', isOpen);
-        overlay.setAttribute('aria-hidden', String(!isOpen));
-        hamburger.setAttribute('aria-expanded', String(isOpen));
-      });
-
-      overlay.addEventListener('click', closeSidebar);
-
-      /* ─── Dashboard ─── */
-      function renderDashboard() {
-        const today = todayStr();
-        const occupied = data.rooms.filter(r => r.status === 'ocupada').length;
-        const available = data.rooms.filter(r => r.status === 'disponible').length;
-        const totalRooms = data.rooms.length;
-        const occupancyPct = Math.round((occupied / totalRooms) * 100);
-        const todayCheckouts = data.reservations.filter(r => r.checkout === today && r.status === 'Confirmada').length;
-        const monthRevenue = data.reservations.filter(r => r.status === 'Confirmada').reduce(function(sum, r) {
-          const room = getRoom(r.roomId);
-          const nights = daysBetween(r.checkin, r.checkout);
-          return sum + (room ? room.price * nights : 0);
-        }, 0);
-
-        document.getElementById('kpiContainer').innerHTML =
-          '<div class="cd-kpi"><div class="cd-kpi-label">Ocupación actual</div><div class="cd-kpi-value">' + occupancyPct + '%</div><div class="cd-progress" style="margin-top:8px;"><div class="cd-progress-bar ' + (occupancyPct > 80 ? 'red' : occupancyPct > 50 ? 'yellow' : 'green') + '" style="width:' + occupancyPct + '%"></div></div></div>' +
-          '<div class="cd-kpi"><div class="cd-kpi-label">Habitaciones disponibles</div><div class="cd-kpi-value">' + available + '</div><div class="cd-kpi-change positive">de ' + totalRooms + ' total</div></div>' +
-          '<div class="cd-kpi"><div class="cd-kpi-label">Ingresos del mes</div><div class="cd-kpi-value" style="font-size:22px;">' + formatCOP(monthRevenue) + '</div><div class="cd-kpi-change positive">↑ reservas activas</div></div>' +
-          '<div class="cd-kpi"><div class="cd-kpi-label">Check-outs hoy</div><div class="cd-kpi-value">' + todayCheckouts + '</div><div class="cd-kpi-change">' + formatDate(today) + '</div></div>';
-
-        /* Bar chart */
-        var chartHtml = '';
-        for (var i = 6; i >= 0; i--) {
-          var d = new Date();
-          d.setDate(d.getDate() - i);
-          var ds = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-          var dayOccupied = data.reservations.filter(function(r) {
-            return r.status === 'Confirmada' && r.checkin <= ds && r.checkout > ds;
-          }).length;
-          var pct = Math.round((dayOccupied / totalRooms) * 100);
-          var color = pct > 80 ? '#EA4335' : pct > 50 ? '#FBBC04' : '#25D366';
-          var dayNames = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-          chartHtml += '<div class="bar-col"><div class="bar-value">' + pct + '%</div><div class="bar-fill" style="height:' + Math.max(pct, 4) + '%;background:' + color + ';"></div><div class="bar-label">' + dayNames[d.getDay()] + '</div></div>';
-        }
-        document.getElementById('barChart').innerHTML = chartHtml;
-
-        /* Check-ins today */
-        var todayCheckins = data.reservations.filter(function(r) {
-          return r.checkin === today && r.status === 'Confirmada';
-        });
-        document.getElementById('checkinCount').textContent = todayCheckins.length;
-        if (todayCheckins.length === 0) {
-          document.getElementById('checkinList').innerHTML = '<div class="cd-text" style="padding:16px;text-align:center;">No hay check-ins programados para hoy</div>';
-        } else {
-          var listHtml = '';
-          todayCheckins.forEach(function(r) {
-            var g = getGuest(r.guestId);
-            var room = getRoom(r.roomId);
-            var initials = g ? g.name.split(' ').map(function(w){return w[0];}).slice(0,2).join('') : '??';
-            listHtml += '<div class="checkin-item"><div class="checkin-avatar">' + initials + '</div><div class="checkin-info"><div class="checkin-name">' + (g ? g.name : 'N/A') + '</div><div class="checkin-detail">Hab. ' + (room ? room.number : '—') + ' · ' + (room ? room.type : '') + ' · Check-out: ' + formatDate(r.checkout) + '</div></div><span class="cd-badge cd-badge-success"><span class="cd-badge-dot"></span>Check-in hoy</span></div>';
-          });
-          document.getElementById('checkinList').innerHTML = listHtml;
-        }
-      }
-
-      /* ─── Habitaciones ─── */
-      function renderRooms() {
-        var grid = document.getElementById('roomsGrid');
-        var filtered = data.rooms;
-        if (currentRoomFilter !== 'todas') {
-          filtered = data.rooms.filter(function(r) { return r.status === currentRoomFilter; });
-        }
-        if (filtered.length === 0) {
-          grid.innerHTML = '<div class="cd-text" style="grid-column:1/-1;text-align:center;padding:40px;">No hay habitaciones con este estado</div>';
-          return;
-        }
-        grid.innerHTML = filtered.map(function(r) {
-          var statusLabel = r.status === 'disponible' ? 'Disponible' : r.status === 'ocupada' ? 'Ocupada' : 'Mantenimiento';
-          return '<div class="room-card status-' + r.status + '" data-room-id="' + r.id + '" tabindex="0" role="button" aria-label="Habitación ' + r.number + ', ' + r.type + ', estado ' + statusLabel + '"><div class="room-number">' + r.number + '</div><div class="room-type">' + r.type + '</div><div class="room-status-badge ' + r.status + '"><span class="cd-badge-dot"></span>' + statusLabel + '</div><div class="room-price">' + formatCOP(r.price) + ' / noche</div></div>';
-        }).join('');
-
-        grid.querySelectorAll('.room-card').forEach(function(card) {
-          card.addEventListener('click', function() { openRoomDetail(parseInt(card.dataset.roomId)); });
-          card.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRoomDetail(parseInt(card.dataset.roomId)); } });
-        });
-      }
-
-      document.querySelectorAll('[data-room-filter]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          document.querySelectorAll('[data-room-filter]').forEach(function(b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          currentRoomFilter = btn.dataset.roomFilter;
-          renderRooms();
-        });
-      });
-
-      /* Room detail modal */
-      function openRoomDetail(roomId) {
-        selectedRoomId = roomId;
-        var room = getRoom(roomId);
-        if (!room) return;
-        var statusLabel = room.status === 'disponible' ? 'Disponible' : room.status === 'ocupada' ? 'Ocupada' : 'Mantenimiento';
-        var statusColor = room.status === 'disponible' ? '#25D366' : room.status === 'ocupada' ? '#EA4335' : '#FBBC04';
-        var res = data.reservations.find(function(r) { return r.roomId === roomId && r.status === 'Confirmada'; });
-        var guestName = '—';
-        if (res) { var g = getGuest(res.guestId); guestName = g ? g.name : '—'; }
-
-        document.getElementById('roomDetailTitle').textContent = 'Habitación ' + room.number;
-        document.getElementById('roomDetailContent').innerHTML =
-          '<div class="room-detail-item"><label>Número</label><span>' + room.number + '</span></div>' +
-          '<div class="room-detail-item"><label>Tipo</label><span>' + room.type + '</span></div>' +
-          '<div class="room-detail-item"><label>Estado</label><span style="color:' + statusColor + '">' + statusLabel + '</span></div>' +
-          '<div class="room-detail-item"><label>Precio / noche</label><span>' + formatCOP(room.price) + '</span></div>' +
-          '<div class="room-detail-item full" style="grid-column:1/-1;"><label>Huésped actual</label><span>' + guestName + '</span></div>';
-
-        var toggleBtn = document.getElementById('toggleRoomStatus');
-        toggleBtn.textContent = room.status === 'disponible' ? 'Marcar Ocupada' : room.status === 'ocupada' ? 'Marcar Disponible' : 'Marcar Disponible';
-
-        var modal = document.getElementById('roomDetailModal');
-        modal.classList.add('active');
-        modal.setAttribute('aria-hidden', 'false');
-      }
-
-      document.getElementById('closeRoomDetail').addEventListener('click', closeRoomDetail);
-      document.getElementById('closeRoomDetailBtn').addEventListener('click', closeRoomDetail);
-
-      function closeRoomDetail() {
-        var modal = document.getElementById('roomDetailModal');
-        modal.classList.remove('active');
-        modal.setAttribute('aria-hidden', 'true');
-        selectedRoomId = null;
-      }
-
-      document.getElementById('toggleRoomStatus').addEventListener('click', function() {
-        if (selectedRoomId === null) return;
-        var room = getRoom(selectedRoomId);
-        if (!room) return;
-        if (room.status === 'ocupada') {
-          room.status = 'disponible';
-        } else if (room.status === 'disponible') {
-          room.status = 'ocupada';
-        } else {
-          room.status = 'disponible';
-        }
-        saveData();
-        closeRoomDetail();
-        renderRooms();
-        renderDashboard();
-        showToast('Estado de habitación ' + room.number + ' actualizado');
-      });
-
-      /* ─── Reservas ─── */
-      function renderReservas() {
-        var tbody = document.getElementById('reservasTableBody');
-        var search = document.getElementById('searchReservas').value.toLowerCase();
-        var filtered = data.reservations;
-        if (currentResFilter !== 'todas') {
-          filtered = filtered.filter(function(r) { return r.status === currentResFilter; });
-        }
-        if (search) {
-          filtered = filtered.filter(function(r) {
-            var g = getGuest(r.guestId);
-            return g && g.name.toLowerCase().indexOf(search) !== -1;
-          });
-        }
-        if (filtered.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--cd-ink-soft);">No se encontraron reservas</td></tr>';
-          return;
-        }
-        tbody.innerHTML = filtered.map(function(r) {
-          var g = getGuest(r.guestId);
-          var room = getRoom(r.roomId);
-          var badgeClass = r.status === 'Confirmada' ? 'badge-confirmada' : r.status === 'Pendiente' ? 'badge-pendiente' : 'badge-cancelada';
-          var actions = '';
-          if (r.status === 'Pendiente') {
-            actions = '<button class="cd-btn cd-btn-sm cd-btn-success confirm-res" data-id="' + r.id + '">Confirmar</button>';
-          } else if (r.status === 'Confirmada') {
-            actions = '<button class="cd-btn cd-btn-sm cd-btn-danger cancel-res" data-id="' + r.id + '">Cancelar</button>';
-          }
-          return '<tr><td><span class="cd-label">' + r.code + '</span></td><td>' + (g ? g.name : 'N/A') + '</td><td>' + (room ? room.number + ' (' + room.type + ')' : '—') + '</td><td>' + formatDate(r.checkin) + '</td><td>' + formatDate(r.checkout) + '</td><td><span class="cd-badge ' + badgeClass + '">' + r.status + '</span></td><td class="table-actions">' + actions + '</td></tr>';
-        }).join('');
-
-        tbody.querySelectorAll('.confirm-res').forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            var res = data.reservations.find(function(r) { return r.id === parseInt(btn.dataset.id); });
-            if (res) {
-              res.status = 'Confirmada';
-              var room = getRoom(res.roomId);
-              if (room) { room.status = 'ocupada'; }
-              saveData();
-              renderReservas();
-              renderRooms();
-              renderDashboard();
-              showToast('Reserva ' + res.code + ' confirmada');
-            }
-          });
-        });
-
-        tbody.querySelectorAll('.cancel-res').forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            var res = data.reservations.find(function(r) { return r.id === parseInt(btn.dataset.id); });
-            if (res) {
-              res.status = 'Cancelada';
-              var room = getRoom(res.roomId);
-              if (room) { room.status = 'disponible'; }
-              saveData();
-              renderReservas();
-              renderRooms();
-              renderDashboard();
-              showToast('Reserva ' + res.code + ' cancelada', 'error');
-            }
-          });
-        });
-      }
-
-      document.querySelectorAll('[data-res-filter]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          document.querySelectorAll('[data-res-filter]').forEach(function(b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          currentResFilter = btn.dataset.resFilter;
-          renderReservas();
-        });
-      });
-
-      document.getElementById('searchReservas').addEventListener('input', renderReservas);
-
-      /* ─── Huéspedes ─── */
-      function renderHuespedes() {
-        var tbody = document.getElementById('huespedesTableBody');
-        tbody.innerHTML = data.guests.map(function(g) {
-          var res = data.reservations.find(function(r) { return r.guestId === g.id && r.status === 'Confirmada'; });
-          var roomNum = '—';
-          if (res) { var room = getRoom(res.roomId); roomNum = room ? room.number + ' (' + room.type + ')' : '—'; }
-          return '<tr><td><strong>' + g.name + '</strong></td><td><span class="cd-label">' + g.document + '</span></td><td>' + g.email + '</td><td>' + g.phone + '</td><td>' + roomNum + '</td></tr>';
-        }).join('');
-      }
-
-      /* ─── New Reservation Modal ─── */
-      var reservaModal = document.getElementById('reservaModal');
-      var resHuesped = document.getElementById('resHuesped');
-      var resTipoHab = document.getElementById('resTipoHab');
-      var resHabitacion = document.getElementById('resHabitacion');
-      var resCheckin = document.getElementById('resCheckin');
-      var resCheckout = document.getElementById('resCheckout');
-
-      function populateGuestDropdown() {
-        resHuesped.innerHTML = '<option value="">Seleccionar huésped...</option>';
-        data.guests.forEach(function(g) {
-          resHuesped.innerHTML += '<option value="' + g.id + '">' + g.name + '</option>';
-        });
-      }
-
-      function populateRoomDropdown() {
-        var tipo = resTipoHab.value;
-        var available = data.rooms.filter(function(r) {
-          return r.type === tipo && r.status === 'disponible';
-        });
-        resHabitacion.innerHTML = '<option value="">Seleccionar...</option>';
-        available.forEach(function(r) {
-          resHabitacion.innerHTML += '<option value="' + r.id + '">' + r.number + ' - ' + formatCOP(r.price) + '/noche</option>';
-        });
-        updatePriceSummary();
-      }
-
-      function updatePriceSummary() {
-        var nights = 0;
-        var price = 0;
-        if (resCheckin.value && resCheckout.value) {
-          nights = daysBetween(resCheckin.value, resCheckout.value);
-        }
-        if (resHabitacion.value) {
-          var room = getRoom(parseInt(resHabitacion.value));
-          if (room) price = room.price;
-        }
-        document.getElementById('nightsCount').textContent = nights;
-        document.getElementById('nightPrice').textContent = formatCOP(price);
-        document.getElementById('totalPrice').textContent = formatCOP(nights * price);
-      }
-
-      resTipoHab.addEventListener('change', populateRoomDropdown);
-      resCheckin.addEventListener('change', updatePriceSummary);
-      resCheckout.addEventListener('change', updatePriceSummary);
-      resHabitacion.addEventListener('change', updatePriceSummary);
-
-      function openReservaModal() {
-        populateGuestDropdown();
-        populateRoomDropdown();
-        var tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        var dayAfter = new Date();
-        dayAfter.setDate(dayAfter.getDate() + 3);
-        resCheckin.value = tomorrow.getFullYear() + '-' + String(tomorrow.getMonth()+1).padStart(2,'0') + '-' + String(tomorrow.getDate()).padStart(2,'0');
-        resCheckout.value = dayAfter.getFullYear() + '-' + String(dayAfter.getMonth()+1).padStart(2,'0') + '-' + String(dayAfter.getDate()).padStart(2,'0');
-        updatePriceSummary();
-        document.getElementById('reservaModalTitle').textContent = 'Nueva Reserva';
-        reservaModal.classList.add('active');
-        reservaModal.setAttribute('aria-hidden', 'false');
-        resHuesped.focus();
-      }
-
-      function closeReservaModal() {
-        reservaModal.classList.remove('active');
-        reservaModal.setAttribute('aria-hidden', 'true');
-        document.getElementById('reservaForm').reset();
-      }
-
-      document.getElementById('btnNewReserva').addEventListener('click', openReservaModal);
-      document.getElementById('closeReservaModal').addEventListener('click', closeReservaModal);
-      document.getElementById('cancelReservaModal').addEventListener('click', closeReservaModal);
-
-      document.getElementById('saveReservaModal').addEventListener('click', function() {
-        if (!resHuesped.value) { showToast('Selecciona un huésped', 'error'); return; }
-        if (!resHabitacion.value) { showToast('Selecciona una habitación', 'error'); return; }
-        if (!resCheckin.value || !resCheckout.value) { showToast('Selecciona las fechas', 'error'); return; }
-        var nights = daysBetween(resCheckin.value, resCheckout.value);
-        if (nights <= 0) { showToast('La fecha de check-out debe ser posterior al check-in', 'error'); return; }
-
-        var code = 'RES-' + String(data.nextResId).padStart(3, '0');
-        data.nextResId++;
-        data.reservations.push({
-          id: data.nextResId - 1,
-          code: code,
-          guestId: parseInt(resHuesped.value),
-          roomId: parseInt(resHabitacion.value),
-          checkin: resCheckin.value,
-          checkout: resCheckout.value,
-          status: 'Pendiente'
-        });
-
-        var room = getRoom(parseInt(resHabitacion.value));
-        if (room) room.status = 'mantenimiento';
-
-        saveData();
-        closeReservaModal();
-        renderReservas();
-        renderRooms();
-        renderDashboard();
-        renderHuespedes();
-        showToast('Reserva ' + code + ' creada exitosamente');
-      });
-
-      /* Close modals on overlay click */
-      document.querySelectorAll('.cd-modal-overlay').forEach(function(overlay) {
-        overlay.addEventListener('click', function(e) {
-          if (e.target === overlay) {
-            overlay.classList.remove('active');
-            overlay.setAttribute('aria-hidden', 'true');
-          }
-        });
-      });
-
-      /* Close modals on Escape */
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-          document.querySelectorAll('.cd-modal-overlay.active').forEach(function(m) {
-            m.classList.remove('active');
-            m.setAttribute('aria-hidden', 'true');
-          });
-        }
-      });
-
-      /* ─── Init ─── */
-      renderDashboard();
-      renderRooms();
-      renderReservas();
-      renderHuespedes();
-
-    })();
-  </script>
+  pintarHabs(); pintarRes();
+  if (location.hash === '#recepcion') ir('recep');
+})();
+</script>
 </body>
 </html>

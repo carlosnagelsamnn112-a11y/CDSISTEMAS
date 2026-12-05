@@ -174,6 +174,81 @@
     .hamburger{display:flex;}
     .newsletter{flex-direction:column; align-items:flex-start;}
   }
+
+  /* ---------- Encargo: día y hora ---------- */
+  .field select{width:100%; border:1.5px solid var(--line); border-radius:var(--radius); padding:10px 12px; font-family:inherit; font-size:0.9rem; background:#fff;}
+  .field-2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .agotado-hoy{display:inline-block; margin-left:8px; padding:2px 7px; font:700 .68rem/1.4 'Karla',sans-serif; text-transform:uppercase; letter-spacing:.06em; background:var(--charcoal); color:var(--cream); border-radius:2px; vertical-align:middle;}
+  .order-item.off{opacity:.45}
+  .footer-row .admin-link{background:none; border:0; padding:0; color:inherit; text-decoration:underline; font:inherit; cursor:pointer;}
+
+  /* ---------- Panel de la panadería ---------- */
+  #admin{display:none; position:relative; z-index:1; min-height:100vh;}
+  body.modo-admin > header, body.modo-admin > main, body.modo-admin > footer, body.modo-admin > .mobile-nav{display:none !important;}
+  body.modo-admin #admin{display:block;}
+  .ad-top{background:var(--charcoal); color:var(--cream);}
+  .ad-top .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:14px; padding-bottom:14px; flex-wrap:wrap;}
+  .ad-top .brand-mark{background:var(--wheat); color:var(--charcoal);}
+  .ad-tabs{display:flex; gap:4px; flex-wrap:wrap;}
+  .ad-tabs button{background:none; border:0; color:#cdbfa8; padding:8px 12px; font-weight:700; font-size:.9rem; border-radius:3px;}
+  .ad-tabs button.on{background:var(--cream); color:var(--charcoal);}
+  .ad-salir{background:none; border:1.5px solid #6b5c49; color:var(--cream); padding:8px 14px; border-radius:3px; font-weight:700; font-size:.85rem;}
+  .ad-body{padding-top:28px; padding-bottom:60px;}
+  .ad-h{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:20px;}
+  .ad-h h2{font-size:2rem;}
+  .ad-h p{color:#6d5d4a; font-size:.95rem;}
+  .ad-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px;}
+  .ad-kpi{background:#fffaf0; border:1px solid var(--line); border-radius:4px; padding:14px 16px;}
+  .ad-kpi small{color:#6d5d4a; font-size:.8rem;}
+  .ad-kpi b{display:block; font-family:'Fraunces',serif; font-size:1.7rem; line-height:1.2;}
+  .ad-kpi span{font-size:.8rem; color:#6d5d4a;}
+  .ad-box{background:#fffaf0; border:1px solid var(--line); border-radius:4px; margin-bottom:18px; overflow:hidden;}
+  .ad-box-h{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap;}
+  .ad-box-h h3{font-size:1.15rem;}
+  .ad-box-h small{color:#6d5d4a;}
+  .ad-scroll{overflow-x:auto;}
+  .ad-t{width:100%; border-collapse:collapse; font-size:.9rem;}
+  .ad-t th{text-align:left; padding:9px 14px; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:#6d5d4a; border-bottom:1px solid var(--line); white-space:nowrap;}
+  .ad-t td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  .ad-t tr:last-child td{border-bottom:0;}
+  .ad-t td:first-child{min-width:170px;}
+  .ad-t small{display:block; color:#6d5d4a; font-size:.78rem;}
+  .ad-t .n{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .ad-t input[type=number]{width:70px; padding:6px 8px; border:1.5px solid var(--line); border-radius:3px; text-align:right; font-family:inherit;}
+  .ad-hora{font-family:'Fraunces',serif; font-weight:700; font-size:1.05rem;}
+  .ad-est{border:0; border-radius:20px; padding:5px 12px; font-weight:700; font-size:.78rem; cursor:pointer;}
+  .ad-est.pendiente{background:#F6E2C9; color:#8A4E14;}
+  .ad-est.listo{background:#E1EBDA; color:#3D6B2E;}
+  .ad-est.entregado{background:#E8E3DA; color:#6d5d4a;}
+  .ad-mini{display:inline-flex; align-items:center; padding:6px 10px; border:1.5px solid var(--crust); border-radius:3px; font-weight:700; font-size:.8rem; color:var(--crust); background:none;}
+  .ad-seg{display:inline-flex; border:1.5px solid var(--crust); border-radius:3px; overflow:hidden;}
+  .ad-seg button{border:0; background:none; padding:7px 14px; font-weight:700; font-size:.85rem; color:var(--crust);}
+  .ad-seg button.on{background:var(--crust); color:var(--cream);}
+  .ad-falta{color:var(--jam); font-weight:700;}
+  .ad-ok{color:#3D6B2E; font-weight:700;}
+  .ad-pos{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:14px;}
+  .ad-pos button{background:#fff; border:1.5px solid var(--line); border-radius:4px; padding:14px 12px; text-align:left; font-family:inherit;}
+  .ad-pos button:hover{border-color:var(--crust);}
+  .ad-pos button b{display:block; font-size:.92rem;}
+  .ad-pos button span{color:#6d5d4a; font-size:.82rem;}
+  .ad-pos button:disabled{opacity:.4; cursor:not-allowed;}
+  .ad-dos{display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start;}
+  .ad-barras{display:flex; align-items:flex-end; gap:10px; height:170px; padding:18px 16px 10px;}
+  .ad-barras div{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px; height:100%; font-size:.75rem; color:#6d5d4a;}
+  .ad-barras i{display:block; width:100%; max-width:40px; background:var(--wheat); border-radius:2px 2px 0 0;}
+  .ad-barras div.hoy i{background:var(--crust);}
+  .ad-barras b{color:var(--charcoal); font-size:.72rem;}
+  .ad-switch{position:relative; width:42px; height:24px; border-radius:12px; border:0; background:#cfc3b0; vertical-align:middle;}
+  .ad-switch::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left .15s;}
+  .ad-switch.on{background:#3D6B2E;}
+  .ad-switch.on::after{left:21px;}
+  .ad-toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:300; background:var(--charcoal); color:var(--cream); padding:11px 18px; border-radius:3px; font-weight:700; font-size:.9rem; box-shadow:0 10px 30px rgba(0,0,0,.25);}
+  @media (max-width:860px){
+    .ad-kpis{grid-template-columns:1fr 1fr;}
+    .ad-dos{grid-template-columns:1fr;}
+    .ad-pos{grid-template-columns:1fr 1fr;}
+    .field-2{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
@@ -303,9 +378,27 @@
 <footer>
   <div class="wrap footer-row">
     <span>© 2026 Panadería El Trigal</span>
-    <span>Ejemplo demostrativo — creado por CD Sistemas</span>
+    <span>Negocio ficticio: ejemplo hecho por CD Sistemas. · <button type="button" class="admin-link" data-ir="admin">Entrar como panadería</button></span>
   </div>
 </footer>
+
+<!-- PANEL DE LA PANADERÍA -->
+<div id="admin">
+  <div class="ad-top">
+    <div class="wrap">
+      <span class="brand"><span class="brand-mark">ET</span> El Trigal · obrador</span>
+      <div class="ad-tabs" id="ad-tabs">
+        <button type="button" class="on" data-av="encargos">Encargos</button>
+        <button type="button" data-av="horno">Horno</button>
+        <button type="button" data-av="mostrador">Mostrador</button>
+        <button type="button" data-av="menu">Menú y precios</button>
+      </div>
+      <button type="button" class="ad-salir" data-ir="web">Ver la página</button>
+    </div>
+  </div>
+  <div class="wrap ad-body" id="ad-body"></div>
+</div>
+<div class="ad-toast" id="ad-toast" hidden></div>
 
 <!-- MODAL: PEDIDO -->
 <div class="overlay" id="modal-pedido">
@@ -322,9 +415,9 @@
         <label>Celular</label>
         <input type="tel" id="order-phone" placeholder="Ej: 300 123 4567">
       </div>
-      <div class="field">
-        <label>Hora de recogida</label>
-        <input type="text" id="order-time" placeholder="Ej: mañana 7:00 a.m.">
+      <div class="field field-2">
+        <div><label for="order-day">Día de recogida</label><select id="order-day"></select></div>
+        <div><label for="order-time">Hora</label><select id="order-time"></select></div>
       </div>
       <p class="form-msg err" id="order-error"></p>
     </div>
@@ -332,6 +425,7 @@
       <div class="check">✓</div>
       <h3 style="margin-bottom:8px;">¡Encargo recibido!</h3>
       <p style="color:#5a4c3c; font-size:0.92rem;">Te confirmamos por WhatsApp la hora de recogida. Número de pedido: <strong id="order-number">#0000</strong></p>
+      <a class="btn btn-outline" id="order-wa" target="_blank" rel="noopener" href="#" style="margin-top:14px;">Enviar también por WhatsApp</a>
     </div>
     <div class="modal-foot">
       <button class="btn btn-primary" style="width:100%; justify-content:center;" id="order-submit">Confirmar encargo</button>
@@ -350,6 +444,45 @@ const menuItems = [
   {id:'queso', name:'Pan de queso costeño', desc:'Receta de la casa, esponjoso', price:6500},
 ];
 let cart = {};
+
+/* ==================== DATOS DE LA PANADERÍA (guardados en el navegador) ==================== */
+const WA_TRIGAL = '573176402215';
+const KEY_TRIGAL = 'eltrigal_v1';
+const BASE_MOSTRADOR = {hogaza:24, croissant:60, centeno:14, focaccia:18, trenza:20, queso:40};
+const fISO = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const masDias = n => { const d = new Date(); d.setDate(d.getDate()+n); return fISO(d); };
+const pesosT = n => '$' + Math.round(n).toLocaleString('es-CO');
+const escT = t => String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function semillaTrigal(){
+  const hoy = masDias(0), man = masDias(1);
+  const enc = (id, fecha, hora, nombre, cel, items, estado, nota) => ({id, fecha, hora, nombre, cel, items, estado, nota: nota||''});
+  const encargos = [
+    enc(1201, hoy, '06:30', 'Hotel Casa Ceiba', '3157728810', {croissant:24, hogaza:4}, 'entregado', 'Factura a nombre del hotel'),
+    enc(1202, hoy, '07:00', 'Gloria Ramírez', '3004417652', {trenza:1, queso:6}, 'entregado'),
+    enc(1203, hoy, '09:30', 'Café La Esquina', '3186650021', {focaccia:6, centeno:3}, 'listo'),
+    enc(1204, hoy, '11:00', 'Julián Mantilla', '3112239845', {hogaza:2, croissant:4}, 'pendiente'),
+    enc(1205, hoy, '16:30', 'Andrea Pabón', '3205518890', {trenza:2, focaccia:1}, 'pendiente', 'Cumpleaños, empacar en caja'),
+    enc(1206, hoy, '18:00', 'Oficinas Grupo Andino', '3153390017', {queso:30, croissant:12}, 'pendiente'),
+    enc(1207, man, '06:30', 'Hotel Casa Ceiba', '3157728810', {croissant:24, hogaza:4}, 'pendiente', 'Pedido fijo de lunes a sábado'),
+    enc(1208, man, '08:00', 'Camilo Ortiz', '3016624409', {centeno:2, hogaza:1}, 'pendiente'),
+    enc(1209, man, '10:30', 'Restaurante La Leña', '3176609918', {focaccia:10}, 'pendiente')
+  ];
+  const historial = {};
+  [612400, 704900, 588300, 841200, 925600, 1088700].forEach((v,i)=>{ historial[masDias(i-6)] = v; });
+  const ventas = [
+    {hora:'06:12', items:{croissant:3, queso:4}, medio:'Efectivo'},
+    {hora:'06:40', items:{hogaza:1}, medio:'Nequi'},
+    {hora:'07:05', items:{trenza:1, croissant:2}, medio:'Tarjeta'},
+    {hora:'07:22', items:{queso:10}, medio:'Efectivo'},
+    {hora:'08:15', items:{focaccia:1, centeno:1}, medio:'Nequi'},
+    {hora:'08:48', items:{croissant:4}, medio:'Efectivo'}
+  ].map(v=>({...v, fecha:hoy}));
+  return {precios:{}, off:{}, encargos, historial, ventas, horno:{fecha:hoy, horneado:{hogaza:32, croissant:104, centeno:18, focaccia:26, trenza:24, queso:80}}, sig:1210};
+}
+let DBT = (()=>{ try{ const d = JSON.parse(localStorage.getItem(KEY_TRIGAL)); if(d && d.encargos) return d; }catch(e){} return semillaTrigal(); })();
+function guardarT(){ try{ localStorage.setItem(KEY_TRIGAL, JSON.stringify(DBT)); }catch(e){} }
+if(DBT.horno.fecha !== masDias(0)){ DBT.horno = {fecha:masDias(0), horneado:{}}; }
+const precioT = m => DBT.precios[m.id] || m.price;
 
 const testimonials = [
   {text:'"El pan que sabe a que alguien madrugó por ti."', author:'— Clienta de barrio, todos los días'},
@@ -370,9 +503,9 @@ function renderMenu(){
   document.getElementById('menu-grid').innerHTML = menuItems.map(m=>{
     const qty = cart[m.id] || 0;
     return `<div class="menu-item">
-      <div><h3>${m.name}</h3><p>${m.desc}</p></div>
+      <div><h3>${m.name}${DBT.off[m.id] ? '<span class="agotado-hoy">Agotado hoy</span>' : ''}</h3><p>${m.desc}</p></div>
       <div class="menu-item-add">
-        <span class="menu-price">$${m.price.toLocaleString('es-CO')}</span>
+        <span class="menu-price">$${precioT(m).toLocaleString('es-CO')}</span>
       </div>
     </div>`;
   }).join('');
@@ -428,7 +561,7 @@ document.getElementById('newsletter-form').addEventListener('submit', e=>{
 const modalPedido = document.getElementById('modal-pedido');
 function openPedido(){
   cart = {};
-  renderOrderItems();
+  llenarDias();
   document.getElementById('order-step-items').style.display='block';
   document.getElementById('order-step-confirm').style.display='none';
   document.getElementById('order-submit').textContent='Confirmar encargo';
@@ -439,19 +572,42 @@ function openPedido(){
 document.getElementById('btn-pedir').addEventListener('click', e=>{ e.preventDefault(); openPedido(); });
 document.getElementById('btn-pedir-mobile').addEventListener('click', ()=>{ mobileNav.classList.remove('open'); openPedido(); });
 
+/* Días y horas de recogida: de 6:00 a. m. a 7:00 p. m.; para hoy, solo con una hora de margen. */
+const nombreDia = n => n===0 ? 'Hoy' : n===1 ? 'Mañana' : (()=>{ const d=new Date(); d.setDate(d.getDate()+n); return d.toLocaleDateString('es-CO',{weekday:'long', day:'numeric'}); })();
+function horasDisponibles(n){
+  const out = []; const ahora = new Date(); const minimo = n===0 ? ahora.getHours()*60 + ahora.getMinutes() + 60 : 0;
+  for(let m=6*60; m<=19*60; m+=30){ if(m >= minimo) out.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')); }
+  return out;
+}
+const hora12 = h => { const [H,M] = h.split(':').map(Number); return (H%12||12)+':'+String(M).padStart(2,'0')+(H<12?' a. m.':' p. m.'); };
+function llenarDias(){
+  const sel = document.getElementById('order-day');
+  sel.innerHTML = [0,1,2].filter(n=> horasDisponibles(n).length).map(n=>`<option value="${n}">${nombreDia(n)}</option>`).join('');
+  llenarHoras();
+}
+function llenarHoras(){
+  const n = Number(document.getElementById('order-day').value);
+  document.getElementById('order-time').innerHTML = horasDisponibles(n).map(h=>`<option value="${h}">${hora12(h)}</option>`).join('');
+  renderOrderItems();
+}
+document.getElementById('order-day').addEventListener('change', llenarHoras);
+const esHoyPedido = () => document.getElementById('order-day').value === '0';
+
 function renderOrderItems(){
   document.getElementById('order-items-list').innerHTML = menuItems.map(m=>{
+    const off = DBT.off[m.id] && esHoyPedido();
+    if(off) delete cart[m.id];
     const qty = cart[m.id] || 0;
-    return `<div class="order-item">
-      <div><h4>${m.name}</h4><p class="price">$${m.price.toLocaleString('es-CO')} c/u</p></div>
+    return `<div class="order-item${off?' off':''}">
+      <div><h4>${m.name}</h4><p class="price">${off ? 'Agotado hoy · pídelo para mañana' : '$'+precioT(m).toLocaleString('es-CO')+' c/u'}</p></div>
       <div class="menu-item-add">
-        <button type="button" class="qty-btn" data-dec="${m.id}">−</button>
+        <button type="button" class="qty-btn" data-dec="${m.id}"${off?' disabled':''}>−</button>
         <span class="qty-val">${qty}</span>
-        <button type="button" class="qty-btn" data-inc="${m.id}">+</button>
+        <button type="button" class="qty-btn" data-inc="${m.id}"${off?' disabled':''}>+</button>
       </div>
     </div>`;
   }).join('');
-  const total = menuItems.reduce((sum,m)=> sum + (cart[m.id]||0) * m.price, 0);
+  const total = menuItems.reduce((sum,m)=> sum + (cart[m.id]||0) * precioT(m), 0);
   document.getElementById('order-total').textContent = '$' + total.toLocaleString('es-CO');
 }
 document.getElementById('order-items-list').addEventListener('click', e=>{
@@ -463,22 +619,181 @@ document.getElementById('order-items-list').addEventListener('click', e=>{
 
 document.getElementById('order-submit').addEventListener('click', function(){
   if(this.dataset.state === 'done'){ modalPedido.classList.remove('active'); return; }
-  const total = menuItems.reduce((sum,m)=> sum + (cart[m.id]||0) * m.price, 0);
+  const total = menuItems.reduce((sum,m)=> sum + (cart[m.id]||0) * precioT(m), 0);
   const name = document.getElementById('order-name').value.trim();
-  const phone = document.getElementById('order-phone').value.trim();
+  const phone = document.getElementById('order-phone').value.replace(/\D/g,'').replace(/^57(?=3\d{9}$)/,'');
   const errEl = document.getElementById('order-error');
   if(total <= 0){ errEl.textContent='Agrega al menos un producto al encargo.'; return; }
-  if(!name || !phone){ errEl.textContent='Escribe tu nombre y celular para confirmar.'; return; }
+  if(name.length < 3){ errEl.textContent='Escribe tu nombre para el encargo.'; return; }
+  if(!/^3\d{9}$/.test(phone)){ errEl.textContent='El celular debe tener 10 dígitos, por ejemplo 300 123 4567.'; return; }
   errEl.textContent='';
+  const n = Number(document.getElementById('order-day').value);
+  const hora = document.getElementById('order-time').value;
+  const items = {}; Object.keys(cart).forEach(k=>{ if(cart[k]>0) items[k]=cart[k]; });
+  const enc = {id:DBT.sig++, fecha:masDias(n), hora, nombre:name, cel:phone, items, estado:'pendiente', nota:'', web:true};
+  DBT.encargos.push(enc); guardarT();
+  const detalle = Object.keys(items).map(k=>`${items[k]} × ${menuItems.find(m=>m.id===k).name}`).join('\n');
+  const msg = `Hola, El Trigal. Hice el encargo #${enc.id} para ${nombreDia(n).toLowerCase()} a las ${hora12(hora)}:\n${detalle}\nTotal: ${pesosT(total)}\nA nombre de ${name}.`;
   document.getElementById('order-step-items').style.display='none';
   document.getElementById('order-step-confirm').style.display='block';
-  document.getElementById('order-number').textContent = '#' + Math.floor(1000+Math.random()*9000);
+  document.getElementById('order-number').textContent = '#' + enc.id;
+  document.getElementById('order-wa').href = 'https://wa.me/' + WA_TRIGAL + '?text=' + encodeURIComponent(msg);
   this.textContent='Cerrar';
   this.dataset.state='done';
 });
 
 document.querySelectorAll('[data-close]').forEach(btn=> btn.addEventListener('click', ()=> modalPedido.classList.remove('active')));
 modalPedido.addEventListener('click', e=>{ if(e.target===modalPedido) modalPedido.classList.remove('active'); });
+
+/* ==================== PANEL DE LA PANADERÍA ==================== */
+let vistaAd = 'encargos', diaEnc = 0, ticket = {}, medio = 'Efectivo';
+const prodT = id => menuItems.find(m=>m.id===id);
+const totalItems = items => Object.keys(items).reduce((s,k)=> s + items[k]*precioT(prodT(k)), 0);
+const unidadesItems = items => Object.keys(items).reduce((s,k)=> s + items[k], 0);
+const textoItems = items => Object.keys(items).map(k=>`${items[k]} ${prodT(k).name.toLowerCase()}`).join(', ');
+function toastT(t){ const el = document.getElementById('ad-toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT.t); toastT.t = setTimeout(()=> el.hidden = true, 2200); }
+const ventasHoy = () => DBT.ventas.filter(v=> v.fecha === masDias(0));
+function vendidoMostrador(id){ return ventasHoy().reduce((s,v)=> s + (v.items[id]||0), 0); }
+function encargado(id, fecha){ return DBT.encargos.filter(e=> e.fecha === fecha).reduce((s,e)=> s + (e.items[id]||0), 0); }
+
+function vEncargos(){
+  const fecha = masDias(diaEnc);
+  const l = DBT.encargos.filter(e=> e.fecha === fecha).sort((a,b)=> a.hora.localeCompare(b.hora));
+  const pend = l.filter(e=> e.estado !== 'entregado');
+  const ahora = new Date(); const hm = String(ahora.getHours()).padStart(2,'0')+':'+String(ahora.getMinutes()).padStart(2,'0');
+  const prox = diaEnc===0 ? pend.find(e=> e.hora >= hm) : pend[0];
+  return `<div class="ad-h"><div><h2>Encargos</h2><p>${nombreDia(diaEnc)} · ${new Date(fecha+'T12:00').toLocaleDateString('es-CO',{weekday:'long', day:'numeric', month:'long'})}</p></div>
+    <div class="ad-seg">${[0,1].map(n=>`<button type="button" data-dia="${n}"${n===diaEnc?' class="on"':''}>${nombreDia(n)}</button>`).join('')}</div></div>
+    <div class="ad-kpis">
+      <div class="ad-kpi"><small>Encargos</small><b>${l.length}</b><span>${l.filter(e=>e.web).length} hechos desde la página</span></div>
+      <div class="ad-kpi"><small>Por entregar</small><b>${pend.length}</b><span>${pend.filter(e=>e.estado==='listo').length} ya empacados</span></div>
+      <div class="ad-kpi"><small>Valor encargado</small><b>${pesosT(l.reduce((s,e)=> s+totalItems(e.items),0))}</b><span>${l.reduce((s,e)=> s+unidadesItems(e.items),0)} unidades</span></div>
+      <div class="ad-kpi"><small>Siguiente recogida</small><b>${prox ? hora12(prox.hora) : '—'}</b><span>${prox ? escT(prox.nombre) : 'Nada pendiente'}</span></div>
+    </div>
+    <div class="ad-box ad-scroll"><table class="ad-t"><thead><tr><th>Hora</th><th>Cliente</th><th>Encargo</th><th class="n">Valor</th><th>Estado</th><th></th></tr></thead><tbody>
+    ${l.length ? l.map(e=>{
+      const aviso = `Hola ${e.nombre.split(' ')[0]}, te escribimos de El Trigal. Tu encargo #${e.id} ya está listo para recoger. ¡Te esperamos!`;
+      return `<tr><td><span class="ad-hora">${hora12(e.hora)}</span><small>#${e.id}${e.web?' · web':''}</small></td>
+        <td>${escT(e.nombre)}<small>${e.cel.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')}</small></td>
+        <td>${textoItems(e.items)}${e.nota?`<small>${escT(e.nota)}</small>`:''}</td>
+        <td class="n">${pesosT(totalItems(e.items))}</td>
+        <td><button type="button" class="ad-est ${e.estado}" data-est="${e.id}" title="Cambiar estado">${e.estado}</button></td>
+        <td><a class="ad-mini" target="_blank" rel="noopener" href="https://wa.me/57${e.cel}?text=${encodeURIComponent(aviso)}">Avisar</a></td></tr>`;
+    }).join('') : '<tr><td colspan="6" style="text-align:center;color:#6d5d4a;padding:28px">No hay encargos para este día.</td></tr>'}
+    </tbody></table></div>
+    <p style="font-size:.85rem;color:#6d5d4a">Toca el estado para pasar de <b>pendiente</b> a <b>listo</b> y luego a <b>entregado</b>.</p>`;
+}
+
+function vHorno(){
+  const hoy = masDias(0), man = masDias(1);
+  const filas = menuItems.map(m=>{
+    const enc = encargado(m.id, hoy), base = BASE_MOSTRADOR[m.id], meta = enc + base;
+    const horneado = DBT.horno.horneado[m.id] || 0, vendido = vendidoMostrador(m.id);
+    const quedan = horneado - enc - vendido;
+    return {m, enc, base, meta, horneado, vendido, quedan, man: encargado(m.id, man)};
+  });
+  return `<div class="ad-h"><div><h2>Horno de hoy</h2><p>Lo encargado más lo que se vende en mostrador un día normal. Anota lo que va saliendo del horno.</p></div></div>
+    <div class="ad-box ad-scroll"><table class="ad-t"><thead><tr><th>Producto</th><th class="n">Encargado</th><th class="n">Mostrador</th><th class="n">Meta</th><th class="n">Horneado</th><th class="n">Vendido</th><th class="n">Quedan</th><th class="n">Encargos de mañana</th></tr></thead><tbody>
+    ${filas.map(f=>`<tr><td><b>${f.m.name}</b>${DBT.off[f.m.id]?'<small>Marcado como agotado en la página</small>':''}</td>
+      <td class="n">${f.enc}</td><td class="n">${f.base}</td><td class="n"><b>${f.meta}</b></td>
+      <td class="n"><input type="number" min="0" value="${f.horneado}" data-horno="${f.m.id}" aria-label="Horneado de ${f.m.name}"></td>
+      <td class="n">${f.vendido}</td>
+      <td class="n ${f.horneado < f.meta ? 'ad-falta' : 'ad-ok'}">${f.horneado < f.meta ? 'Faltan ' + (f.meta - f.horneado) + ' por hornear' : f.quedan}</td>
+      <td class="n">${f.man || '—'}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="ad-box"><div class="ad-box-h"><h3>Masa para mañana</h3><small>según encargos ya confirmados</small></div>
+      <div style="padding:14px 16px;font-size:.92rem">${filas.filter(f=>f.man).map(f=>`<b>${f.man + f.base}</b> ${f.m.name.toLowerCase()} (${f.man} encargados)`).join(' · ') || 'Sin encargos para mañana todavía.'}</div></div>`;
+}
+
+function vMostrador(){
+  const vh = ventasHoy();
+  const porMedio = {}; vh.forEach(v=>{ porMedio[v.medio] = (porMedio[v.medio]||0) + totalItems(v.items); });
+  const totalHoy = vh.reduce((s,v)=> s+totalItems(v.items), 0);
+  const entregadoHoy = DBT.encargos.filter(e=> e.fecha===masDias(0) && e.estado==='entregado').reduce((s,e)=> s+totalItems(e.items), 0);
+  const dias = [-6,-5,-4,-3,-2,-1,0].map(masDias);
+  const vals = dias.map((f,i)=> i===6 ? totalHoy + entregadoHoy : (DBT.historial[f]||0));
+  const max = Math.max(...vals) || 1;
+  const dsem = ['dom','lun','mar','mié','jue','vie','sáb'];
+  const tk = Object.keys(ticket).filter(k=>ticket[k]>0);
+  return `<div class="ad-h"><div><h2>Mostrador</h2><p>Toca los productos para armar la venta y cóbrala.</p></div></div>
+    <div class="ad-dos"><div>
+      <div class="ad-box"><div class="ad-box-h"><h3>Venta rápida</h3><small>precio por unidad</small></div>
+        <div class="ad-pos">${menuItems.map(m=>`<button type="button" data-pos="${m.id}"${DBT.off[m.id]?' disabled':''}><b>${m.name}</b><span>${pesosT(precioT(m))}${ticket[m.id]?' · <strong style="color:var(--jam)">× '+ticket[m.id]+'</strong>':''}</span></button>`).join('')}</div>
+        <div style="padding:0 14px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+          <div><b style="font-family:'Fraunces',serif;font-size:1.5rem">${pesosT(totalItems(ticket))}</b><small style="display:block;color:#6d5d4a">${tk.length ? textoItems(ticket) : 'Sin productos'}</small></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="ad-seg">${['Efectivo','Nequi','Tarjeta'].map(x=>`<button type="button" data-medio="${x}"${x===medio?' class="on"':''}>${x}</button>`).join('')}</div>
+          <button type="button" class="btn btn-outline" data-limpiar-t${tk.length?'':' disabled'}>Borrar</button><button type="button" class="btn btn-primary" data-cobrar${tk.length?'':' disabled'}>Cobrar</button></div>
+        </div></div>
+      <div class="ad-box"><div class="ad-box-h"><h3>Ventas de la semana</h3><small>mostrador + encargos entregados</small></div>
+        <div class="ad-barras">${vals.map((v,i)=>{ const d = new Date(dias[i]+'T12:00'); return `<div${i===6?' class="hoy"':''}><b>${Math.round(v/1000)}k</b><i style="height:${Math.max(2,Math.round(v/max*120))}px"></i>${i===6?'hoy':dsem[d.getDay()]}</div>`; }).join('')}</div></div>
+    </div><div>
+      <div class="ad-kpis" style="grid-template-columns:1fr 1fr">
+        <div class="ad-kpi"><small>Mostrador hoy</small><b>${pesosT(totalHoy)}</b><span>${vh.length} ventas</span></div>
+        <div class="ad-kpi"><small>Encargos cobrados</small><b>${pesosT(entregadoHoy)}</b><span>entregados hoy</span></div>
+      </div>
+      <div class="ad-box"><div class="ad-box-h"><h3>Cuadre de caja</h3><small>por medio de pago</small></div>
+        <table class="ad-t">${['Efectivo','Nequi','Tarjeta'].map(x=>`<tr><td>${x}</td><td class="n">${pesosT(porMedio[x]||0)}</td></tr>`).join('')}<tr><td><b>Total mostrador</b></td><td class="n"><b>${pesosT(totalHoy)}</b></td></tr></table></div>
+      <div class="ad-box"><div class="ad-box-h"><h3>Últimas ventas</h3></div>
+        <table class="ad-t">${vh.slice().reverse().slice(0,8).map(v=>`<tr><td><b>${hora12(v.hora)}</b><small>${textoItems(v.items)}</small></td><td>${v.medio}</td><td class="n">${pesosT(totalItems(v.items))}</td></tr>`).join('')}</table></div>
+    </div></div>`;
+}
+
+function vMenu(){
+  return `<div class="ad-h"><div><h2>Menú y precios</h2><p>Lo que cambies aquí se ve de inmediato en la página. «Agotado hoy» bloquea encargos para hoy, pero deja pedir para mañana.</p></div></div>
+    <div class="ad-box ad-scroll"><table class="ad-t"><thead><tr><th>Producto</th><th>Disponible hoy</th><th class="n">Precio</th><th class="n">Vendido hoy</th></tr></thead><tbody>
+    ${menuItems.map(m=>`<tr><td><b>${m.name}</b><small>${m.desc}</small></td>
+      <td><button type="button" class="ad-switch${DBT.off[m.id]?'':' on'}" data-off="${m.id}" aria-label="Disponible: ${m.name}"></button></td>
+      <td class="n"><input type="number" min="500" step="100" value="${precioT(m)}" data-precio="${m.id}" style="width:100px" aria-label="Precio de ${m.name}"></td>
+      <td class="n">${vendidoMostrador(m.id) + DBT.encargos.filter(e=>e.fecha===masDias(0)&&e.estado==='entregado').reduce((s,e)=>s+(e.items[m.id]||0),0)}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function pintarAd(){
+  document.querySelectorAll('#ad-tabs [data-av]').forEach(b=> b.classList.toggle('on', b.dataset.av === vistaAd));
+  document.getElementById('ad-body').innerHTML = vistaAd==='encargos' ? vEncargos() : vistaAd==='horno' ? vHorno() : vistaAd==='mostrador' ? vMostrador() : vMenu();
+}
+document.getElementById('admin').addEventListener('click', e=>{
+  let b;
+  if((b = e.target.closest('[data-av]'))){ vistaAd = b.dataset.av; pintarAd(); window.scrollTo(0,0); }
+  else if((b = e.target.closest('[data-dia]'))){ diaEnc = Number(b.dataset.dia); pintarAd(); }
+  else if((b = e.target.closest('[data-est]'))){
+    const enc = DBT.encargos.find(x=> x.id === Number(b.dataset.est));
+    const orden = ['pendiente','listo','entregado'];
+    enc.estado = orden[(orden.indexOf(enc.estado)+1) % 3]; guardarT(); pintarAd(); toastT('#' + enc.id + ' → ' + enc.estado);
+  }
+  else if((b = e.target.closest('[data-pos]'))){ ticket[b.dataset.pos] = (ticket[b.dataset.pos]||0) + 1; pintarAd(); }
+  else if((b = e.target.closest('[data-medio]'))){ medio = b.dataset.medio; pintarAd(); }
+  else if(e.target.closest('[data-limpiar-t]')){ ticket = {}; pintarAd(); }
+  else if(e.target.closest('[data-cobrar]')){
+    const items = {}; Object.keys(ticket).forEach(k=>{ if(ticket[k]>0) items[k]=ticket[k]; });
+    const d = new Date(); const total = totalItems(items);
+    DBT.ventas.push({fecha:masDias(0), hora:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'), items, medio});
+    ticket = {}; guardarT(); pintarAd(); toastT('Venta de ' + pesosT(total) + ' en ' + medio.toLowerCase());
+  }
+  else if((b = e.target.closest('[data-off]'))){
+    const id = b.dataset.off; if(DBT.off[id]) delete DBT.off[id]; else DBT.off[id] = true;
+    guardarT(); pintarAd(); renderMenu(); toastT(prodT(id).name + (DBT.off[id] ? ': agotado hoy' : ': disponible'));
+  }
+});
+document.getElementById('admin').addEventListener('change', e=>{
+  const t = e.target;
+  if(t.dataset.horno){ DBT.horno.horneado[t.dataset.horno] = Math.max(0, parseInt(t.value,10)||0); guardarT(); pintarAd(); toastT('Horneado actualizado'); }
+  else if(t.dataset.precio){
+    const v = parseInt(t.value,10);
+    if(!(v >= 500)){ t.value = precioT(prodT(t.dataset.precio)); toastT('Precio no válido'); return; }
+    DBT.precios[t.dataset.precio] = v; guardarT(); renderMenu(); toastT('Nuevo precio: ' + pesosT(v));
+  }
+});
+function irT(v){
+  const a = v === 'admin';
+  document.body.classList.toggle('modo-admin', a);
+  modalPedido.classList.remove('active');
+  if(a){ pintarAd(); if(location.hash !== '#admin') history.replaceState(null,'','#admin'); }
+  else { renderMenu(); if(location.hash === '#admin') history.replaceState(null,'',location.pathname); }
+  window.scrollTo(0,0);
+}
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-ir]'); if(b){ e.preventDefault(); irT(b.dataset.ir); } });
+if(location.hash === '#admin') irT('admin');
 </script>
 
 </body>

@@ -1,644 +1,551 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FacTurApp · Facturación</title>
-  <link rel="icon" href="../assets/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared.css">
-  <style>
-    body { display: flex; min-height: 100vh; }
-    .content { flex: 1; min-width: 0; margin-left: 240px; padding: 24px; }
-    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-    .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
-    .toolbar .cd-search { flex: 1; min-width: 200px; }
-    .filter-chips { display: flex; gap: 8px; }
-    .chip { padding: 6px 14px; font-size: 12px; font-family: var(--cd-font-display); font-weight: 600; border-radius: 20px; border: 1px solid var(--cd-line); background: none; color: var(--cd-ink-soft); cursor: pointer; transition: all 0.2s ease; }
-    .chip:hover { border-color: var(--cd-line-strong); color: var(--cd-ink); }
-    .chip.active { background: var(--cd-ink); color: var(--cd-bg); border-color: var(--cd-ink); }
-    .status-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
-    .status-paid { background: rgba(37, 211, 102, 0.12); color: #25D366; }
-    .status-pending { background: rgba(251, 188, 4, 0.12); color: #FBBC04; }
-    .status-overdue { background: rgba(234, 67, 53, 0.12); color: #EA4335; }
-    .table-actions { display: flex; gap: 6px; }
-    .table-actions button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--cd-line); background: none; color: var(--cd-ink-soft); display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
-    .table-actions button:hover { border-color: var(--cd-ink); color: var(--cd-ink); }
-    .table-actions button svg { width: 14px; height: 14px; }
-    .empty-state { text-align: center; padding: 60px 20px; color: var(--cd-ink-soft); }
-    .empty-state svg { width: 48px; height: 48px; margin-bottom: 16px; opacity: 0.3; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FacTurApp · Facturación de Gráficas Lebrija</title>
+<meta name="theme-color" content="#F6F5F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#F6F5F2;
+  --blanco:#FFFFFF;
+  --tinta:#16181D;
+  --suave:#6A6E78;
+  --linea:#E4E2DC;
+  --azul:#1F3A93;
+  --azul-2:#162B6F;
+  --azul-c:#E8ECF8;
+  --verde:#1E7A4C;
+  --verde-c:#E2F2E9;
+  --ambar:#A86A00;
+  --ambar-c:#FCF1D8;
+  --rojo:#B3261E;
+  --rojo-c:#FBE5E3;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --serif:"Instrument Serif",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 14.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+[hidden]{display:none!important}
+.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-    /* Form */
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-full { grid-column: 1 / -1; }
-    .items-table { width: 100%; margin-top: 12px; }
-    .items-table input { width: 70px; padding: 6px 8px; font-size: 13px; background: var(--cd-bg); border: 1px solid var(--cd-line); border-radius: 4px; color: var(--cd-ink); text-align: right; }
-    .items-table input:focus { border-color: var(--cd-ink); outline: none; }
-    .items-table td { padding: 8px; }
-    .items-table .item-total { font-weight: 600; text-align: right; }
-    .add-item-row { margin-top: 12px; }
-    .form-total { display: flex; justify-content: flex-end; gap: 24px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--cd-line); font-size: 14px; }
-    .form-total .total-value { font-size: 20px; font-weight: 800; }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 16px;border:1px solid var(--azul);border-radius:8px;background:var(--azul);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--azul-2)}
+.btn-l{background:var(--blanco);color:var(--tinta);border-color:var(--linea)}
+.btn-l:hover{background:var(--fondo);border-color:#cfccc3}
+.btn-s{height:30px;padding:0 10px;font-size:13px;border-radius:6px}
+.btn-v{background:var(--verde);border-color:var(--verde)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 
-    /* Invoice preview */
-    .invoice-preview { background: #fff; color: #111; border-radius: 8px; padding: 32px; max-width: 600px; margin: 0 auto; }
-    .invoice-preview h2 { font-size: 20px; margin-bottom: 4px; }
-    .invoice-preview .inv-meta { display: flex; justify-content: space-between; font-size: 13px; color: #666; margin-bottom: 24px; }
-    .invoice-preview table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .invoice-preview th { text-align: left; padding: 8px; border-bottom: 2px solid #ddd; font-size: 11px; text-transform: uppercase; color: #888; }
-    .invoice-preview td { padding: 8px; border-bottom: 1px solid #eee; }
-    .invoice-preview .inv-total { text-align: right; font-size: 18px; font-weight: 800; margin-top: 16px; }
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.lado{position:sticky;top:0;height:100vh;padding:20px 14px;border-right:1px solid var(--linea);background:var(--blanco);display:flex;flex-direction:column;gap:2px}
+.marca{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.marca i{width:32px;height:32px;border-radius:8px;background:var(--azul);color:#fff;display:grid;place-items:center;font:400 20px/1 var(--serif)}
+.marca b{display:block;font-weight:700;font-size:15px}
+.marca small{display:block;font-size:12px;color:var(--suave)}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--suave);font-weight:600;font-size:14px;text-align:left}
+.nav svg{width:18px;height:18px}
+.nav:hover{background:var(--fondo);color:var(--tinta)}
+.nav.on{background:var(--azul-c);color:var(--azul)}
+.nav .cont{margin-left:auto;font:500 12px var(--mono);color:var(--suave)}
+.nav.on .cont{color:var(--azul)}
+.lado .empresa{margin-top:auto;padding:12px;border:1px solid var(--linea);border-radius:10px;font-size:12.5px;color:var(--suave)}
+.lado .empresa b{display:block;color:var(--tinta);font-size:13.5px}
+.res-dian{margin-top:8px;padding-top:8px;border-top:1px dashed var(--linea);font-family:var(--mono);font-size:11px}
 
-    @media (max-width: 1024px) {
-      .content { margin-left: 0; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .page-header { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+.main{padding:26px 30px 60px;min-width:0}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.cab h1{font:400 38px/1 var(--serif);letter-spacing:-.01em}
+.cab p{color:var(--suave);margin-top:6px}
+.cab .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);background:var(--blanco);border:1px solid var(--linea);border-radius:12px;margin-bottom:18px}
+.cifra{padding:16px 18px}
+.cifra+.cifra{border-left:1px solid var(--linea)}
+.cifra small{display:block;font-size:12.5px;color:var(--suave);font-weight:600}
+.cifra b{display:block;font:500 24px/1.3 var(--mono);letter-spacing:-.02em}
+.cifra span{font-size:12.5px;color:var(--suave)}
+.cifra.mal b{color:var(--rojo)}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.caja{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;overflow:hidden}
+.caja-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--linea)}
+.caja-h h3{font-size:15px;font-weight:700}
+.caja-h small{color:var(--suave);font-size:12.5px}
+.barras{display:flex;align-items:flex-end;gap:14px;height:210px;padding:20px 18px 0}
+.barra{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.barra .col{width:100%;max-width:54px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
+.barra .col i{display:block}
+.barra .col .p{background:var(--azul)}
+.barra .col .c{background:#B9C4EA}
+.barra small{font-size:12px;color:var(--suave);text-transform:capitalize}
+.barra .v{font:500 11.5px var(--mono);color:var(--suave)}
+.ley{display:flex;gap:14px;padding:12px 18px 16px;font-size:12.5px;color:var(--suave)}
+.ley span{display:flex;align-items:center;gap:6px}
+.ley i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.edades{padding:6px 18px 16px}
+.edad{display:grid;grid-template-columns:90px 1fr 110px;gap:10px;align-items:center;padding:8px 0;font-size:13.5px}
+.edad .pista{height:10px;border-radius:5px;background:var(--fondo);overflow:hidden}
+.edad .pista i{display:block;height:100%;background:var(--c)}
+
+.tabla{width:100%;border-collapse:collapse}
+.tabla th{padding:10px 14px;text-align:left;font-size:12px;font-weight:600;color:var(--suave);border-bottom:1px solid var(--linea);white-space:nowrap;background:#FBFAF8}
+.tabla td{padding:12px 14px;border-bottom:1px solid var(--linea);vertical-align:middle}
+.tabla tr:last-child td{border-bottom:0}
+.tabla tr.clic{cursor:pointer}
+.tabla tr.clic:hover td{background:#FAFAF7}
+.tabla .num{font:500 13px var(--mono)}
+.tabla small{display:block;color:var(--suave);font-size:12.5px}
+.scroll{overflow-x:auto}
+.est{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.est::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.est-pagada{background:var(--verde-c);color:var(--verde)}
+.est-pendiente{background:var(--azul-c);color:var(--azul)}
+.est-parcial{background:var(--ambar-c);color:var(--ambar)}
+.est-vencida{background:var(--rojo-c);color:var(--rojo)}
+.est-anulada{background:#EEE;color:#888}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.campo{height:38px;padding:0 12px;border:1px solid var(--linea);border-radius:8px;background:var(--blanco);font-size:14px}
+.campo:focus{border-color:var(--azul);outline:none}
+.crece{flex:1;min-width:200px}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--linea);border-radius:9px;background:var(--blanco)}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:6px;background:none;font-size:13px;font-weight:600;color:var(--suave)}
+.seg button.on{background:var(--tinta);color:#fff}
+
+/* Editor */
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.editor>*{min-width:0}
+.form{padding:18px;display:grid;gap:14px}
+.form label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--suave)}
+.f3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.items td{padding:6px 8px}
+.items input,.items select{width:100%;height:34px;padding:0 8px;border:1px solid var(--linea);border-radius:6px;background:var(--blanco);font-size:13.5px}
+.items input.nn{text-align:right;font-family:var(--mono)}
+.quitar{border:0;background:none;color:var(--suave);font-size:18px;padding:0 6px}
+.tot-ed{position:sticky;top:20px}
+.tot-ed .fila{display:flex;justify-content:space-between;padding:8px 18px;font-size:14px}
+.tot-ed .fila.g{padding:14px 18px;border-top:1px solid var(--linea);font-size:18px;font-weight:700}
+.tot-ed .op{padding:10px 18px;border-top:1px solid var(--linea);display:grid;gap:10px;font-size:13.5px}
+.tot-ed .op label{display:flex;align-items:center;gap:8px}
+.tot-ed .pie{padding:14px 18px;border-top:1px solid var(--linea);display:grid;gap:8px}
+.err{color:var(--rojo);font-size:13px;min-height:18px}
+
+/* Factura */
+.factura{max-width:820px;margin:0 auto;background:var(--blanco);border:1px solid var(--linea);border-radius:4px;padding:38px 42px;box-shadow:0 16px 40px -24px rgba(0,0,0,.2)}
+.fx-h{display:flex;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:2px solid var(--tinta)}
+.fx-h .emp b{display:block;font:400 28px/1.1 var(--serif)}
+.fx-h .emp{font-size:12.5px;color:var(--suave);line-height:1.6}
+.fx-h .num{text-align:right;font-size:12.5px;color:var(--suave)}
+.fx-h .num b{display:block;font:600 20px var(--mono);color:var(--tinta)}
+.fx-dat{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:18px 0;font-size:13px;border-bottom:1px solid var(--linea)}
+.fx-dat small{display:block;color:var(--suave);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.fx-items{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+.fx-items th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--tinta);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.fx-items td{padding:8px 6px;border-bottom:1px solid var(--linea)}
+.fx-tot{margin-left:auto;width:300px;font-size:13.5px}
+.fx-tot div{display:flex;justify-content:space-between;padding:4px 0}
+.fx-tot .g{border-top:2px solid var(--tinta);margin-top:6px;padding-top:8px;font-weight:700;font-size:17px}
+.fx-pie{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--linea);font-size:11px;color:var(--suave);word-break:break-all}
+.qr{width:96px;height:96px;display:grid;grid-template-columns:repeat(12,1fr);border:4px solid #fff;outline:1px solid var(--linea)}
+.qr i{background:var(--tinta)}
+.qr i.b{background:#fff}
+.sello-pagada{display:inline-block;margin-top:10px;padding:4px 12px;border:2px solid var(--verde);border-radius:4px;color:var(--verde);font-weight:700;letter-spacing:.1em;transform:rotate(-3deg)}
+.abonos{max-width:820px;margin:16px auto 0}
+.barra-fx{max-width:820px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.velo{position:fixed;inset:0;z-index:50;background:rgba(22,24,29,.45);display:grid;place-items:center;padding:16px}
+.modal{width:min(420px,100%);background:var(--blanco);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal .caja-h{border-radius:14px 14px 0 0}
+.modal .cuerpo{padding:18px;display:grid;gap:12px}
+.modal .cuerpo label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--suave)}
+.modal .pie{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid var(--linea)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;transform:translateX(-50%);padding:11px 18px;border-radius:10px;background:var(--tinta);color:#fff;font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.vacio{padding:26px;text-align:center;color:var(--suave)}
+
+@media print{
+  .lado,.barra-fx,.abonos,.toast{display:none!important}
+  .app{display:block}.main{padding:0}
+  .factura{border:0;box-shadow:none;padding:0}
+  body{background:#fff}
+}
+@media (max-width:1000px){
+  .app{grid-template-columns:1fr}
+  .lado{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px;border-right:0;border-bottom:1px solid var(--linea)}
+  .marca{padding:0 10px 0 0;width:100%}
+  .lado .empresa{display:none}
+  .grid2,.editor{grid-template-columns:1fr}
+  .tot-ed{position:static}
+  .cifras{grid-template-columns:1fr 1fr}
+  .cifra:nth-child(3){border-left:0}
+  .cifra:nth-child(n+3){border-top:1px solid var(--linea)}
+  .main{padding:20px 16px 50px}
+}
+@media (max-width:640px){
+  .f3,.fx-dat{grid-template-columns:1fr}
+  .factura{padding:22px 18px}
+  .fx-h{flex-direction:column}
+  .fx-h .num{text-align:left}
+  .fx-tot{width:100%}
+  .col-opc{display:none}
+  .cifra b{font-size:19px}
+}
+</style>
 </head>
 <body>
 
-<a href="#main" class="cd-skip-link">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4h6v4h-6zM4 20h6v-4H4z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c1.8.6 3 2.3 3.5 5.5"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-caja" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+</svg>
 
-<!-- SIDEBAR -->
-<nav class="cd-sidebar" id="sidebar" aria-label="Navegación del sistema">
-  <div class="cd-sidebar-brand">
-    <img src="../assets/logo.png" alt="">
-    <span>FACTURAPP</span>
-  </div>
-  <div class="cd-sidebar-nav">
-    <button class="cd-sidebar-item active" data-view="dashboard" aria-current="page">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      Dashboard
-    </button>
-    <button class="cd-sidebar-item" data-view="invoices">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      Facturas
-    </button>
-    <button class="cd-sidebar-item" data-view="clients">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      Clientes
-    </button>
-  </div>
-  <div style="padding: 16px 20px; border-top: 1px solid var(--cd-line);">
-    <a href="../index.html" class="cd-sidebar-item" style="padding: 0;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      Volver al catálogo
-    </a>
-  </div>
-</nav>
-
-<!-- HAMBURGER -->
-<button class="cd-hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-</button>
-
-<!-- MAIN CONTENT -->
-<main class="content" id="main">
-
-  <!-- VIEW: DASHBOARD -->
-  <div id="view-dashboard" class="view-panel">
-    <div class="page-header">
-      <div>
-        <h1 class="cd-title">Dashboard</h1>
-        <p class="cd-text" style="margin-top:4px;">Resumen de tu facturación</p>
-      </div>
-      <button class="cd-btn cd-btn-primary" onclick="openNewInvoice()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Nueva Factura
-      </button>
-    </div>
-    <div class="kpi-grid" id="kpiGrid"></div>
-    <h2 class="cd-subtitle" style="margin-bottom:16px;">Facturas Recientes</h2>
-    <div class="cd-table-wrap">
-      <table class="cd-table">
-        <thead>
-          <tr>
-            <th>N° Factura</th>
-            <th>Cliente</th>
-            <th>Fecha</th>
-            <th>Total</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="recentInvoices"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- VIEW: INVOICES -->
-  <div id="view-invoices" class="view-panel" style="display:none;">
-    <div class="page-header">
-      <h1 class="cd-title">Facturas</h1>
-      <button class="cd-btn cd-btn-primary" onclick="openNewInvoice()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Nueva Factura
-      </button>
-    </div>
-    <div class="toolbar">
-      <div class="cd-search">
-        <svg class="cd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" class="cd-search-input" id="searchInput" placeholder="Buscar por número, cliente..." aria-label="Buscar facturas">
-      </div>
-      <div class="filter-chips">
-        <button class="chip active" data-filter="TODAS">Todas</button>
-        <button class="chip" data-filter="Pagada">Pagadas</button>
-        <button class="chip" data-filter="Pendiente">Pendientes</button>
-        <button class="chip" data-filter="Vencida">Vencidas</button>
-      </div>
-    </div>
-    <div class="cd-table-wrap">
-      <table class="cd-table">
-        <thead>
-          <tr>
-            <th onclick="sortTable('num')">N° Factura ↕</th>
-            <th onclick="sortTable('client')">Cliente ↕</th>
-            <th onclick="sortTable('date')">Fecha ↕</th>
-            <th onclick="sortTable('total')">Total ↕</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="invoicesTable"></tbody>
-      </table>
-    </div>
-    <div id="emptyState" class="empty-state" style="display:none;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      <p>No se encontraron facturas</p>
-    </div>
-  </div>
-
-  <!-- VIEW: CLIENTS -->
-  <div id="view-clients" class="view-panel" style="display:none;">
-    <div class="page-header">
-      <h1 class="cd-title">Clientes</h1>
-      <button class="cd-btn cd-btn-primary" onclick="openModal('clientModal')">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Nuevo Cliente
-      </button>
-    </div>
-    <div class="cd-table-wrap">
-      <table class="cd-table">
-        <thead>
-          <tr>
-            <th>Nombre</th>
-            <th>NIT/Cédula</th>
-            <th>Email</th>
-            <th>Teléfono</th>
-          </tr>
-        </thead>
-        <tbody id="clientsTable"></tbody>
-      </table>
-    </div>
-  </div>
-
-</main>
-
-<!-- MODAL: NUEVA FACTURA -->
-<div class="cd-modal-overlay" id="invoiceModal" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
-  <div class="cd-modal" style="max-width: 650px;">
-    <div class="cd-modal-header">
-      <h2 class="cd-subtitle" id="invoiceModalTitle">Nueva Factura</h2>
-      <button class="cd-modal-close" onclick="closeModal('invoiceModal')" aria-label="Cerrar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="cd-modal-body">
-      <div class="form-grid">
-        <div>
-          <label class="cd-label-form" for="invClient">Cliente</label>
-          <select class="cd-input cd-select" id="invClient"></select>
-        </div>
-        <div>
-          <label class="cd-label-form" for="invDate">Fecha</label>
-          <input type="date" class="cd-input" id="invDate">
-        </div>
-        <div class="form-full">
-          <label class="cd-label-form">Ítems</label>
-          <table class="items-table">
-            <thead>
-              <tr>
-                <th style="text-align:left;">Descripción</th>
-                <th>Cant.</th>
-                <th>Precio U.</th>
-                <th style="text-align:right;">Total</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="itemsBody"></tbody>
-          </table>
-          <button class="cd-btn cd-btn-ghost add-item-row" onclick="addItemRow()">+ Agregar ítem</button>
-        </div>
-      </div>
-      <div class="form-total">
-        <span>Subtotal:</span> <span id="subtotalValue">$0</span>
-        <span>IVA (19%):</span> <span id="ivaValue">$0</span>
-        <span class="total-value">Total: <span id="totalValue">$0</span></span>
-      </div>
-    </div>
-    <div class="cd-modal-footer">
-      <button class="cd-btn cd-btn-ghost" onclick="closeModal('invoiceModal')">Cancelar</button>
-      <button class="cd-btn cd-btn-primary" onclick="saveInvoice()">Guardar Factura</button>
-    </div>
-  </div>
+<div class="app">
+  <aside class="lado">
+    <div class="marca"><i>F</i><div><b>FacTurApp</b><small>Gráficas Lebrija S.A.S.</small></div></div>
+    <button class="nav on" type="button" data-v="inicio"><svg><use href="#i-inicio"/></svg>Resumen</button>
+    <button class="nav" type="button" data-v="facturas"><svg><use href="#i-doc"/></svg>Facturas <span class="cont" id="c-fact"></span></button>
+    <button class="nav" type="button" data-v="nueva"><svg><use href="#i-mas"/></svg>Nueva factura</button>
+    <button class="nav" type="button" data-v="cartera"><svg><use href="#i-reloj"/></svg>Cartera <span class="cont" id="c-venc"></span></button>
+    <button class="nav" type="button" data-v="clientes"><svg><use href="#i-gente"/></svg>Clientes</button>
+    <button class="nav" type="button" data-v="productos"><svg><use href="#i-caja"/></svg>Productos</button>
+    <div class="empresa"><b>Gráficas Lebrija S.A.S.</b>NIT 901.284.117-6 · Régimen común<div class="res-dian">Res. DIAN 18764052981233<br>FE 1001 a FE 3000 · vence 2027</div></div>
+  </aside>
+  <main class="main" id="main"></main>
 </div>
 
-<!-- MODAL: VER FACTURA -->
-<div class="cd-modal-overlay" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
-  <div class="cd-modal" style="max-width: 650px;">
-    <div class="cd-modal-header">
-      <h2 class="cd-subtitle" id="previewModalTitle">Vista Previa</h2>
-      <button class="cd-modal-close" onclick="closeModal('previewModal')" aria-label="Cerrar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="cd-modal-body" id="previewBody"></div>
-    <div class="cd-modal-footer">
-      <button class="cd-btn cd-btn-ghost" onclick="closeModal('previewModal')">Cerrar</button>
-      <button class="cd-btn cd-btn-primary" onclick="exportPDF()">Exportar PDF</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL: NUEVO CLIENTE -->
-<div class="cd-modal-overlay" id="clientModal" role="dialog" aria-modal="true">
-  <div class="cd-modal">
-    <div class="cd-modal-header">
-      <h2 class="cd-subtitle">Nuevo Cliente</h2>
-      <button class="cd-modal-close" onclick="closeModal('clientModal')" aria-label="Cerrar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="cd-modal-body">
-      <div class="form-grid">
-        <div class="form-full">
-          <label class="cd-label-form" for="clientName">Nombre / Razón Social</label>
-          <input type="text" class="cd-input" id="clientName" placeholder="Ej: Carlos Alarcón">
-        </div>
-        <div>
-          <label class="cd-label-form" for="clientNit">NIT / Cédula</label>
-          <input type="text" class="cd-input" id="clientNit" placeholder="Ej: 1.234.567-8">
-        </div>
-        <div>
-          <label class="cd-label-form" for="clientEmail">Email</label>
-          <input type="email" class="cd-input" id="clientEmail" placeholder="correo@ejemplo.com">
-        </div>
-        <div>
-          <label class="cd-label-form" for="clientPhone">Teléfono</label>
-          <input type="tel" class="cd-input" id="clientPhone" placeholder="Ej: 310 484 8585">
-        </div>
-      </div>
-    </div>
-    <div class="cd-modal-footer">
-      <button class="cd-btn cd-btn-ghost" onclick="closeModal('clientModal')">Cancelar</button>
-      <button class="cd-btn cd-btn-primary" onclick="saveClient()">Guardar</button>
-    </div>
-  </div>
-</div>
-
-<!-- TOAST CONTAINER -->
-<div class="cd-toast-container" id="toastContainer" aria-live="polite"></div>
+<div class="velo" id="velo" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
 
 <script>
-  // ===== DATA =====
-  const clients = JSON.parse(localStorage.getItem('fac_clients') || '[]');
-  const invoices = JSON.parse(localStorage.getItem('fac_invoices') || '[]');
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'facturapp_v2';
+  var pesos = function (n) { return '$' + Math.round(n).toLocaleString('es-CO'); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var hoy = new Date(); var HOY = iso(hoy);
+  var dias = function (n, base) { var b = base ? new Date(base + 'T12:00:00') : hoy; return iso(new Date(b.getFullYear(), b.getMonth(), b.getDate() + n)); };
+  var fecha = function (k) { var f = new Date(k + 'T12:00:00'); return f.getDate() + ' ' + MES[f.getMonth()] + ' ' + f.getFullYear(); };
+  var difDias = function (a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5); };
+  function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2400); }
 
-  if (clients.length === 0) {
-    clients.push(
-      { id: 1, name: 'Ferretería El Martillo', nit: '900.123.456-7', email: 'elmartillo@email.com', phone: '310 123 4567' },
-      { id: 2, name: 'Café Aroma Total', nit: '830.456.789-0', email: 'cafeamora@email.com', phone: '315 987 6543' },
-      { id: 3, name: 'Dra. Carolina Gómez', nit: '1.023.456.789', email: 'dcarolina@email.com', phone: '301 555 1234' },
-      { id: 4, name: 'Panadería El Trigal', nit: '901.789.012-3', email: 'eltrigal@email.com', phone: '318 222 3344' },
-      { id: 5, name: 'TechStore Bucaramanga', nit: '900.888.999-1', email: 'info@techstore.co', phone: '300 444 5566' }
-    );
-    localStorage.setItem('fac_clients', JSON.stringify(clients));
-  }
-
-  if (invoices.length === 0) {
-    const now = new Date();
-    invoices.push(
-      { id: 'FAC-001', clientId: 1, date: '2026-07-10', items: [{ desc: 'Cemento Portland 50kg', qty: 10, price: 28000 }, { desc: 'Varilla #3 (10mm)', qty: 20, price: 8500 }], status: 'Pagada' },
-      { id: 'FAC-002', clientId: 2, date: '2026-07-12', items: [{ desc: 'Café Especial 1kg', qty: 5, price: 45000 }, { desc: 'Vaso térmico 350ml', qty: 10, price: 12000 }], status: 'Pendiente' },
-      { id: 'FAC-003', clientId: 3, date: '2026-07-14', items: [{ desc: 'Consulta general', qty: 1, price: 80000 }], status: 'Pagada' },
-      { id: 'FAC-004', clientId: 4, date: '2026-07-01', items: [{ desc: 'Harina especial 25kg', qty: 4, price: 62000 }, { desc: 'Levadura seca 500g', qty: 20, price: 3500 }], status: 'Vencida' },
-      { id: 'FAC-005', clientId: 5, date: '2026-07-15', items: [{ desc: 'Mouse inalámbrico', qty: 3, price: 45000 }, { desc: 'Teclado mecánico', qty: 2, price: 120000 }], status: 'Pendiente' }
-    );
-    localStorage.setItem('fac_invoices', JSON.stringify(invoices));
-  }
-
-  // ===== UTILS =====
-  function formatCOP(n) { return '$' + n.toLocaleString('es-CO'); }
-  function getInvTotal(inv) { return inv.items.reduce((s, i) => s + i.qty * i.price, 0); }
-  function getClientName(id) { const c = clients.find(x => x.id === id); return c ? c.name : 'Desconocido'; }
-  function showToast(msg, type = 'success') {
-    const t = document.createElement('div');
-    t.className = `cd-toast cd-toast-${type}`;
-    t.innerHTML = `<svg class="cd-toast-icon" viewBox="0 0 24 24" fill="none" stroke="${type === 'success' ? '#25D366' : '#EA4335'}" stroke-width="2">${type === 'success' ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>' : '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>'}</svg>${msg}`;
-    document.getElementById('toastContainer').appendChild(t);
-    setTimeout(() => { t.style.animation = 'cd-toast-out 0.3s ease forwards'; setTimeout(() => t.remove(), 300); }, 3000);
-  }
-
-  // ===== NAVIGATION =====
-  let currentView = 'dashboard';
-  let currentFilter = 'TODAS';
-  let sortField = 'date';
-  let sortDir = -1;
-
-  document.querySelectorAll('.cd-sidebar-item[data-view]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.cd-sidebar-item[data-view]').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-current', 'page');
-      document.querySelectorAll('.view-panel').forEach(v => v.style.display = 'none');
-      document.getElementById('view-' + btn.dataset.view).style.display = '';
-      currentView = btn.dataset.view;
-      render();
-      closeSidebar();
+  /* ---------- Datos de ejemplo ---------- */
+  var PRODUCTOS = [
+    ['VOL-01', 'Volantes media carta 4x0', 'millar', 180000, 19],
+    ['TAR-01', 'Tarjetas de presentación mate', 'millar', 95000, 19],
+    ['TAR-02', 'Tarjetas con laminado UV parcial', 'millar', 160000, 19],
+    ['PEN-01', 'Pendón lona 1 x 2 m con tubos', 'unidad', 85000, 19],
+    ['AVI-01', 'Aviso en acrílico 60 x 40 cm', 'unidad', 320000, 19],
+    ['TAL-01', 'Talonario factura 1/2 carta (50 juegos)', 'unidad', 28000, 19],
+    ['STI-01', 'Stickers troquelados 5 x 5 cm', 'ciento', 45000, 19],
+    ['LIB-01', 'Libro 80 pág. carátula plastificada', 'unidad', 23000, 5],
+    ['DIS-01', 'Diseño de pieza gráfica', 'servicio', 120000, 19],
+    ['DOM-01', 'Domicilio área metropolitana', 'servicio', 10000, 0]
+  ].map(function (p) { return { cod: p[0], nombre: p[1], und: p[2], precio: p[3], iva: p[4] }; });
+  var CLIENTES = [
+    { nit: '900.512.334-1', nombre: 'Clínica Dental Sonríe S.A.S.', ciudad: 'Bucaramanga', cel: '3176604250', correo: 'compras@sonrie.co', plazo: 30, rete: true },
+    { nit: '804.017.226-8', nombre: 'Colegio Los Pinos', ciudad: 'Floridablanca', cel: '3104418820', correo: 'tesoreria@lospinos.edu.co', plazo: 60, rete: true },
+    { nit: '1.098.664.120', nombre: 'Panadería El Trigal (Ana Rincón)', ciudad: 'Bucaramanga', cel: '3205571144', correo: 'eltrigal@gmail.com', plazo: 0, rete: false },
+    { nit: '901.003.871-4', nombre: 'Constructora Altos del Río', ciudad: 'Girón', cel: '3157720931', correo: 'admin@altosdelrio.com', plazo: 30, rete: true },
+    { nit: '1.095.802.311', nombre: 'Café & Aroma (Julián Ortiz)', ciudad: 'Bucaramanga', cel: '3014429087', correo: 'cafeyaroma@gmail.com', plazo: 15, rete: false },
+    { nit: '900.887.120-3', nombre: 'Ferretería del Norte S.A.S.', ciudad: 'Bucaramanga', cel: '3184430210', correo: 'contabilidad@ferrenorte.co', plazo: 30, rete: true }
+  ];
+  function semilla() {
+    /* [cliente, días atrás, [[cod, cant]...], abonado (fracción), anulada] */
+    var plan = [
+      [1, 178, [['LIB-01', 120], ['DOM-01', 1]], 1], [3, 160, [['PEN-01', 6], ['AVI-01', 2]], 1], [0, 150, [['TAR-02', 3], ['VOL-01', 5]], 1],
+      [5, 131, [['TAL-01', 20], ['STI-01', 4]], 1], [2, 118, [['VOL-01', 2], ['DIS-01', 1]], 1], [1, 104, [['LIB-01', 80]], 1],
+      [4, 96, [['TAR-01', 2], ['STI-01', 6]], 1], [3, 88, [['AVI-01', 3], ['DIS-01', 2]], 0], [0, 75, [['PEN-01', 2], ['VOL-01', 3]], 1],
+      [5, 64, [['TAL-01', 30]], 0.5], [1, 58, [['LIB-01', 150], ['DOM-01', 2]], 0], [2, 45, [['TAR-01', 1], ['VOL-01', 1]], 1],
+      [4, 38, [['DIS-01', 3]], 0], [3, 31, [['PEN-01', 10]], 0], [0, 22, [['STI-01', 10], ['DIS-01', 1]], 0], [5, 17, [['TAR-02', 2]], 1],
+      [1, 12, [['VOL-01', 8]], 0], [2, 6, [['TAL-01', 4], ['DOM-01', 1]], 0, true], [4, 3, [['TAR-01', 3], ['VOL-01', 2]], 0], [3, 1, [['AVI-01', 1], ['DIS-01', 1]], 0]
+    ];
+    var facturas = plan.map(function (p, i) {
+      var c = CLIENTES[p[0]]; var f = dias(-p[1]);
+      var items = p[2].map(function (x) { var pr = PRODUCTOS.filter(function (y) { return y.cod === x[0]; })[0]; return { desc: pr.nombre, cant: x[1], precio: pr.precio, iva: pr.iva, dcto: 0 }; });
+      var fx = { num: 1180 + i, nit: c.nit, fecha: f, vence: dias(c.plazo, f), items: items, rete: c.rete, nota: '', abonos: [], anulada: !!p[4] };
+      var t = calcular(fx).total;
+      if (p[3] === 1) fx.abonos.push({ fecha: dias(Math.min(c.plazo, p[1]), f), valor: t, medio: 'Transferencia' });
+      else if (p[3]) fx.abonos.push({ fecha: dias(10, f), valor: Math.round(t * p[3] / 1000) * 1000, medio: 'Transferencia' });
+      return fx;
     });
-  });
+    return { facturas: facturas, clientes: CLIENTES, productos: PRODUCTOS, sig: 1180 + plan.length };
+  }
+  function calcular(fx) {
+    var base = 0, iva = 0, dcto = 0;
+    fx.items.forEach(function (it) { var b = it.cant * it.precio; var d = b * (it.dcto || 0) / 100; dcto += d; base += b - d; iva += (b - d) * it.iva / 100; });
+    var rete = fx.rete ? base * 0.025 : 0;
+    return { bruto: base + dcto, dcto: dcto, base: base, iva: iva, rete: rete, total: base + iva - rete };
+  }
+  var DB = (function () { try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.facturas) return d; } catch (e) { /* nada */ } return semilla(); })();
+  function guardar() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* sin almacenamiento */ } }
+  var cliente = function (nit) { return DB.clientes.filter(function (c) { return c.nit === nit; })[0]; };
+  var factura = function (n) { return DB.facturas.filter(function (f) { return f.num === n; })[0]; };
+  var pagado = function (fx) { return fx.abonos.reduce(function (s, a) { return s + a.valor; }, 0); };
+  var saldo = function (fx) { return fx.anulada ? 0 : Math.max(0, calcular(fx).total - pagado(fx)); };
+  function estado(fx) {
+    if (fx.anulada) return 'anulada';
+    var s = saldo(fx);
+    if (s < 1) return 'pagada';
+    if (fx.vence < HOY) return 'vencida';
+    return pagado(fx) > 0 ? 'parcial' : 'pendiente';
+  }
+  var ETQ = { pagada: 'Pagada', pendiente: 'Pendiente', parcial: 'Abono parcial', vencida: 'Vencida', anulada: 'Anulada' };
+  var chip = function (fx) { var e = estado(fx); return '<span class="est est-' + e + '">' + ETQ[e] + (e === 'vencida' ? ' · ' + difDias(fx.vence, HOY) + ' d' : '') + '</span>'; };
+  var prefijo = function (n) { return 'FE-' + n; };
 
-  // Hamburger
-  const hamburgerBtn = document.getElementById('hamburgerBtn');
-  const sidebar = document.getElementById('sidebar');
-  hamburgerBtn.addEventListener('click', () => {
-    const open = sidebar.classList.toggle('open');
-    hamburgerBtn.setAttribute('aria-expanded', open);
-  });
-  function closeSidebar() { sidebar.classList.remove('open'); hamburgerBtn.setAttribute('aria-expanded', 'false'); }
-
-  // ===== RENDER =====
-  function render() {
-    renderKPIs();
-    renderRecentInvoices();
-    renderInvoicesTable();
-    renderClientsTable();
-    renderClientSelect();
+  /* ---------- Navegación ---------- */
+  var vista = 'inicio'; var abierta = null; var filtro = 'todas'; var borrador = null;
+  function ir(v, n) {
+    vista = v; abierta = n || null;
+    document.querySelectorAll('.nav').forEach(function (b) { b.classList.toggle('on', b.dataset.v === (v === 'ver' ? 'facturas' : v)); });
+    pintar(); window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) { if (b.dataset.v === 'nueva') borrador = null; ir(b.dataset.v); } });
+  function contadores() {
+    $('c-fact').textContent = DB.facturas.length;
+    var v = DB.facturas.filter(function (f) { return estado(f) === 'vencida'; }).length;
+    $('c-venc').textContent = v ? v + ' venc.' : '';
+  }
+  function pintar() {
+    contadores();
+    var m = $('main');
+    m.innerHTML = vista === 'inicio' ? vInicio() : vista === 'facturas' ? vFacturas() : vista === 'nueva' ? vNueva() : vista === 'ver' ? vVer(factura(abierta)) : vista === 'cartera' ? vCartera() : vista === 'clientes' ? vClientes() : vProductos();
+    if (vista === 'nueva') recalcular();
   }
 
-  function renderKPIs() {
-    const totalPaid = invoices.filter(i => i.status === 'Pagada').reduce((s, i) => s + getInvTotal(i), 0);
-    const totalPending = invoices.filter(i => i.status === 'Pendiente').reduce((s, i) => s + getInvTotal(i), 0);
-    const totalOverdue = invoices.filter(i => i.status === 'Vencida').reduce((s, i) => s + getInvTotal(i), 0);
-    document.getElementById('kpiGrid').innerHTML = `
-      <div class="cd-kpi"><div class="cd-kpi-label">Total Facturado</div><div class="cd-kpi-value">${formatCOP(totalPaid + totalPending + totalOverdue)}</div><div class="cd-kpi-change positive">${invoices.length} facturas</div></div>
-      <div class="cd-kpi"><div class="cd-kpi-label">Cobrado</div><div class="cd-kpi-value">${formatCOP(totalPaid)}</div><div class="cd-kpi-change positive">Pagadas: ${invoices.filter(i => i.status === 'Pagada').length}</div></div>
-      <div class="cd-kpi"><div class="cd-kpi-label">Pendiente</div><div class="cd-kpi-value">${formatCOP(totalPending)}</div><div class="cd-kpi-change" style="color:var(--cd-warning);">Por cobrar: ${invoices.filter(i => i.status === 'Pendiente').length}</div></div>
-      <div class="cd-kpi"><div class="cd-kpi-label">Vencidas</div><div class="cd-kpi-value">${formatCOP(totalOverdue)}</div><div class="cd-kpi-change negative">Vencidas: ${invoices.filter(i => i.status === 'Vencida').length}</div></div>
-    `;
-  }
-
-  function renderRecentInvoices() {
-    const recent = [...invoices].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-    document.getElementById('recentInvoices').innerHTML = recent.map(inv => `
-      <tr>
-        <td style="font-family:var(--cd-font-display);font-weight:600;">${inv.id}</td>
-        <td>${getClientName(inv.clientId)}</td>
-        <td>${new Date(inv.date + 'T12:00:00').toLocaleDateString('es-CO')}</td>
-        <td style="font-weight:700;">${formatCOP(getInvTotal(inv))}</td>
-        <td><span class="status-pill status-${inv.status.toLowerCase()}">${inv.status}</span></td>
-        <td class="table-actions">
-          <button onclick="previewInvoice('${inv.id}')" title="Ver factura" aria-label="Ver factura ${inv.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-          <button onclick="toggleStatus('${inv.id}')" title="Cambiar estado" aria-label="Cambiar estado de ${inv.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  function renderInvoicesTable() {
-    let filtered = invoices.filter(inv => {
-      if (currentFilter !== 'TODAS' && inv.status !== currentFilter) return false;
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      if (q && !inv.id.toLowerCase().includes(q) && !getClientName(inv.clientId).toLowerCase().includes(q)) return false;
-      return true;
+  /* ---------- Resumen ---------- */
+  function vInicio() {
+    var mesK = HOY.slice(0, 7);
+    var activas = DB.facturas.filter(function (f) { return !f.anulada; });
+    var delMes = activas.filter(function (f) { return f.fecha.slice(0, 7) === mesK; });
+    var facturadoMes = delMes.reduce(function (s, f) { return s + calcular(f).total; }, 0);
+    var porCobrar = activas.reduce(function (s, f) { return s + saldo(f); }, 0);
+    var vencido = activas.filter(function (f) { return estado(f) === 'vencida'; }).reduce(function (s, f) { return s + saldo(f); }, 0);
+    var recaudoMes = activas.reduce(function (s, f) { return s + f.abonos.filter(function (a) { return a.fecha.slice(0, 7) === mesK; }).reduce(function (x, a) { return x + a.valor; }, 0); }, 0);
+    /* Seis meses: facturado vs cobrado */
+    var meses = [];
+    for (var i = 5; i >= 0; i--) { var d = new Date(hoy.getFullYear(), hoy.getMonth() - i, 1); meses.push(iso(d).slice(0, 7)); }
+    var datos = meses.map(function (k) {
+      var fac = activas.filter(function (f) { return f.fecha.slice(0, 7) === k; }).reduce(function (s, f) { return s + calcular(f).total; }, 0);
+      var cob = activas.reduce(function (s, f) { return s + f.abonos.filter(function (a) { return a.fecha.slice(0, 7) === k; }).reduce(function (x, a) { return x + a.valor; }, 0); }, 0);
+      return { k: k, fac: fac, cob: cob };
     });
-    filtered.sort((a, b) => {
-      let va, vb;
-      switch (sortField) {
-        case 'num': va = a.id; vb = b.id; break;
-        case 'client': va = getClientName(a.clientId); vb = getClientName(b.clientId); break;
-        case 'date': va = a.date; vb = b.date; break;
-        case 'total': va = getInvTotal(a); vb = getInvTotal(b); break;
-        default: va = a.date; vb = b.date;
-      }
-      if (typeof va === 'string') return sortDir * va.localeCompare(vb);
-      return sortDir * (va - vb);
+    var max = Math.max.apply(null, datos.map(function (d) { return Math.max(d.fac, d.cob); }).concat([1]));
+    var barras = datos.map(function (d) {
+      return '<div class="barra"><span class="v">' + (d.fac ? (d.fac / 1e6).toFixed(1) + ' M' : '') + '</span><div style="display:flex;gap:3px;width:100%;justify-content:center;align-items:flex-end;height:150px">' +
+        '<div class="col" style="height:' + Math.round(d.fac / max * 150) + 'px;width:45%"><i class="p" style="height:100%"></i></div><div class="col" style="height:' + Math.round(d.cob / max * 150) + 'px;width:45%"><i class="c" style="height:100%"></i></div></div><small>' + MES[Number(d.k.slice(5)) - 1] + '</small></div>';
+    }).join('');
+    var ult = DB.facturas.slice().sort(function (a, b) { return b.num - a.num; }).slice(0, 6);
+    return '<div class="cab"><div><h1>Resumen</h1><p>' + new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</p></div><div class="acts"><button class="btn" type="button" data-v="nueva">+ Nueva factura</button></div></div>' +
+      '<div class="cifras"><div class="cifra"><small>Facturado este mes</small><b>' + pesos(facturadoMes) + '</b><span>' + delMes.length + ' facturas</span></div>' +
+      '<div class="cifra"><small>Recaudado este mes</small><b>' + pesos(recaudoMes) + '</b><span>pagos recibidos</span></div>' +
+      '<div class="cifra"><small>Por cobrar</small><b>' + pesos(porCobrar) + '</b><span>' + activas.filter(function (f) { return saldo(f) > 0; }).length + ' facturas abiertas</span></div>' +
+      '<div class="cifra mal"><small>Vencido</small><b>' + pesos(vencido) + '</b><span>' + activas.filter(function (f) { return estado(f) === 'vencida'; }).length + ' facturas</span></div></div>' +
+      '<div class="grid2"><div class="caja"><div class="caja-h"><h3>Últimos seis meses</h3><small>millones de pesos</small></div><div class="barras">' + barras + '</div><div class="ley"><span><i style="--c:var(--azul)"></i>Facturado</span><span><i style="--c:#B9C4EA"></i>Cobrado</span></div></div>' +
+      '<div class="caja"><div class="caja-h"><h3>Cartera por edades</h3><button class="btn btn-l btn-s" type="button" data-v="cartera">Ver cartera</button></div><div class="edades">' + edades() + '</div></div></div>' +
+      '<div class="caja" style="margin-top:16px"><div class="caja-h"><h3>Últimas facturas</h3><button class="btn btn-l btn-s" type="button" data-v="facturas">Ver todas</button></div><div class="scroll">' + tablaFacturas(ult) + '</div></div>';
+  }
+  function tramos() {
+    var t = [['Al día', 0, 0, 'var(--azul)'], ['1–30 días', 0, 0, '#D4A017'], ['31–60 días', 0, 0, '#E07B26'], ['Más de 60', 0, 0, 'var(--rojo)']];
+    DB.facturas.forEach(function (f) {
+      var s = saldo(f); if (s < 1) return;
+      var d = difDias(f.vence, HOY); var i = d <= 0 ? 0 : d <= 30 ? 1 : d <= 60 ? 2 : 3;
+      t[i][1] += s; t[i][2]++;
     });
+    return t;
+  }
+  function edades() {
+    var t = tramos(); var max = Math.max.apply(null, t.map(function (x) { return x[1]; }).concat([1]));
+    return t.map(function (x) { return '<div class="edad"><span>' + x[0] + '</span><div class="pista"><i style="--c:' + x[3] + ';width:' + Math.round(x[1] / max * 100) + '%"></i></div><span class="n">' + pesos(x[1]) + '</span></div>'; }).join('');
+  }
 
-    const tbody = document.getElementById('invoicesTable');
-    const empty = document.getElementById('emptyState');
-    if (filtered.length === 0) {
-      tbody.innerHTML = '';
-      empty.style.display = '';
-    } else {
-      empty.style.display = 'none';
-      tbody.innerHTML = filtered.map(inv => `
-        <tr>
-          <td style="font-family:var(--cd-font-display);font-weight:600;">${inv.id}</td>
-          <td>${getClientName(inv.clientId)}</td>
-          <td>${new Date(inv.date + 'T12:00:00').toLocaleDateString('es-CO')}</td>
-          <td style="font-weight:700;">${formatCOP(getInvTotal(inv))}</td>
-          <td><span class="status-pill status-${inv.status.toLowerCase()}">${inv.status}</span></td>
-          <td class="table-actions">
-            <button onclick="previewInvoice('${inv.id}')" title="Ver factura" aria-label="Ver factura ${inv.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-            <button onclick="toggleStatus('${inv.id}')" title="Cambiar estado" aria-label="Cambiar estado de ${inv.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
-          </td>
-        </tr>
-      `).join('');
+  /* ---------- Facturas ---------- */
+  function tablaFacturas(lista) {
+    if (!lista.length) return '<p class="vacio">No hay facturas con ese filtro.</p>';
+    return '<table class="tabla"><thead><tr><th>Número</th><th>Cliente</th><th class="col-opc">Emitida</th><th class="col-opc">Vence</th><th>Estado</th><th style="text-align:right">Total</th><th style="text-align:right" class="col-opc">Saldo</th></tr></thead><tbody>' +
+      lista.map(function (f) { var c = cliente(f.nit); return '<tr class="clic" data-abrir="' + f.num + '"><td class="num">' + prefijo(f.num) + '</td><td>' + esc(c.nombre) + '<small>' + c.nit + '</small></td><td class="col-opc">' + fecha(f.fecha) + '</td><td class="col-opc">' + fecha(f.vence) + '</td><td>' + chip(f) + '</td><td class="n">' + pesos(calcular(f).total) + '</td><td class="n col-opc">' + (saldo(f) ? pesos(saldo(f)) : '—') + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+  function vFacturas() {
+    return '<div class="cab"><div><h1>Facturas</h1><p>Facturación electrónica · prefijo FE</p></div><div class="acts"><button class="btn btn-l" type="button" id="exp">Exportar (.csv)</button><button class="btn" type="button" data-v="nueva">+ Nueva factura</button></div></div>' +
+      '<div class="filtros"><input class="campo crece" id="f-q" placeholder="Buscar por número, cliente o NIT"><div class="seg" id="f-est">' +
+      [['todas', 'Todas'], ['abiertas', 'Por cobrar'], ['vencida', 'Vencidas'], ['pagada', 'Pagadas']].map(function (x) { return '<button type="button" data-f="' + x[0] + '"' + (filtro === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="caja scroll" id="f-lista">' + tablaFacturas(filtrar()) + '</div>';
+  }
+  function filtrar() {
+    var q = ($('f-q') ? $('f-q').value : '').toLowerCase().trim();
+    return DB.facturas.filter(function (f) {
+      var e = estado(f);
+      var ok = filtro === 'todas' || (filtro === 'abiertas' ? saldo(f) > 0 : e === filtro);
+      var c = cliente(f.nit);
+      return ok && (!q || (prefijo(f.num) + ' ' + c.nombre + ' ' + c.nit).toLowerCase().indexOf(q) >= 0);
+    }).sort(function (a, b) { return b.num - a.num; });
+  }
+
+  /* ---------- Ver factura ---------- */
+  function qr(seed) {
+    var h = 0; var s = ''; for (var i = 0; i < 144; i++) { h = (h * 31 + seed.charCodeAt(i % seed.length) + i) % 9973; var r = Math.floor(i / 12), c = i % 12; var esq = (r < 3 && c < 3) || (r < 3 && c > 8) || (r > 8 && c < 3); s += '<i' + ((esq ? (r % 2 === 0 || c % 2 === 0) : h % 3) ? '' : ' class="b"') + '></i>'; }
+    return '<div class="qr" aria-hidden="true">' + s + '</div>';
+  }
+  function cufe(fx) { var t = prefijo(fx.num) + fx.fecha + fx.nit + calcular(fx).total; var h = ''; var x = 7; for (var i = 0; i < 96; i++) { x = (x * 131 + t.charCodeAt(i % t.length)) % 65521; h += (x % 16).toString(16); } return h; }
+  function vVer(fx) {
+    if (!fx) return '<p class="vacio">Factura no encontrada.</p>';
+    var c = cliente(fx.nit); var t = calcular(fx); var e = estado(fx);
+    var msg = 'Buen día, ' + c.nombre + '. Le compartimos la factura ' + prefijo(fx.num) + ' de Gráficas Lebrija por ' + pesos(t.total) + (saldo(fx) && saldo(fx) < t.total ? ' (saldo pendiente ' + pesos(saldo(fx)) + ')' : '') + ', con vencimiento el ' + fecha(fx.vence) + '. Cuenta de ahorros Bancolombia 301-552918-77. Gracias.';
+    return '<div class="barra-fx"><button class="btn btn-l btn-s" type="button" data-v="facturas">← Facturas</button><div class="cab" style="margin:0"><div class="acts">' +
+      (e !== 'anulada' && e !== 'pagada' ? '<button class="btn btn-v btn-s" type="button" id="abonar">Registrar pago</button>' : '') +
+      '<a class="btn btn-l btn-s" target="_blank" rel="noopener" href="https://wa.me/57' + c.cel + '?text=' + encodeURIComponent(msg) + '">Enviar por WhatsApp</a>' +
+      '<button class="btn btn-l btn-s" type="button" onclick="window.print()">Imprimir / PDF</button>' +
+      '<button class="btn btn-l btn-s" type="button" id="duplicar">Duplicar</button>' +
+      (e !== 'anulada' && !pagado(fx) ? '<button class="btn btn-l btn-s" type="button" id="anular" style="color:var(--rojo)">Anular</button>' : '') + '</div></div></div>' +
+      '<article class="factura"><div class="fx-h"><div class="emp"><b>Gráficas Lebrija</b>Gráficas Lebrija S.A.S. · NIT 901.284.117-6<br>Calle 36 #19-44, Centro · Bucaramanga<br>Tel. 607 642 1180 · facturacion@graficaslebrija.co</div>' +
+      '<div class="num">Factura electrónica de venta<b>' + prefijo(fx.num) + '</b>Emitida ' + fecha(fx.fecha) + '<br>Vence ' + fecha(fx.vence) + '<br>' + chip(fx) + (e === 'pagada' ? '<br><span class="sello-pagada">PAGADA</span>' : '') + '</div></div>' +
+      '<div class="fx-dat"><div><small>Cliente</small><b>' + esc(c.nombre) + '</b><br>NIT / C.C. ' + c.nit + '<br>' + c.ciudad + ' · ' + esc(c.correo) + '</div><div><small>Condiciones</small>' + (c.plazo ? 'Crédito a ' + c.plazo + ' días' : 'Contado') + '<br>Medio de pago: transferencia<br>' + (fx.rete ? 'Aplica retención en la fuente 2,5 %' : 'No aplica retención') + '</div></div>' +
+      '<table class="fx-items"><thead><tr><th>Descripción</th><th style="text-align:right">Cant.</th><th style="text-align:right">V. unitario</th><th style="text-align:right">IVA</th><th style="text-align:right">Total</th></tr></thead><tbody>' +
+      fx.items.map(function (it) { return '<tr><td>' + esc(it.desc) + (it.dcto ? ' <small style="color:var(--suave)">(dcto ' + it.dcto + ' %)</small>' : '') + '</td><td class="n">' + it.cant + '</td><td class="n">' + pesos(it.precio) + '</td><td class="n">' + it.iva + ' %</td><td class="n">' + pesos(it.cant * it.precio * (1 - (it.dcto || 0) / 100)) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<div class="fx-tot"><div><span>Subtotal</span><span class="n">' + pesos(t.bruto) + '</span></div>' + (t.dcto ? '<div><span>Descuentos</span><span class="n">−' + pesos(t.dcto) + '</span></div>' : '') + '<div><span>IVA</span><span class="n">' + pesos(t.iva) + '</span></div>' + (t.rete ? '<div><span>Retención en la fuente</span><span class="n">−' + pesos(t.rete) + '</span></div>' : '') + '<div class="g"><span>Total a pagar</span><span class="n">' + pesos(t.total) + '</span></div>' + (pagado(fx) && !fx.anulada ? '<div><span>Pagado</span><span class="n">' + pesos(pagado(fx)) + '</span></div><div style="font-weight:700"><span>Saldo</span><span class="n">' + pesos(saldo(fx)) + '</span></div>' : '') + '</div>' +
+      (fx.nota ? '<p style="margin-top:14px;font-size:13px;color:var(--suave)">Nota: ' + esc(fx.nota) + '</p>' : '') +
+      '<div class="fx-pie">' + qr(cufe(fx)) + '<div><b style="color:var(--tinta)">CUFE:</b> ' + cufe(fx) + '<br>Resolución DIAN 18764052981233 del 12 mar 2025, prefijo FE del 1001 al 3000. Esta factura se asimila en sus efectos a la letra de cambio (art. 774 C. Co.).</div></div></article>' +
+      (fx.abonos.length ? '<div class="caja abonos"><div class="caja-h"><h3>Pagos recibidos</h3><small>' + fx.abonos.length + '</small></div><table class="tabla"><tbody>' + fx.abonos.map(function (a) { return '<tr><td>' + fecha(a.fecha) + '</td><td>' + a.medio + '</td><td class="n">' + pesos(a.valor) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '');
+  }
+
+  /* ---------- Nueva factura ---------- */
+  function nuevoBorrador() { return { nit: DB.clientes[0].nit, fecha: HOY, items: [{ desc: DB.productos[0].nombre, cant: 1, precio: DB.productos[0].precio, iva: DB.productos[0].iva, dcto: 0 }], rete: DB.clientes[0].rete, nota: '' }; }
+  function vNueva() {
+    if (!borrador) borrador = nuevoBorrador();
+    var c = cliente(borrador.nit);
+    return '<div class="cab"><div><h1>Nueva factura</h1><p>Se numera como ' + prefijo(DB.sig) + '</p></div></div><div class="editor"><div class="caja"><div class="form">' +
+      '<div class="f3"><label>Cliente<select class="campo" id="e-cli">' + DB.clientes.map(function (x) { return '<option value="' + x.nit + '"' + (x.nit === borrador.nit ? ' selected' : '') + '>' + esc(x.nombre) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Fecha<input class="campo" type="date" id="e-fecha" value="' + borrador.fecha + '" max="' + HOY + '"></label><label>Vence<input class="campo" id="e-vence" readonly value="' + fecha(dias(c.plazo, borrador.fecha)) + '"></label></div>' +
+      '<div class="scroll"><table class="tabla items"><thead><tr><th style="min-width:220px">Producto o servicio</th><th style="width:80px">Cant.</th><th style="width:120px">Precio</th><th style="width:76px">Dcto %</th><th style="width:80px">IVA</th><th style="width:110px;text-align:right">Total</th><th></th></tr></thead><tbody id="e-items"></tbody></table></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-l btn-s" type="button" id="e-mas">+ Línea</button><select class="campo" id="e-cat" style="height:30px;font-size:13px"><option value="">Agregar del catálogo…</option>' + DB.productos.map(function (p) { return '<option value="' + p.cod + '">' + esc(p.nombre) + ' · ' + pesos(p.precio) + '</option>'; }).join('') + '</select></div>' +
+      '<label>Nota para el cliente<input class="campo" id="e-nota" maxlength="140" placeholder="Ej. Incluye dos pruebas de color" value="' + esc(borrador.nota) + '"></label></div></div>' +
+      '<div class="caja tot-ed"><div class="caja-h"><h3>Totales</h3><small id="e-cliente-plazo"></small></div><div id="e-tot"></div>' +
+      '<div class="op"><label><input type="checkbox" id="e-rete"' + (borrador.rete ? ' checked' : '') + '> Aplicar retención en la fuente (2,5 %)</label></div>' +
+      '<div class="pie"><p class="err" id="e-err"></p><button class="btn" type="button" id="e-emitir">Emitir factura</button><button class="btn btn-l" type="button" data-v="facturas">Cancelar</button></div></div></div>';
+  }
+  function recalcular() {
+    var c = cliente(borrador.nit);
+    $('e-vence').value = fecha(dias(c.plazo, borrador.fecha));
+    $('e-cliente-plazo').textContent = c.plazo ? 'Crédito ' + c.plazo + ' días' : 'Contado';
+    var cuerpo = $('e-items');
+    if (cuerpo.dataset.n !== String(borrador.items.length)) {
+      cuerpo.innerHTML = borrador.items.map(function (it, i) {
+        return '<tr data-i="' + i + '"><td><input data-k="desc" maxlength="80" value="' + esc(it.desc) + '"></td><td><input class="nn" data-k="cant" type="number" min="1" value="' + it.cant + '"></td><td><input class="nn" data-k="precio" type="number" min="0" step="100" value="' + it.precio + '"></td><td><input class="nn" data-k="dcto" type="number" min="0" max="50" value="' + (it.dcto || 0) + '"></td><td><select data-k="iva"><option value="19"' + (it.iva === 19 ? ' selected' : '') + '>19 %</option><option value="5"' + (it.iva === 5 ? ' selected' : '') + '>5 %</option><option value="0"' + (it.iva === 0 ? ' selected' : '') + '>0 %</option></select></td><td class="n" data-tot="' + i + '"></td><td><button type="button" class="quitar" data-q="' + i + '" aria-label="Quitar línea">×</button></td></tr>';
+      }).join('');
+      cuerpo.dataset.n = borrador.items.length;
     }
+    borrador.items.forEach(function (it, i) { var td = cuerpo.querySelector('[data-tot="' + i + '"]'); if (td) td.textContent = pesos(it.cant * it.precio * (1 - (it.dcto || 0) / 100)); });
+    var t = calcular(borrador);
+    $('e-tot').innerHTML = '<div class="fila"><span>Subtotal</span><span class="n">' + pesos(t.bruto) + '</span></div>' + (t.dcto ? '<div class="fila"><span>Descuentos</span><span class="n">−' + pesos(t.dcto) + '</span></div>' : '') + '<div class="fila"><span>IVA</span><span class="n">' + pesos(t.iva) + '</span></div>' + (t.rete ? '<div class="fila"><span>Retención en la fuente</span><span class="n">−' + pesos(t.rete) + '</span></div>' : '') + '<div class="fila g"><span>Total</span><span class="n">' + pesos(t.total) + '</span></div>';
   }
-
-  function renderClientsTable() {
-    document.getElementById('clientsTable').innerHTML = clients.map(c => `
-      <tr>
-        <td style="font-weight:600;">${c.name}</td>
-        <td style="font-family:var(--cd-font-display);font-size:12px;">${c.nit}</td>
-        <td>${c.email}</td>
-        <td>${c.phone}</td>
-      </tr>
-    `).join('');
-  }
-
-  function renderClientSelect() {
-    const sel = document.getElementById('invClient');
-    sel.innerHTML = clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-  }
-
-  // ===== ACTIONS =====
-  function sortTable(field) {
-    if (sortField === field) sortDir *= -1;
-    else { sortField = field; sortDir = 1; }
-    renderInvoicesTable();
-  }
-
-  function toggleStatus(id) {
-    const inv = invoices.find(i => i.id === id);
-    if (!inv) return;
-    const cycle = { 'Pendiente': 'Pagada', 'Pagada': 'Pagada', 'Vencida': 'Pagada' };
-    inv.status = cycle[inv.status] || 'Pagada';
-    localStorage.setItem('fac_invoices', JSON.stringify(invoices));
-    render();
-    showToast(`Factura ${id} marcada como ${inv.status}`);
-  }
-
-  function previewInvoice(id) {
-    const inv = invoices.find(i => i.id === id);
-    if (!inv) return;
-    const client = clients.find(c => c.id === inv.clientId);
-    const subtotal = getInvTotal(inv);
-    const iva = Math.round(subtotal * 0.19);
-    document.getElementById('previewBody').innerHTML = `
-      <div class="invoice-preview">
-        <h2>CD SISTEMAS</h2>
-        <p style="font-size:12px;color:#888;">NIT: 900.123.456-7</p>
-        <div class="inv-meta">
-          <div><strong>Factura:</strong> ${inv.id}<br><strong>Fecha:</strong> ${new Date(inv.date + 'T12:00:00').toLocaleDateString('es-CO')}</div>
-          <div style="text-align:right;"><strong>Cliente:</strong> ${client ? client.name : 'N/A'}<br><strong>NIT:</strong> ${client ? client.nit : 'N/A'}</div>
-        </div>
-        <table>
-          <thead><tr><th>Descripción</th><th style="text-align:center;">Cant.</th><th style="text-align:right;">P. Unitario</th><th style="text-align:right;">Total</th></tr></thead>
-          <tbody>${inv.items.map(i => `<tr><td>${i.desc}</td><td style="text-align:center;">${i.qty}</td><td style="text-align:right;">${formatCOP(i.price)}</td><td style="text-align:right;font-weight:600;">${formatCOP(i.qty * i.price)}</td></tr>`).join('')}</tbody>
-        </table>
-        <div style="text-align:right;margin-top:16px;font-size:13px;">
-          <div>Subtotal: <strong>${formatCOP(subtotal)}</strong></div>
-          <div>IVA (19%): <strong>${formatCOP(iva)}</strong></div>
-          <div class="inv-total">TOTAL: ${formatCOP(subtotal + iva)}</div>
-        </div>
-      </div>
-    `;
-    openModal('previewModal');
-  }
-
-  function exportPDF() {
-    showToast('Simulación: factura exportada en PDF');
-    closeModal('previewModal');
-  }
-
-  // ===== NEW INVOICE =====
-  let itemRows = [];
-  function openNewInvoice() {
-    itemRows = [];
-    document.getElementById('invDate').value = new Date().toISOString().split('T')[0];
-    document.getElementById('itemsBody').innerHTML = '';
-    addItemRow();
-    updateTotals();
-    openModal('invoiceModal');
-  }
-
-  function addItemRow() {
-    const id = Date.now();
-    itemRows.push(id);
-    const tr = document.createElement('tr');
-    tr.id = 'item-' + id;
-    tr.innerHTML = `
-      <td><input type="text" placeholder="Descripción" style="width:100%;" class="cd-input" data-field="desc"></td>
-      <td><input type="number" value="1" min="1" data-field="qty" onchange="updateTotals()"></td>
-      <td><input type="number" value="0" min="0" data-field="price" onchange="updateTotals()"></td>
-      <td class="item-total">$0</td>
-      <td><button class="cd-btn cd-btn-ghost cd-btn-sm" onclick="removeItemRow(${id})" aria-label="Eliminar ítem">✕</button></td>
-    `;
-    document.getElementById('itemsBody').appendChild(tr);
-  }
-
-  function removeItemRow(id) {
-    const tr = document.getElementById('item-' + id);
-    if (tr) tr.remove();
-    itemRows = itemRows.filter(i => i !== id);
-    updateTotals();
-  }
-
-  function updateTotals() {
-    let subtotal = 0;
-    document.querySelectorAll('#itemsBody tr').forEach(tr => {
-      const qty = parseInt(tr.querySelector('[data-field="qty"]').value) || 0;
-      const price = parseInt(tr.querySelector('[data-field="price"]').value) || 0;
-      const total = qty * price;
-      tr.querySelector('.item-total').textContent = formatCOP(total);
-      subtotal += total;
-    });
-    const iva = Math.round(subtotal * 0.19);
-    document.getElementById('subtotalValue').textContent = formatCOP(subtotal);
-    document.getElementById('ivaValue').textContent = formatCOP(iva);
-    document.getElementById('totalValue').textContent = formatCOP(subtotal + iva);
-  }
-
-  function saveInvoice() {
-    const clientId = parseInt(document.getElementById('invClient').value);
-    const date = document.getElementById('invDate').value;
-    const items = [];
-    document.querySelectorAll('#itemsBody tr').forEach(tr => {
-      const desc = tr.querySelector('[data-field="desc"]').value.trim();
-      const qty = parseInt(tr.querySelector('[data-field="qty"]').value) || 0;
-      const price = parseInt(tr.querySelector('[data-field="price"]').value) || 0;
-      if (desc && qty > 0 && price > 0) items.push({ desc, qty, price });
-    });
-    if (items.length === 0) { showToast('Agrega al menos un ítem válido', 'error'); return; }
-    const num = String(invoices.length + 1).padStart(3, '0');
-    invoices.push({ id: 'FAC-' + num, clientId, date, items, status: 'Pendiente' });
-    localStorage.setItem('fac_invoices', JSON.stringify(invoices));
-    closeModal('invoiceModal');
-    render();
-    showToast('Factura creada exitosamente');
-  }
-
-  // ===== CLIENTS =====
-  function saveClient() {
-    const name = document.getElementById('clientName').value.trim();
-    const nit = document.getElementById('clientNit').value.trim();
-    const email = document.getElementById('clientEmail').value.trim();
-    const phone = document.getElementById('clientPhone').value.trim();
-    if (!name) { showToast('Ingresa el nombre del cliente', 'error'); return; }
-    clients.push({ id: Date.now(), name, nit, email, phone });
-    localStorage.setItem('fac_clients', JSON.stringify(clients));
-    closeModal('clientModal');
-    render();
-    document.getElementById('clientName').value = '';
-    document.getElementById('clientNit').value = '';
-    document.getElementById('clientEmail').value = '';
-    document.getElementById('clientPhone').value = '';
-    showToast('Cliente registrado');
-  }
-
-  // ===== FILTERS & SEARCH =====
-  document.querySelectorAll('.chip[data-filter]').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.chip[data-filter]').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      currentFilter = chip.dataset.filter;
-      renderInvoicesTable();
-    });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'f-q') { $('f-lista').innerHTML = tablaFacturas(filtrar()); return; }
+    if (vista !== 'nueva' || !borrador) return;
+    var tr = e.target.closest('tr[data-i]');
+    if (tr) { var it = borrador.items[Number(tr.dataset.i)]; var k = e.target.dataset.k; it[k] = k === 'desc' ? e.target.value : Number(e.target.value) || 0; recalcular(); return; }
+    if (e.target.id === 'e-nota') borrador.nota = e.target.value;
+    if (e.target.id === 'e-fecha') { borrador.fecha = e.target.value || HOY; recalcular(); }
+  });
+  document.addEventListener('change', function (e) {
+    if (vista !== 'nueva' || !borrador) return;
+    if (e.target.id === 'e-cli') { borrador.nit = e.target.value; borrador.rete = cliente(borrador.nit).rete; $('e-rete').checked = borrador.rete; recalcular(); }
+    if (e.target.id === 'e-rete') { borrador.rete = e.target.checked; recalcular(); }
+    if (e.target.id === 'e-cat' && e.target.value) {
+      var p = DB.productos.filter(function (x) { return x.cod === e.target.value; })[0];
+      if (borrador.items.length === 1 && !borrador.items[0].desc) borrador.items = [];
+      borrador.items.push({ desc: p.nombre, cant: 1, precio: p.precio, iva: p.iva, dcto: 0 }); e.target.value = ''; recalcular();
+    }
+    var tr = e.target.closest('tr[data-i]');
+    if (tr && e.target.dataset.k === 'iva') { borrador.items[Number(tr.dataset.i)].iva = Number(e.target.value); recalcular(); }
   });
 
-  let searchTimeout;
-  document.getElementById('searchInput').addEventListener('input', () => {
-    clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => renderInvoicesTable(), 250);
-  });
-
-  // ===== MODALS =====
-  function openModal(id) {
-    const overlay = document.getElementById(id);
-    overlay.classList.add('active');
-    const firstInput = overlay.querySelector('input, select, button:not(.cd-modal-close)');
-    if (firstInput) setTimeout(() => firstInput.focus(), 100);
+  /* ---------- Cartera ---------- */
+  function vCartera() {
+    var abiertas = DB.facturas.filter(function (f) { return saldo(f) > 0; }).sort(function (a, b) { return a.vence.localeCompare(b.vence); });
+    var porCli = {};
+    abiertas.forEach(function (f) { (porCli[f.nit] = porCli[f.nit] || []).push(f); });
+    return '<div class="cab"><div><h1>Cartera</h1><p>Lo que te deben, ordenado por vencimiento</p></div></div>' +
+      '<div class="grid2"><div class="caja"><div class="caja-h"><h3>Por cliente</h3><small>' + Object.keys(porCli).length + ' clientes con saldo</small></div><div class="scroll"><table class="tabla"><thead><tr><th>Cliente</th><th>Facturas</th><th>Más vieja</th><th style="text-align:right">Saldo</th><th></th></tr></thead><tbody>' +
+      Object.keys(porCli).map(function (nit) {
+        var l = porCli[nit]; var c = cliente(nit); var s = l.reduce(function (x, f) { return x + saldo(f); }, 0);
+        var venc = l.filter(function (f) { return f.vence < HOY; });
+        var msg = 'Buen día, ' + c.nombre + '. Le escribimos de Gráficas Lebrija. A la fecha tienen pendientes las facturas ' + l.map(function (f) { return prefijo(f.num) + ' (' + pesos(saldo(f)) + ')'; }).join(', ') + ', para un total de ' + pesos(s) + '. ¿Nos confirman la fecha de pago? Gracias.';
+        return '<tr><td>' + esc(c.nombre) + '<small>' + c.cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3') + '</small></td><td>' + l.length + (venc.length ? ' <span class="est est-vencida">' + venc.length + ' vencidas</span>' : '') + '</td><td>' + (venc.length ? difDias(l[0].vence, HOY) + ' días de mora' : 'Al día') + '</td><td class="n">' + pesos(s) + '</td><td><a class="btn btn-l btn-s" target="_blank" rel="noopener" href="https://wa.me/57' + c.cel + '?text=' + encodeURIComponent(msg) + '">Cobrar</a></td></tr>';
+      }).join('') + '</tbody></table></div></div>' +
+      '<div class="caja"><div class="caja-h"><h3>Por edades</h3></div><div class="edades">' + edades() + '</div></div></div>' +
+      '<div class="caja" style="margin-top:16px"><div class="caja-h"><h3>Facturas abiertas</h3></div><div class="scroll">' + tablaFacturas(abiertas) + '</div></div>';
   }
-  function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-  document.querySelectorAll('.cd-modal-overlay').forEach(overlay => {
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
-    overlay.addEventListener('keydown', (e) => { if (e.key === 'Escape') overlay.classList.remove('active'); });
+  /* ---------- Clientes y productos ---------- */
+  function vClientes() {
+    return '<div class="cab"><div><h1>Clientes</h1><p>' + DB.clientes.length + ' clientes</p></div></div><div class="caja scroll"><table class="tabla"><thead><tr><th>Cliente</th><th>NIT / C.C.</th><th class="col-opc">Ciudad</th><th>Condición</th><th style="text-align:right">Facturado</th><th style="text-align:right">Saldo</th></tr></thead><tbody>' +
+      DB.clientes.map(function (c) {
+        var l = DB.facturas.filter(function (f) { return f.nit === c.nit && !f.anulada; });
+        return '<tr><td>' + esc(c.nombre) + '<small>' + esc(c.correo) + '</small></td><td class="num">' + c.nit + '</td><td class="col-opc">' + c.ciudad + '</td><td>' + (c.plazo ? c.plazo + ' días' : 'Contado') + (c.rete ? '<small>retenedor</small>' : '') + '</td><td class="n">' + pesos(l.reduce(function (s, f) { return s + calcular(f).total; }, 0)) + '</td><td class="n">' + pesos(l.reduce(function (s, f) { return s + saldo(f); }, 0)) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function vProductos() {
+    return '<div class="cab"><div><h1>Productos y servicios</h1><p>Catálogo para facturar más rápido</p></div></div><div class="caja scroll"><table class="tabla"><thead><tr><th>Código</th><th>Descripción</th><th>Unidad</th><th>IVA</th><th style="text-align:right">Precio</th><th style="text-align:right">Vendido (unid.)</th></tr></thead><tbody>' +
+      DB.productos.map(function (p) {
+        var v = DB.facturas.filter(function (f) { return !f.anulada; }).reduce(function (s, f) { return s + f.items.filter(function (i) { return i.desc === p.nombre; }).reduce(function (x, i) { return x + i.cant; }, 0); }, 0);
+        return '<tr><td class="num">' + p.cod + '</td><td>' + esc(p.nombre) + '</td><td>' + p.und + '</td><td>' + p.iva + ' %</td><td class="n">' + pesos(p.precio) + '</td><td class="n">' + v + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  /* ---------- Acciones ---------- */
+  function modal(html) { $('modal').innerHTML = html; $('velo').hidden = false; }
+  function cerrar() { $('velo').hidden = true; }
+  $('velo').addEventListener('click', function (e) { if (e.target.id === 'velo' || e.target.closest('[data-cerrar]')) cerrar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-abrir]'); if (a) { ir('ver', Number(a.dataset.abrir)); return; }
+    var f = e.target.closest('[data-f]'); if (f) { filtro = f.dataset.f; pintar(); return; }
+    var id = e.target.id;
+    if (id === 'e-mas') { borrador.items.push({ desc: '', cant: 1, precio: 0, iva: 19, dcto: 0 }); recalcular(); var ins = $('e-items').querySelectorAll('input[data-k="desc"]'); ins[ins.length - 1].focus(); return; }
+    var q = e.target.closest('[data-q]'); if (q && borrador) { if (borrador.items.length > 1) { borrador.items.splice(Number(q.dataset.q), 1); $('e-items').dataset.n = ''; recalcular(); } return; }
+    if (id === 'e-emitir') {
+      var vacias = borrador.items.filter(function (i) { return !i.desc.trim() || i.cant <= 0 || i.precio <= 0; });
+      if (vacias.length) { $('e-err').textContent = 'Revisa las líneas: cada una necesita descripción, cantidad y precio.'; return; }
+      var fx = { num: DB.sig++, nit: borrador.nit, fecha: borrador.fecha, vence: dias(cliente(borrador.nit).plazo, borrador.fecha), items: borrador.items, rete: borrador.rete, nota: borrador.nota, abonos: [], anulada: false };
+      DB.facturas.push(fx); guardar(); borrador = null; toast('Factura ' + prefijo(fx.num) + ' emitida'); ir('ver', fx.num); return;
+    }
+    if (id === 'abonar') {
+      var fx2 = factura(abierta);
+      modal('<div class="caja-h"><h3>Registrar pago · ' + prefijo(fx2.num) + '</h3><small>Saldo ' + pesos(saldo(fx2)) + '</small></div><form class="cuerpo" id="f-abono"><label>Valor recibido<input class="campo n" name="valor" type="number" min="1" max="' + Math.round(saldo(fx2)) + '" value="' + Math.round(saldo(fx2)) + '" required></label><label>Medio<select class="campo" name="medio"><option>Transferencia</option><option>Efectivo</option><option>Cheque</option><option>Nequi</option></select></label><label>Fecha<input class="campo" name="fecha" type="date" value="' + HOY + '" max="' + HOY + '"></label></form><div class="pie"><button class="btn btn-l" type="button" data-cerrar>Cancelar</button><button class="btn btn-v" type="submit" form="f-abono">Guardar pago</button></div>');
+      return;
+    }
+    if (id === 'anular') { var fx3 = factura(abierta); if (confirm('¿Anular la factura ' + prefijo(fx3.num) + '? Se generará una nota crédito.')) { fx3.anulada = true; guardar(); toast('Factura anulada'); pintar(); } return; }
+    if (id === 'duplicar') { var fx4 = factura(abierta); borrador = { nit: fx4.nit, fecha: HOY, items: JSON.parse(JSON.stringify(fx4.items)), rete: fx4.rete, nota: fx4.nota }; ir('nueva'); return; }
+    if (id === 'exp') {
+      var filas = [['Número', 'Fecha', 'Vence', 'Cliente', 'NIT', 'Base', 'IVA', 'Retención', 'Total', 'Pagado', 'Saldo', 'Estado']].concat(DB.facturas.map(function (f) { var t = calcular(f); var c = cliente(f.nit); return [prefijo(f.num), f.fecha, f.vence, c.nombre, c.nit, Math.round(t.base), Math.round(t.iva), Math.round(t.rete), Math.round(t.total), Math.round(pagado(f)), Math.round(saldo(f)), ETQ[estado(f)]]; }));
+      var csv = '﻿' + filas.map(function (r) { return r.map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+      var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); l.download = 'facturas-graficas-lebrija.csv'; l.click();
+    }
+  });
+  document.addEventListener('submit', function (e) {
+    if (e.target.id !== 'f-abono') return; e.preventDefault();
+    var fx = factura(abierta); var v = Math.min(Number(e.target.valor.value), Math.round(saldo(fx)));
+    if (!(v > 0)) return;
+    fx.abonos.push({ fecha: e.target.fecha.value || HOY, valor: v, medio: e.target.medio.value });
+    guardar(); cerrar(); toast(saldo(fx) < 1 ? 'Factura pagada por completo' : 'Abono de ' + pesos(v) + ' registrado'); pintar();
   });
 
-  // ===== INIT =====
-  render();
+  pintar();
+})();
 </script>
 </body>
 </html>
