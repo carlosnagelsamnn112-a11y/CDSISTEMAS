@@ -22,12 +22,17 @@ const ejemplosData = [
   {
     titulo: "El Corte · Barbería",
     descripcion: "Reserva de turnos por barbero en 20 minutos, tarjeta de sellos para el corte gratis y una agenda donde la barbería cobra, bloquea horas y cuadra la caja con comisiones.",
-    archivo: "Ejemplo-app-movil-barneria.html"
+    archivo: "Ejemplo-app-movil-barberia.html"
   },
   {
-    titulo: "Ferretería del Norte",
-    descripcion: "Mostrador de venta rápido con atajos de teclado, precios para contratistas, inventario con entradas, pedidos sugeridos a cada proveedor y cuadre de caja.",
+    titulo: "Ferretería del Norte · ERP",
+    descripcion: "Distribuidora con CEDI y tres sedes: tablero gerencial, punto de venta con listas de precios, existencias por bodega con kardex y ABC, traslados, órdenes de compra, cotizaciones, despachos a obra, cartera y cierre de caja.",
     archivo: "Ejemplo-sistema-inventarios-ferreteria.html"
+  },
+  {
+    titulo: "Terminal Gastronómica",
+    descripcion: "Punto de venta para restaurante: comandas por mesa, plano del salón, monitor de cocina, pedidos por WhatsApp y domicilios, y cierre con factura electrónica.",
+    archivo: "Ejemplo-Sistema-Restaurante.html"
   },
   {
     titulo: "FacTurApp",

@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CDSISTEMAS | Terminal Gastronómica - Restaurante</title>
+  
+  <style>
+    /* ==========================================================================
+       CDSISTEMAS - Sistema Operativo de Punto de Venta Gastronómico
+       Paleta Estricta Monocromática: Blanco, Negro y Escala de Grises Neutros
+       Diseño B2B Técnico Especializado (Sin Look de Plantilla de IA)
+       ========================================================================== */
+    
+    :root {
+      --black: #09090b;
+      --gray-900: #18181b;
+      --gray-800: #27272a;
+      --gray-700: #3f3f46;
+      --gray-600: #52525b;
+      --gray-500: #71717a;
+      --gray-400: #a1a1aa;
+      --gray-300: #d4d4d8;
+      --gray-200: #e4e4e7;
+      --gray-100: #f4f4f5;
+      --gray-50: #fafafa;
+      --white: #ffffff;
+      
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background-color: var(--gray-100);
+      color: var(--black);
+      line-height: 1.4;
+      font-size: 13px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Utilitarios y Scrollbars Técnicos */
+    .mono { font-family: var(--font-mono); letter-spacing: -0.02em; }
+    
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--gray-100);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gray-300);
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gray-400);
+    }
+
+    /* Iconos SVG Vectoriales Limpios */
+    .icon {
+      width: 14px;
+      height: 14px;
+      stroke-width: 1.75;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Encabezado Superior Corporativo */
+    header.system-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .software-tag {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .establishment-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .establishment-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dian-status-tag {
+      font-size: 10px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--gray-700);
+      background: var(--gray-100);
+      border: 1px solid var(--gray-300);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .establishment-sub {
+      font-size: 11px;
+      color: var(--gray-500);
+      font-family: var(--font-mono);
+    }
+
+    .session-metrics {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .metric-cell {
+      text-align: right;
+    }
+
+    .metric-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gray-500);
+      letter-spacing: 0.04em;
+    }
+
+    .metric-value {
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--black);
+    }
+
+    /* Barra de Navegación Monocromática */
+    nav.system-nav {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-600);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: color 0.1s, border-color 0.1s;
+    }
+
+    .nav-tab:hover {
+      color: var(--black);
+    }
+
+    .nav-tab.active {
+      color: var(--black);
+      border-bottom-color: var(--black);
+      font-weight: 700;
+    }
+
+    .badge-count {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      background: var(--gray-200);
+      color: var(--gray-800);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .nav-tab.active .badge-count {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* Layout Central */
+    main.viewport {
+      max-width: 1380px;
+      margin: 16px auto;
+      padding: 0 20px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    /* Estructura del POS (Punto de Venta) */
+    .pos-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 980px) {
+      .pos-layout {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    /* Categorías y Filtros Técnicos */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .filter-pill {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-700);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.1s;
+    }
+
+    .filter-pill:hover {
+      background: var(--gray-200);
+      color: var(--black);
+    }
+
+    .filter-pill.active {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+    }
+
+    .search-box {
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-300);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--black);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      background: var(--white);
+      border-color: var(--black);
+    }
+
+    /* Grid del Menú */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .product-cell {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 4px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.1s, background-color 0.1s;
+    }
+
+    .product-cell:hover {
+      border-color: var(--black);
+      background: var(--gray-50);
+    }
+
+    .product-cell-top {
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .product-desc {
+      font-size: 11px;
+      color: var(--gray-500);
+      line-height: 1.3;
+    }
+
+    .product-cell-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--gray-100);
+      margin-top: 8px;
+    }
+
+    .product-price {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .btn-add-item {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-300);
+      color: var(--black);
+      width: 24px;
+      height: 24px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-cell:hover .btn-add-item {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    /* Panel de Comanda Activa */
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .order-mesa-tag {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .order-meta {
+      font-size: 11px;
+      color: var(--gray-500);
+      font-family: var(--font-mono);
+    }
+
+    .order-items-scroll {
+      max-height: 270px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 12px;
+    }
+
+    .order-row-info {
+      flex: 1;
+      padding-right: 8px;
+    }
+
+    .order-row-name {
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .order-row-unit {
+      font-size: 10px;
+      color: var(--gray-500);
+      font-family: var(--font-mono);
+    }
+
+    .order-row-tools {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-qty {
+      width: 20px;
+      height: 20px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-300);
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-qty:hover {
+      background: var(--gray-200);
+    }
+
+    .qty-display {
+      width: 18px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .order-row-subtotal {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      width: 72px;
+      text-align: right;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: var(--gray-400);
+      cursor: pointer;
+      padding: 0 4px;
+      font-size: 12px;
+    }
+
+    .btn-remove:hover {
+      color: var(--black);
+    }
+
+    /* Caja de Resumen Fiscal Colombia */
+    .fiscal-summary-box {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 4px;
+      padding: 12px;
+    }
+
+    .fiscal-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--gray-600);
+      margin-bottom: 5px;
+    }
+
+    .fiscal-line.total-line {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--gray-300);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--black);
+    }
+
+    .total-amount-display {
+      font-size: 20px;
+      font-weight: 900;
+      font-family: var(--font-mono);
+      color: var(--black);
+    }
+
+    .action-button-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-system {
+      padding: 9px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.1s, border-color 0.1s;
+    }
+
+    .btn-system.outline {
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+      color: var(--black);
+    }
+
+    .btn-system.outline:hover {
+      background: var(--gray-100);
+      border-color: var(--black);
+    }
+
+    .btn-system.solid {
+      background: var(--black);
+      border: 1px solid var(--black);
+      color: var(--white);
+    }
+
+    .btn-system.solid:hover {
+      background: var(--gray-800);
+    }
+
+    /* Pestaña: Salón & Mesas */
+    .tables-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .table-cell {
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+      border-radius: 4px;
+      padding: 14px;
+      height: 125px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.1s, box-shadow 0.1s;
+    }
+
+    .table-cell:hover {
+      border-color: var(--black);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .table-cell.state-free {
+      background: var(--white);
+      border-style: dashed;
+    }
+
+    .table-cell.state-occupied {
+      background: var(--gray-50);
+      border-color: var(--gray-800);
+      border-width: 1.5px;
+    }
+
+    .table-cell.state-bill {
+      background: var(--gray-200);
+      border-color: var(--black);
+      border-width: 2px;
+    }
+
+    .table-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .table-number {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--black);
+    }
+
+    .table-zone {
+      font-size: 10px;
+      color: var(--gray-500);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    .table-status-label {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 2px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .table-cell.state-free .table-status-label {
+      background: var(--gray-100);
+      color: var(--gray-600);
+    }
+
+    .table-cell.state-occupied .table-status-label {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .table-cell.state-bill .table-status-label {
+      background: var(--gray-900);
+      color: var(--white);
+    }
+
+    /* Pestaña: Cocina KDS */
+    .kds-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .kds-card {
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+      border-radius: 4px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kds-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kds-card-id {
+      font-size: 12px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--black);
+    }
+
+    .kds-timer {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-300);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .kds-items-list {
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .kds-item-line {
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .kds-item-qty {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .kds-item-note {
+      font-size: 10px;
+      color: var(--gray-500);
+      font-style: italic;
+      padding-left: 14px;
+    }
+
+    /* Pestaña: Facturación & Ticket Fiscal */
+    .billing-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 980px) {
+      .billing-layout {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .payment-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .method-btn {
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+      border-radius: 4px;
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--black);
+      transition: all 0.1s;
+    }
+
+    .method-btn.active {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .method-detail-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 4px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+
+    /* Ticket Térmico DIAN (Look Técnico Realista 80mm) */
+    .thermal-receipt {
+      background: var(--white);
+      border: 1px solid var(--gray-400);
+      border-radius: 2px;
+      padding: 22px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--black);
+      line-height: 1.4;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .receipt-business-name {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .receipt-line-dashed {
+      border-top: 1px dashed var(--gray-400);
+      margin: 8px 0;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    .receipt-qr-box {
+      width: 76px;
+      height: 76px;
+      border: 2px solid var(--black);
+      margin: 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    /* Footer */
+    footer.system-footer {
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--gray-500);
+      margin-top: auto;
+    }
+
+    /* ==========================================================================
+       AJUSTES DE DISEÑO: solo estilos. HTML, clases, IDs y JS quedan intactos.
+       ========================================================================== */
+    :root {
+      --accent: #2f5bd8;
+      --line: #e2e2e6;
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+      --shadow-md: 0 2px 8px rgba(9, 9, 11, 0.08);
+      --radius: 8px;
+    }
+
+    body { font-size: 14px; line-height: 1.5; }
+    ::selection { background: var(--gray-200); }
+    .mono, .metric-value, .product-price, .order-row-subtotal, .qty-display,
+    .total-amount-display, .receipt-row { font-variant-numeric: tabular-nums; }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Encabezado */
+    header.system-header { box-shadow: var(--shadow-sm); }
+    .header-top { padding: 12px 24px; }
+    nav.system-nav, main.viewport { padding-left: 24px; padding-right: 24px; }
+    .software-tag { border-radius: 5px; padding: 5px 9px; }
+    .session-metrics { gap: 0; }
+    .metric-cell { padding: 0 20px; border-left: 1px solid var(--line); }
+    .metric-cell:first-child { border-left: none; }
+    .metric-cell:last-child { padding-right: 0; }
+    .metric-title { font-size: 10.5px; }
+    .metric-value { font-size: 15px; }
+
+    /* Navegación */
+    .nav-tab { padding: 11px 16px; font-size: 13px; transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
+    .nav-tab:hover { background: var(--gray-50); }
+    .nav-tab.active { border-bottom-color: var(--accent); }
+
+    /* Paneles y layout */
+    main.viewport { margin-top: 20px; margin-bottom: 20px; }
+    .pos-layout, .billing-layout { gap: 20px; }
+    .panel { border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+
+    /* Filtros y buscador */
+    .filter-pill { padding: 7px 14px; font-size: 12px; border-radius: 6px; }
+    .search-box input { padding: 10px 14px; font-size: 13px; border-radius: 6px; }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(47, 91, 216, 0.12);
+      outline: none;
+    }
+
+    /* Catálogo */
+    .catalog-grid { gap: 12px; max-height: 560px; }
+    .product-cell { border-radius: 6px; padding: 14px; transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s; }
+    .product-cell:hover { box-shadow: var(--shadow-md); }
+    .product-title { font-size: 13px; }
+    .product-desc { font-size: 12px; line-height: 1.4; }
+    .product-price { font-size: 13px; }
+    .btn-add-item { width: 28px; height: 28px; border-radius: 5px; font-size: 15px; }
+
+    /* Comanda */
+    .order-items-scroll { max-height: 300px; }
+    .order-row { padding: 10px 0; font-size: 13px; }
+    .order-row-unit { font-size: 11px; }
+    .btn-qty { width: 24px; height: 24px; border-radius: 4px; font-size: 13px; }
+    .qty-display { width: 22px; font-size: 12px; }
+    .order-row-subtotal { width: 84px; }
+    .btn-remove { font-size: 16px; }
+
+    /* Resumen fiscal y botones */
+    .fiscal-summary-box { border-radius: 6px; padding: 16px; }
+    .fiscal-line { font-size: 12px; margin-bottom: 7px; }
+    .total-amount-display { font-size: 22px; font-weight: 800; }
+    .btn-system { padding: 11px 14px; font-size: 13px; border-radius: 6px; }
+    .btn-system:active { transform: translateY(1px); }
+
+    /* Mesas */
+    .table-cell { border-radius: 6px; height: 130px; }
+    .table-cell:hover { box-shadow: var(--shadow-md); }
+
+    /* Cocina */
+    .kds-card { border-radius: 6px; padding: 16px; box-shadow: var(--shadow-sm); }
+    .kds-card-id { font-size: 13px; }
+    .kds-items-list { font-size: 13px; }
+
+    /* Facturación */
+    .method-btn { border-radius: 6px; padding: 14px 6px; font-size: 12px; }
+    .method-btn:hover { background: var(--gray-50); border-color: var(--gray-500); }
+    .method-btn.active:hover { background: var(--black); border-color: var(--black); }
+    .method-detail-card { border-radius: 6px; padding: 14px; font-size: 12px; line-height: 1.6; }
+    .thermal-receipt { box-shadow: var(--shadow-md); }
+
+    footer.system-footer { padding: 14px 24px; }
+
+    /* Pantallas pequeñas */
+    @media (max-width: 720px) {
+      .header-top { flex-wrap: wrap; padding: 12px 16px; }
+      .session-metrics { width: 100%; justify-content: space-between; }
+      .metric-cell { padding: 0 12px; text-align: left; }
+      .metric-cell:first-child { padding-left: 0; }
+      nav.system-nav, main.viewport { padding-left: 16px; padding-right: 16px; }
+      .payment-methods-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="system-header">
+    <div class="header-top">
+      
+      <!-- Identidad Software + Negocio -->
+      <div class="brand-cluster">
+        <div class="software-tag">CDSISTEMAS</div>
+        <div class="establishment-info">
+          <div class="establishment-name">
+            Restaurante
+            <span class="dian-status-tag">DIAN POS V4.2</span>
+          </div>
+          <div class="establishment-sub">Sede Principal • Bogotá D.C., Colombia</div>
+        </div>
+      </div>
+
+      <!-- Métricas de Turno -->
+      <div class="session-metrics">
+        <div class="metric-cell">
+          <div class="metric-title">Ventas Turno</div>
+          <div class="metric-value" id="kpi-ventas-hoy">$ 3.480.000</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-title">Propinas (10%)</div>
+          <div class="metric-value">$ 312.000</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-title">Mesas Activas</div>
+          <div class="metric-value">5 / 14</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navegación de Pestañas -->
+    <nav class="system-nav">
+      <button class="nav-tab active" onclick="navigate('pos')">
+        <svg class="icon" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        Punto de Venta (POS)
+      </button>
+
+      <button class="nav-tab" onclick="navigate('mesas')">
+        <svg class="icon" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        Salón & Mesas
+        <span class="badge-count">5</span>
+      </button>
+
+      <button class="nav-tab" onclick="navigate('cocina')">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Monitor Cocina (KDS)
+        <span class="badge-count" id="kds-count-badge">2</span>
+      </button>
+
+      <button class="nav-tab" onclick="navigate('domicilios')">
+        <svg class="icon" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+        WhatsApp & Domicilios
+      </button>
+
+      <button class="nav-tab" onclick="navigate('factura')">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+        Cierre & Factura DIAN
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== VIEWPORT CENTRAL ==================== -->
+  <main class="viewport">
+
+    <!-- TAB 1: PUNTO DE VENTA (POS) -->
+    <section id="view-pos" class="tab-view active">
+      <div class="pos-layout">
+        
+        <!-- Catálogo de Productos -->
+        <div class="panel">
+          
+          <!-- Filtros de Categoría -->
+          <div class="filter-bar">
+            <button class="filter-pill active" onclick="setCategory('todos')">Todos</button>
+            <button class="filter-pill" onclick="setCategory('fuertes')">Parrilla & Fuertes</button>
+            <button class="filter-pill" onclick="setCategory('tipicos')">Típicos Colombianos</button>
+            <button class="filter-pill" onclick="setCategory('entradas')">Entradas</button>
+            <button class="filter-pill" onclick="setCategory('bebidas')">Bebidas & Licores</button>
+          </div>
+
+          <!-- Buscador Técnico -->
+          <div class="search-box">
+            <input type="text" id="catalog-search" oninput="searchProducts(this.value)" placeholder="Filtrar ítem por nombre o código (ej: Ajiaco, Punta de Anca)...">
+          </div>
+
+          <!-- Rejilla de Platos -->
+          <div class="catalog-grid" id="catalog-items-container">
+            <!-- Renderizado por JS -->
+          </div>
+
+        </div>
+
+        <!-- Comanda Activa de la Mesa -->
+        <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+          
+          <div>
+            <div class="order-header">
+              <div>
+                <div class="order-mesa-tag" id="order-current-table">
+                  Mesa 04 (Salón Principal)
+                </div>
+                <div class="order-meta">Atiende: Camilo A. • Turno 01</div>
+              </div>
+              <span class="dian-status-tag" style="background: var(--black); color: var(--white); border: none;">ABIERTA</span>
+            </div>
+
+            <!-- Listado de ítems -->
+            <div class="order-items-scroll" id="order-items-list">
+              <!-- Renderizado por JS -->
+            </div>
+          </div>
+
+          <!-- Liquidación Tributaria Colombia -->
+          <div class="fiscal-summary-box">
+            <div class="fiscal-line">
+              <span>Subtotal Gravable (Base):</span>
+              <span class="mono" id="val-subtotal" style="font-weight: 700;">$ 0</span>
+            </div>
+            
+            <div class="fiscal-line">
+              <span>Impoconsumo (8% E.T. Col):</span>
+              <span class="mono" id="val-impoconsumo" style="font-weight: 700;">$ 0</span>
+            </div>
+
+            <div class="fiscal-line">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="tip-checkbox" checked onchange="recalculateTotals()">
+                <span>Propina sugerida voluntaria (10% Ley 1935):</span>
+              </label>
+              <span class="mono" id="val-propina" style="font-weight: 700;">$ 0</span>
+            </div>
+
+            <div class="fiscal-line total-line">
+              <span>TOTAL A COBRAR:</span>
+              <span class="total-amount-display" id="val-total">$ 0</span>
+            </div>
+
+            <div class="action-button-grid">
+              <button class="btn-system outline" onclick="sendOrderToKitchen()">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                Marchar Cocina
+              </button>
+              <button class="btn-system solid" onclick="goToBilling()">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                Cobrar / Facturar
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: SALÓN & MESAS -->
+    <section id="view-mesas" class="tab-view">
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gray-200); padding-bottom: 10px;">
+          <div>
+            <h3 style="font-size: 14px; font-weight: 800; text-transform: uppercase;">Control de Salón & Mesas</h3>
+            <p style="font-size: 11px; color: var(--gray-500); font-family: var(--font-mono);">Seleccione una mesa para consultar o anexar pedidos</p>
+          </div>
+          <div style="display: flex; gap: 14px; font-size: 11px; font-family: var(--font-mono);">
+            <span>[--] Libre</span>
+            <span>[■] Ocupada</span>
+            <span>[#] Pide Cuenta</span>
+          </div>
+        </div>
+
+        <div class="tables-matrix" id="tables-container">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COCINA KDS -->
+    <section id="view-cocina" class="tab-view">
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gray-200); padding-bottom: 10px;">
+          <div>
+            <h3 style="font-size: 14px; font-weight: 800; text-transform: uppercase;">Monitor de Pase & Cocina (KDS)</h3>
+            <p style="font-size: 11px; color: var(--gray-500); font-family: var(--font-mono);">Comandas por orden cronológico estricto</p>
+          </div>
+          <button class="btn-system outline" onclick="simulateKitchenTicket()">+ Nueva Comanda Simulada</button>
+        </div>
+
+        <div class="kds-matrix" id="kds-container">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WHATSAPP & DOMICILIOS -->
+    <section id="view-domicilios" class="tab-view">
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gray-200); padding-bottom: 10px; margin-bottom: 14px;">
+          <div>
+            <h3 style="font-size: 14px; font-weight: 800; text-transform: uppercase;">Canal Directo de Domicilios (WhatsApp)</h3>
+            <p style="font-size: 11px; color: var(--gray-500); font-family: var(--font-mono);">Ahorro de comisiones del 25% frente a plataformas externas</p>
+          </div>
+        </div>
+
+        <div id="delivery-orders-list" style="display: flex; flex-direction: column; gap: 8px;">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FACTURACIÓN & CIERRE DIAN -->
+    <section id="view-factura" class="tab-view">
+      <div class="billing-layout">
+        
+        <!-- Métodos de Pago -->
+        <div class="panel">
+          <h3 style="font-size: 14px; font-weight: 800; text-transform: uppercase; margin-bottom: 2px;">Recaudo & Medios de Pago</h3>
+          <p style="font-size: 11px; color: var(--gray-500); font-family: var(--font-mono); margin-bottom: 14px;">Emisión de Documento Equivalente Electrónico POS</p>
+
+          <div style="background: var(--gray-50); border: 1px solid var(--gray-300); padding: 14px; border-radius: 4px; text-align: center; margin-bottom: 14px;">
+            <div style="font-size: 10px; color: var(--gray-500); text-transform: uppercase; font-weight: 700; font-family: var(--font-mono);">Total Liquidado (COP)</div>
+            <div class="mono" id="billing-display-total" style="font-size: 26px; font-weight: 900; color: var(--black); margin-top: 2px;">$ 141.600</div>
+          </div>
+
+          <div class="payment-methods-grid">
+            <button class="method-btn active" id="btn-metodo-nequi" onclick="setPaymentMethod('nequi')">NEQUI</button>
+            <button class="method-btn" id="btn-metodo-bold" onclick="setPaymentMethod('bold')">DATÁFONO</button>
+            <button class="method-btn" id="btn-metodo-efectivo" onclick="setPaymentMethod('efectivo')">EFECTIVO</button>
+            <button class="method-btn" id="btn-metodo-daviplata" onclick="setPaymentMethod('daviplata')">DAVIPLATA</button>
+          </div>
+
+          <div class="method-detail-card" id="method-detail-container">
+            <!-- Dinámico por JS -->
+          </div>
+
+          <button class="btn-system solid" style="width: 100%; padding: 12px;" onclick="finalizeSaleAndPrint()">
+            Transmitir a la DIAN & Cerrar Cuenta
+          </button>
+        </div>
+
+        <!-- Ticket Térmico DIAN (80mm) -->
+        <div class="thermal-receipt">
+          <div class="receipt-header">
+            <div class="receipt-business-name">RESTAURANTE</div>
+            <div>NIT: 901.482.903-4</div>
+            <div>RESPONSABLE DE IVA / IMPOCONSUMO</div>
+            <div>CRA 6 # 119 - 24, BOGOTÁ D.C.</div>
+            <div style="font-size: 9px; margin-top: 2px; color: var(--gray-600);">DOCUMENTO EQUIVALENTE ELECTRÓNICO POS</div>
+          </div>
+
+          <div class="receipt-line-dashed"></div>
+          <div class="receipt-row">
+            <span>DOC NRO: <strong id="t-fac-num">SETP-8492</strong></span>
+            <span id="t-fac-fecha">20/11/2026 12:45 PM</span>
+          </div>
+          <div class="receipt-row">
+            <span>MESA: 04 (SALÓN)</span>
+            <span>CAJERO: CAMILO A.</span>
+          </div>
+          <div class="receipt-row">
+            <span>CLIENTE: CONSUMIDOR FINAL</span>
+            <span>CC: 222222222222</span>
+          </div>
+
+          <div class="receipt-line-dashed"></div>
+          <div class="receipt-row" style="font-weight: 800; border-bottom: 1px solid var(--black); padding-bottom: 2px; margin-bottom: 4px;">
+            <span>DESCRIPCIÓN</span>
+            <span>VALOR</span>
+          </div>
+          <div id="receipt-items-container">
+            <!-- Renderizado por JS -->
+          </div>
+
+          <div class="receipt-line-dashed"></div>
+          <div class="receipt-row">
+            <span>SUBTOTAL BASE:</span>
+            <span id="t-fac-subtotal">$ 120.000</span>
+          </div>
+          <div class="receipt-row">
+            <span>IMPOCONSUMO (8%):</span>
+            <span id="t-fac-impo">$ 9.600</span>
+          </div>
+          <div class="receipt-row">
+            <span>PROPINA VOLUNTARIA (10%):</span>
+            <span id="t-fac-propina">$ 12.000</span>
+          </div>
+
+          <div class="receipt-line-dashed" style="border-top: 2px solid var(--black);"></div>
+          <div class="receipt-row" style="font-size: 13px; font-weight: 900;">
+            <span>TOTAL PAGADO:</span>
+            <span id="t-fac-total">$ 141.600</span>
+          </div>
+          <div class="receipt-row" style="font-size: 10px; margin-top: 2px;">
+            <span>FORMA DE PAGO:</span>
+            <span id="t-fac-metodo">NEQUI (AUT: 948201)</span>
+          </div>
+
+          <div class="receipt-line-dashed"></div>
+          <div style="text-align: center;">
+            <div class="receipt-qr-box">
+              CODIGO QR<br>DIAN POS<br>VALIDADO
+            </div>
+            <div style="font-size: 8px; word-break: break-all; color: var(--gray-600); margin-top: 4px;">
+              CUFE: c7f93a18e24d852a19c608b21e04192b0c95d8291
+            </div>
+            <div style="font-size: 9px; margin-top: 6px;">
+              "Propina voluntaria según Art. 1 Ley 1935 de 2018"
+            </div>
+            <div style="font-size: 9px; font-weight: 700; margin-top: 2px;">
+              PROVEEDOR TECNOLÓGICO: CDSISTEMAS S.A.S.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="system-footer">
+    CDSISTEMAS v4.2 PRO • Terminal Gastronómica Operando en: Restaurante (Bogotá D.C., Colombia)
+  </footer>
+
+  <!-- ==================== LÓGICA DE SIMULACIÓN ==================== -->
+  <script>
+    // Catálogo de Productos
+    const PRODUCTOS = [
+      { id: 1, nombre: 'Punta de Anca Angus 350g', cat: 'fuertes', precio: 58000, desc: 'Parrilla con papas rústicas y chimichurri artesanal' },
+      { id: 2, nombre: 'Ajiaco Santafereño Clásico', cat: 'tipicos', precio: 38000, desc: 'Pollo campesino, 3 papas, guasca, crema y alcaparras' },
+      { id: 3, nombre: 'Posta Negra Cartagenera', cat: 'fuertes', precio: 52000, desc: 'Cocción lenta sobre arroz con coco y patacón' },
+      { id: 4, nombre: 'Costillitas BBQ Melao de Panela', cat: 'fuertes', precio: 49000, desc: 'Glaseado artesanal de uchuva con puré criollo' },
+      { id: 5, nombre: 'Cazuela de Mariscos del Pacífico', cat: 'tipicos', precio: 62000, desc: 'Langostinos, pescado y calamar en fondo de coco' },
+      { id: 6, nombre: 'Empanaditas Criollas (x6)', cat: 'entradas', precio: 18000, desc: 'Carne desmechada y papa criolla con ají casero' },
+      { id: 7, nombre: 'Chicharrón Crocante con Arepas', cat: 'entradas', precio: 26000, desc: 'Cocción lenta 8h con arepitas de choclo' },
+      { id: 8, nombre: 'Limonada de Coco Artesanal', cat: 'bebidas', precio: 14000, desc: 'Crema de coco batida fresca al instante' },
+      { id: 9, nombre: 'Jugo de Lulo en Agua/Leche', cat: 'bebidas', precio: 11000, desc: 'Pulpa 100% natural colombiana' },
+      { id: 10, nombre: 'Cerveza Club Colombia Dorada', cat: 'bebidas', precio: 9500, desc: 'Botella 330ml fría' }
+    ];
+
+    // Estado de la Comanda Activa (Mesa 04)
+    let comandaMesa = [
+      { id: 1, nombre: 'Punta de Anca Angus 350g', cant: 1, precio: 58000 },
+      { id: 2, nombre: 'Ajiaco Santafereño Clásico', cant: 1, precio: 38000 },
+      { id: 8, nombre: 'Limonada de Coco Artesanal', cant: 2, precio: 14000 }
+    ];
+
+    // Mesas del Salón
+    const MESAS = [
+      { id: 1, nombre: 'Mesa 01', zona: 'Salón', estado: 'state-free', label: 'LIBRE' },
+      { id: 2, nombre: 'Mesa 02', zona: 'Salón', estado: 'state-occupied', label: '25 MIN' },
+      { id: 3, nombre: 'Mesa 03', zona: 'Salón', estado: 'state-bill', label: 'CUENTA' },
+      { id: 4, nombre: 'Mesa 04', zona: 'Salón', estado: 'state-occupied', label: 'ACTUAL' },
+      { id: 5, nombre: 'Mesa 05', zona: 'Salón', estado: 'state-free', label: 'LIBRE' },
+      { id: 6, nombre: 'Mesa 06', zona: 'Terraza', estado: 'state-occupied', label: '14 MIN' },
+      { id: 7, nombre: 'Mesa 07', zona: 'Terraza', estado: 'state-free', label: 'LIBRE' },
+      { id: 8, nombre: 'Mesa 08', zona: 'Terraza', estado: 'state-occupied', label: '42 MIN' }
+    ];
+
+    // Comandas KDS en Cocina
+    let TICKETS_KDS = [
+      { id: 'KDS-301', mesa: 'Mesa 04 (Salón)', tiempo: 14, items: ['1x Posta Negra Cartagenera (Arroz bien tostado)', '1x Ajiaco Santafereño (Crema aparte)'] },
+      { id: 'KDS-302', mesa: 'Mesa 02 (Salón)', tiempo: 6, items: ['2x Punta de Anca Angus 350g (Término 3/4)'] }
+    ];
+
+    let categoriaFiltro = 'todos';
+    let medioSeleccionado = 'nequi';
+
+    // Formateador Estricto COP (Ej: $ 58.000)
+    function formatCOP(num) {
+      return '$ ' + new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }).format(num);
+    }
+
+    // Navegación de Pestañas
+    function navigate(tabName) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+      const targetView = document.getElementById('view-' + tabName);
+      if (targetView) targetView.classList.add('active');
+
+      const tabs = ['pos', 'mesas', 'cocina', 'domicilios', 'factura'];
+      const index = tabs.indexOf(tabName);
+      const navButtons = document.querySelectorAll('.nav-tab');
+      if (index !== -1 && navButtons[index]) {
+        navButtons[index].classList.add('active');
+      }
+
+      if (tabName === 'pos') renderCatalog();
+      if (tabName === 'mesas') renderTables();
+      if (tabName === 'cocina') renderKDS();
+      if (tabName === 'domicilios') renderDeliveries();
+      if (tabName === 'factura') recalculateTotals();
+    }
+
+    // Render Catálogo POS
+    function renderCatalog(searchQuery = '') {
+      const container = document.getElementById('catalog-items-container');
+      if (!container) return;
+
+      let items = PRODUCTOS;
+      if (categoriaFiltro !== 'todos') {
+        items = items.filter(p => p.cat === categoriaFiltro);
+      }
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        items = items.filter(p => p.nombre.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+      }
+
+      container.innerHTML = items.map(p => `
+        <div class="product-cell" onclick="addProductToOrder(${p.id})">
+          <div class="product-cell-top">
+            <div class="product-title">${p.nombre}</div>
+            <div class="product-desc">${p.desc}</div>
+          </div>
+          <div class="product-cell-bottom">
+            <span class="product-price">${formatCOP(p.precio)}</span>
+            <button class="btn-add-item">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      categoriaFiltro = cat;
+      document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      renderCatalog();
+    }
+
+    function searchProducts(q) {
+      renderCatalog(q);
+    }
+
+    // Gestión de Comanda
+    function renderOrder() {
+      const container = document.getElementById('order-items-list');
+      if (!container) return;
+
+      if (comandaMesa.length === 0) {
+        container.innerHTML = '<div style="text-align: center; color: var(--gray-400); font-size: 11px; padding: 28px 0; font-family: var(--font-mono);">SIN ÍTEMS EN COMANDA</div>';
+        recalculateTotals();
+        return;
+      }
+
+      container.innerHTML = comandaMesa.map((it, idx) => `
+        <div class="order-row">
+          <div class="order-row-info">
+            <div class="order-row-name">${it.nombre}</div>
+            <div class="order-row-unit">${formatCOP(it.precio)} c/u</div>
+          </div>
+          <div class="order-row-tools">
+            <button class="btn-qty" onclick="modifyQty(${idx}, -1)">-</button>
+            <span class="qty-display">${it.cant}</span>
+            <button class="btn-qty" onclick="modifyQty(${idx}, 1)">+</button>
+            <span class="order-row-subtotal">${formatCOP(it.precio * it.cant)}</span>
+            <button class="btn-remove" onclick="removeOrderItem(${idx})">×</button>
+          </div>
+        </div>
+      `).join('');
+
+      recalculateTotals();
+    }
+
+    function addProductToOrder(id) {
+      const prod = PRODUCTOS.find(x => x.id === id);
+      if (!prod) return;
+      const exist = comandaMesa.find(x => x.id === id);
+      if (exist) {
+        exist.cant += 1;
+      } else {
+        comandaMesa.push({ id: prod.id, nombre: prod.nombre, cant: 1, precio: prod.precio });
+      }
+      renderOrder();
+    }
+
+    function modifyQty(idx, delta) {
+      if (!comandaMesa[idx]) return;
+      comandaMesa[idx].cant += delta;
+      if (comandaMesa[idx].cant <= 0) {
+        comandaMesa.splice(idx, 1);
+      }
+      renderOrder();
+    }
+
+    function removeOrderItem(idx) {
+      comandaMesa.splice(idx, 1);
+      renderOrder();
+    }
+
+    // Cálculos Fiscales Colombia (Impoconsumo 8% + Propina 10%)
+    function recalculateTotals() {
+      let sub = 0;
+      comandaMesa.forEach(i => sub += (i.precio * i.cant));
+      const impo = Math.round(sub * 0.08); // 8% Impoconsumo
+      const tipBox = document.getElementById('tip-checkbox');
+      const propina = (tipBox && tipBox.checked) ? Math.round(sub * 0.10) : 0; // 10% Propina sugerida
+      const total = sub + impo + propina;
+
+      // POS Display
+      document.getElementById('val-subtotal').innerText = formatCOP(sub);
+      document.getElementById('val-impoconsumo').innerText = formatCOP(impo);
+      document.getElementById('val-propina').innerText = formatCOP(propina);
+      document.getElementById('val-total').innerText = formatCOP(total);
+
+      // Pantalla de Facturación
+      const billingTotal = document.getElementById('billing-display-total');
+      if (billingTotal) billingTotal.innerText = formatCOP(total);
+
+      // Ticket Térmico DIAN
+      const tItems = document.getElementById('receipt-items-container');
+      if (tItems) {
+        tItems.innerHTML = comandaMesa.map(i => `
+          <div class="receipt-row">
+            <span>${i.cant}x ${i.nombre.substring(0, 20)}</span>
+            <span>${formatCOP(i.precio * i.cant)}</span>
+          </div>
+        `).join('');
+      }
+      const tSub = document.getElementById('t-fac-subtotal');
+      const tImpo = document.getElementById('t-fac-impo');
+      const tProp = document.getElementById('t-fac-propina');
+      const tTot = document.getElementById('t-fac-total');
+      if (tSub) tSub.innerText = formatCOP(sub);
+      if (tImpo) tImpo.innerText = formatCOP(impo);
+      if (tProp) tProp.innerText = formatCOP(propina);
+      if (tTot) tTot.innerText = formatCOP(total);
+    }
+
+    function sendOrderToKitchen() {
+      if (comandaMesa.length === 0) {
+        alert('Comanda vacía');
+        return;
+      }
+      TICKETS_KDS.unshift({
+        id: 'KDS-' + Math.floor(300 + Math.random() * 90),
+        mesa: 'Mesa 04 (Salón)',
+        tiempo: 1,
+        items: comandaMesa.map(i => `${i.cant}x ${i.nombre}`)
+      });
+      document.getElementById('kds-count-badge').innerText = TICKETS_KDS.length;
+      navigate('cocina');
+    }
+
+    function goToBilling() {
+      navigate('factura');
+    }
+
+    // Salón & Mesas
+    function renderTables() {
+      const container = document.getElementById('tables-container');
+      if (!container) return;
+
+      container.innerHTML = MESAS.map(m => `
+        <div class="table-cell ${m.estado}" onclick="selectTable(${m.id})">
+          <div class="table-top">
+            <span class="table-number">${m.nombre}</span>
+            <span class="table-zone">${m.zona}</span>
+          </div>
+          <div>
+            <span class="table-status-label">${m.label}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectTable(id) {
+      document.getElementById('order-current-table').innerText = `Mesa 0${id} (Salón Principal)`;
+      navigate('pos');
+    }
+
+    // Cocina KDS
+    function renderKDS() {
+      const container = document.getElementById('kds-container');
+      if (!container) return;
+
+      container.innerHTML = TICKETS_KDS.map((t, idx) => `
+        <div class="kds-card">
+          <div>
+            <div class="kds-card-head">
+              <span class="kds-card-id">${t.mesa} • ${t.id}</span>
+              <span class="kds-timer">${t.tiempo} MIN</span>
+            </div>
+            <div class="kds-items-list">
+              ${t.items.map(it => `<div class="kds-item-line"><span class="kds-item-qty">•</span>${it}</div>`).join('')}
+            </div>
+          </div>
+          <button class="btn-system solid" style="width: 100%;" onclick="dismissKDSTicket(${idx})">
+            Despachar a Salón
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function dismissKDSTicket(idx) {
+      TICKETS_KDS.splice(idx, 1);
+      document.getElementById('kds-count-badge').innerText = TICKETS_KDS.length;
+      renderKDS();
+    }
+
+    function simulateKitchenTicket() {
+      TICKETS_KDS.unshift({
+        id: 'KDS-' + Math.floor(310 + Math.random() * 80),
+        mesa: 'Mesa 0' + Math.floor(1 + Math.random() * 6) + ' (Salón)',
+        tiempo: 1,
+        items: ['2x Punta de Anca Angus 350g (Término 3/4)', '1x Limonada de Coco']
+      });
+      document.getElementById('kds-count-badge').innerText = TICKETS_KDS.length;
+      renderKDS();
+    }
+
+    // Domicilios
+    function renderDeliveries() {
+      const container = document.getElementById('delivery-orders-list');
+      if (!container) return;
+
+      const pedidos = [
+        { id: 'DOM-1092', cliente: 'Carolina Gómez', dir: 'Calle 122 # 7A - 40 Apto 301', total: 66000, estado: 'EN COCINA', items: '1x Posta Negra, 1x Limonada de Coco' },
+        { id: 'DOM-1091', cliente: 'Andrés Pastrana', dir: 'Cra 14 # 109 - 35 Apto 502', total: 94000, estado: 'EN REPARTO (MOTO 1)', items: '2x Ajiaco Santafereño, 1x Empanadas' }
+      ];
+
+      container.innerHTML = pedidos.map(p => `
+        <div style="background: var(--white); border: 1px solid var(--gray-300); border-radius: 4px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="display: flex; gap: 8px; align-items: center; font-family: var(--font-mono);">
+              <strong>${p.id}</strong>
+              <span class="dian-status-tag" style="background: var(--black); color: var(--white); border: none;">${p.estado}</span>
+            </div>
+            <div style="font-weight: 700; margin-top: 3px;">${p.cliente} • <span style="font-weight: normal; color: var(--gray-500);">${p.dir}</span></div>
+            <div style="font-size: 11px; color: var(--gray-600);">${p.items}</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="mono" style="font-weight: 800; font-size: 14px;">${formatCOP(p.total)}</div>
+            <span style="font-size: 10px; color: var(--gray-500); font-family: var(--font-mono);">CANAL PROPIO</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Métodos de Pago
+    function setPaymentMethod(method) {
+      medioSeleccionado = method;
+      ['nequi', 'bold', 'efectivo', 'daviplata'].forEach(m => {
+        const btn = document.getElementById('btn-metodo-' + m);
+        if (btn) btn.classList.toggle('active', m === method);
+      });
+
+      const container = document.getElementById('method-detail-container');
+      const ticketMethod = document.getElementById('t-fac-metodo');
+
+      if (method === 'nequi') {
+        container.innerHTML = '<div><strong>NEQUI COMERCIAL:</strong> Restaurante</div><div>NÚMERO RECEPTOR: 314 892 4410</div><div style="color: var(--gray-600); margin-top: 3px;">✓ Conciliación automática de transferencia activada</div>';
+        if (ticketMethod) ticketMethod.innerText = 'NEQUI (AUT: ' + Math.floor(100000 + Math.random() * 899999) + ')';
+      } else if (method === 'bold') {
+        container.innerHTML = '<div><strong>DATÁFONO BOLD / REDEBAN:</strong> CONECTADO</div><div>Acerque tarjeta chip o contactless para confirmación inmediata.</div>';
+        if (ticketMethod) ticketMethod.innerText = 'DATÁFONO BOLD (VISA TERM 904)';
+      } else if (method === 'efectivo') {
+        container.innerHTML = '<div><strong>EFECTIVO EN CAJA 01:</strong></div><div>Cálculo de cambio: Con $150.000 COP entregue $8.400 de vueltas.</div>';
+        if (ticketMethod) ticketMethod.innerText = 'EFECTIVO CAJA 01';
+      } else if (method === 'daviplata') {
+        container.innerHTML = '<div><strong>DAVIPLATA COMERCIAL:</strong> Restaurante</div><div>NÚMERO RECEPTOR: 314 892 4410</div>';
+        if (ticketMethod) ticketMethod.innerText = 'DAVIPLATA DIRECTO';
+      }
+    }
+
+    function finalizeSaleAndPrint() {
+      document.getElementById('t-fac-num').innerText = 'SETP-' + Math.floor(8400 + Math.random() * 600);
+      document.getElementById('t-fac-fecha').innerText = new Date().toLocaleDateString('es-CO') + ' ' + new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+      alert('Documento Equivalente POS Electrónico transmitido con éxito a la DIAN. Mesa 04 cerrada en CDSISTEMAS.');
+      comandaMesa = [];
+      renderOrder();
+    }
+
+    // Inicialización del Sistema
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCatalog();
+      renderOrder();
+      setPaymentMethod('nequi');
+    });
+  </script>
+</body>
+</html>
