@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CDSISTEMAS | Terminal Gastronómica - Restaurante</title>
+  <title>La Fonda de Cabecera · Punto de venta para restaurante</title>
   
   <style>
     /* ==========================================================================
@@ -246,13 +246,13 @@
     /* Estructura del POS (Punto de Venta) */
     .pos-layout {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
     }
 
     @media (min-width: 980px) {
       .pos-layout {
-        grid-template-columns: 7fr 5fr;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       }
     }
 
@@ -739,13 +739,13 @@
     /* Pestaña: Facturación & Ticket Fiscal */
     .billing-layout {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
     }
 
     @media (min-width: 980px) {
       .billing-layout {
-        grid-template-columns: 7fr 5fr;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       }
     }
 
@@ -955,691 +955,607 @@
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
     }
+
+    /* ===== Ampliación: modal, avisos, estados y móvil ===== */
+    .mesa-picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mesa-picker select, .campo-r { height: 34px; padding: 0 10px; border: 1px solid var(--gray-300); border-radius: 6px; background: var(--white); font: inherit; font-size: 13px; color: var(--black); }
+    .campo-r { width: 100%; }
+    .order-row-nota { font-size: 11px; color: var(--gray-600); font-style: italic; }
+    .order-row-flag { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 3px; font: 700 9.5px var(--font-mono); background: var(--gray-200); color: var(--gray-700); vertical-align: middle; }
+    .btn-nota { background: none; border: 0; padding: 0; color: var(--gray-500); font-size: 11px; text-decoration: underline; cursor: pointer; }
+    .action-button-grid.tres { grid-template-columns: 1fr 1fr 1fr; }
+    .vacio-r { text-align: center; color: var(--gray-400); font-size: 12px; padding: 28px 0; font-family: var(--font-mono); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--gray-200); padding-bottom: 12px; margin-bottom: 14px; }
+    .panel-head h3 { font-size: 14px; font-weight: 800; text-transform: uppercase; }
+    .panel-head p { font-size: 11.5px; color: var(--gray-500); font-family: var(--font-mono); }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-r { background: var(--white); border: 1px solid var(--gray-200); border-radius: 8px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+    .kpi-r small { display: block; font: 600 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--gray-500); }
+    .kpi-r b { display: block; font: 800 20px var(--font-mono); margin-top: 4px; }
+    .kpi-r span { font-size: 11.5px; color: var(--gray-500); }
+    .table-meta { font-size: 11px; color: var(--gray-600); font-family: var(--font-mono); margin-top: 6px; }
+    .table-cell.sel { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .kds-card.urgente { border: 2px solid var(--black); }
+    .kds-card.urgente .kds-timer { background: var(--black); color: var(--white); border-color: var(--black); }
+    .kds-card.prep .kds-card-head { border-bottom-style: dashed; }
+    .kds-acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dom-card { background: var(--white); border: 1px solid var(--gray-300); border-radius: 6px; padding: 14px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+    .dom-card .acc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .dom-card .btn-system { padding: 7px 10px; font-size: 12px; }
+    .dom-pasos { display: flex; gap: 4px; margin-top: 8px; }
+    .dom-pasos i { flex: 1; height: 4px; border-radius: 2px; background: var(--gray-200); }
+    .dom-pasos i.on { background: var(--black); }
+    .cambio-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; margin-top: 8px; }
+    .cambio-box label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; color: var(--gray-600); }
+    .cambio-res { font: 800 18px var(--font-mono); text-align: right; }
+    .cierre-tabla { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .cierre-tabla td { padding: 7px 0; border-bottom: 1px dashed var(--gray-300); }
+    .cierre-tabla td:last-child { text-align: right; font-family: var(--font-mono); font-weight: 700; }
+    .ventas-lista { max-height: 260px; overflow-y: auto; font-size: 12px; }
+    .ventas-lista div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--gray-100); }
+    .velo-r { position: fixed; inset: 0; z-index: 200; background: rgba(9, 9, 11, .5); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+    .modal-r { width: min(400px, 100%); background: var(--gray-50); border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.3); overflow: hidden; }
+    .modal-r .thermal-receipt { margin: 16px; }
+    .modal-r .pie { display: flex; gap: 8px; justify-content: flex-end; padding: 0 16px 16px; }
+    .aviso-r { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 210; max-width: calc(100vw - 32px); background: var(--black); color: var(--white); padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md); }
+    .link-r { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+    [hidden] { display: none !important; }
+    @media (max-width: 720px) {
+      .session-metrics { gap: 0; }
+      .metric-cell { padding: 0 8px; }
+      .metric-value { font-size: 13px; }
+      .action-button-grid.tres { grid-template-columns: 1fr 1fr; }
+      .action-button-grid.tres .solid { grid-column: 1 / -1; }
+      .catalog-grid { grid-template-columns: 1fr 1fr; max-height: none; }
+      .order-row { flex-wrap: wrap; gap: 6px; }
+      .order-row-tools { width: 100%; justify-content: flex-end; }
+      .dom-card { grid-template-columns: 1fr; }
+      .panel { padding: 14px; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      .modal-r .thermal-receipt, .modal-r .thermal-receipt * { visibility: visible; }
+      .modal-r .thermal-receipt { position: absolute; left: 0; top: 0; margin: 0; width: 80mm; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ==================== HEADER ==================== -->
+  <!-- ==================== ENCABEZADO ==================== -->
   <header class="system-header">
     <div class="header-top">
-      
-      <!-- Identidad Software + Negocio -->
       <div class="brand-cluster">
         <div class="software-tag">CDSISTEMAS</div>
         <div class="establishment-info">
           <div class="establishment-name">
-            Restaurante
-            <span class="dian-status-tag">DIAN POS V4.2</span>
+            La Fonda de Cabecera
+            <span class="dian-status-tag">POS ELECTRÓNICO</span>
           </div>
-          <div class="establishment-sub">Sede Principal • Bogotá D.C., Colombia</div>
+          <div class="establishment-sub">Cocina santandereana • Cra. 33 #48-15, Cabecera, Bucaramanga</div>
         </div>
       </div>
-
-      <!-- Métricas de Turno -->
       <div class="session-metrics">
-        <div class="metric-cell">
-          <div class="metric-title">Ventas Turno</div>
-          <div class="metric-value" id="kpi-ventas-hoy">$ 3.480.000</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-title">Propinas (10%)</div>
-          <div class="metric-value">$ 312.000</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-title">Mesas Activas</div>
-          <div class="metric-value">5 / 14</div>
-        </div>
+        <div class="metric-cell"><div class="metric-title">Ventas turno</div><div class="metric-value" id="kpi-ventas">$ 0</div></div>
+        <div class="metric-cell"><div class="metric-title">Propinas</div><div class="metric-value" id="kpi-propinas">$ 0</div></div>
+        <div class="metric-cell"><div class="metric-title">Mesas activas</div><div class="metric-value" id="kpi-mesas">0 / 12</div></div>
       </div>
-
     </div>
 
-    <!-- Navegación de Pestañas -->
-    <nav class="system-nav">
-      <button class="nav-tab active" onclick="navigate('pos')">
+    <nav class="system-nav" aria-label="Módulos">
+      <button class="nav-tab active" type="button" data-tab="pos">
         <svg class="icon" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-        Punto de Venta (POS)
+        Punto de venta
       </button>
-
-      <button class="nav-tab" onclick="navigate('mesas')">
+      <button class="nav-tab" type="button" data-tab="mesas">
         <svg class="icon" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-        Salón & Mesas
-        <span class="badge-count">5</span>
+        Salón y mesas <span class="badge-count" id="badge-mesas">0</span>
       </button>
-
-      <button class="nav-tab" onclick="navigate('cocina')">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        Monitor Cocina (KDS)
-        <span class="badge-count" id="kds-count-badge">2</span>
+      <button class="nav-tab" type="button" data-tab="cocina">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 13.9A4 4 0 0 1 7 6a5 5 0 0 1 10 0 4 4 0 0 1 1 7.9V20H6z"/><path d="M6 17h12"/></svg>
+        Cocina <span class="badge-count" id="badge-cocina">0</span>
       </button>
-
-      <button class="nav-tab" onclick="navigate('domicilios')">
+      <button class="nav-tab" type="button" data-tab="domicilios">
         <svg class="icon" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
-        WhatsApp & Domicilios
+        WhatsApp y domicilios <span class="badge-count" id="badge-dom">0</span>
       </button>
-
-      <button class="nav-tab" onclick="navigate('factura')">
+      <button class="nav-tab" type="button" data-tab="factura">
         <svg class="icon" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
-        Cierre & Factura DIAN
+        Cobro y cierre
       </button>
     </nav>
   </header>
 
-  <!-- ==================== VIEWPORT CENTRAL ==================== -->
   <main class="viewport">
 
-    <!-- TAB 1: PUNTO DE VENTA (POS) -->
+    <!-- PUNTO DE VENTA -->
     <section id="view-pos" class="tab-view active">
       <div class="pos-layout">
-        
-        <!-- Catálogo de Productos -->
         <div class="panel">
-          
-          <!-- Filtros de Categoría -->
-          <div class="filter-bar">
-            <button class="filter-pill active" onclick="setCategory('todos')">Todos</button>
-            <button class="filter-pill" onclick="setCategory('fuertes')">Parrilla & Fuertes</button>
-            <button class="filter-pill" onclick="setCategory('tipicos')">Típicos Colombianos</button>
-            <button class="filter-pill" onclick="setCategory('entradas')">Entradas</button>
-            <button class="filter-pill" onclick="setCategory('bebidas')">Bebidas & Licores</button>
-          </div>
-
-          <!-- Buscador Técnico -->
-          <div class="search-box">
-            <input type="text" id="catalog-search" oninput="searchProducts(this.value)" placeholder="Filtrar ítem por nombre o código (ej: Ajiaco, Punta de Anca)...">
-          </div>
-
-          <!-- Rejilla de Platos -->
-          <div class="catalog-grid" id="catalog-items-container">
-            <!-- Renderizado por JS -->
-          </div>
-
+          <div class="filter-bar" id="filtros"></div>
+          <div class="search-box"><input type="text" id="catalog-search" placeholder="Buscar plato o bebida (ej. mute, cabrito, limonada)…" aria-label="Buscar en la carta"></div>
+          <div class="catalog-grid" id="catalog-items-container"></div>
         </div>
 
-        <!-- Comanda Activa de la Mesa -->
-        <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between;">
-          
+        <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;">
           <div>
             <div class="order-header">
               <div>
-                <div class="order-mesa-tag" id="order-current-table">
-                  Mesa 04 (Salón Principal)
+                <div class="mesa-picker">
+                  <select id="sel-mesa" aria-label="Mesa"></select>
+                  <span class="dian-status-tag" id="estado-mesa">LIBRE</span>
                 </div>
-                <div class="order-meta">Atiende: Camilo A. • Turno 01</div>
+                <div class="order-meta" id="meta-mesa" style="margin-top:6px"></div>
               </div>
-              <span class="dian-status-tag" style="background: var(--black); color: var(--white); border: none;">ABIERTA</span>
             </div>
-
-            <!-- Listado de ítems -->
-            <div class="order-items-scroll" id="order-items-list">
-              <!-- Renderizado por JS -->
-            </div>
+            <div class="order-items-scroll" id="order-items-list"></div>
           </div>
 
-          <!-- Liquidación Tributaria Colombia -->
           <div class="fiscal-summary-box">
+            <div class="fiscal-line"><span>Subtotal (base):</span><span class="mono" id="val-subtotal" style="font-weight:700">$ 0</span></div>
+            <div class="fiscal-line"><span>Impoconsumo 8 %:</span><span class="mono" id="val-impoconsumo" style="font-weight:700">$ 0</span></div>
             <div class="fiscal-line">
-              <span>Subtotal Gravable (Base):</span>
-              <span class="mono" id="val-subtotal" style="font-weight: 700;">$ 0</span>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="tip-checkbox" checked><span>Propina voluntaria sugerida 10 %</span></label>
+              <span class="mono" id="val-propina" style="font-weight:700">$ 0</span>
             </div>
-            
-            <div class="fiscal-line">
-              <span>Impoconsumo (8% E.T. Col):</span>
-              <span class="mono" id="val-impoconsumo" style="font-weight: 700;">$ 0</span>
-            </div>
-
-            <div class="fiscal-line">
-              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="tip-checkbox" checked onchange="recalculateTotals()">
-                <span>Propina sugerida voluntaria (10% Ley 1935):</span>
-              </label>
-              <span class="mono" id="val-propina" style="font-weight: 700;">$ 0</span>
-            </div>
-
-            <div class="fiscal-line total-line">
-              <span>TOTAL A COBRAR:</span>
-              <span class="total-amount-display" id="val-total">$ 0</span>
-            </div>
-
-            <div class="action-button-grid">
-              <button class="btn-system outline" onclick="sendOrderToKitchen()">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                Marchar Cocina
-              </button>
-              <button class="btn-system solid" onclick="goToBilling()">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
-                Cobrar / Facturar
-              </button>
+            <div class="fiscal-line total-line"><span>TOTAL:</span><span class="total-amount-display" id="val-total">$ 0</span></div>
+            <div class="action-button-grid tres">
+              <button class="btn-system outline" type="button" id="btn-marchar">Marchar a cocina</button>
+              <button class="btn-system outline" type="button" id="btn-cuenta">Pedir cuenta</button>
+              <button class="btn-system solid" type="button" id="btn-cobrar">Cobrar</button>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
 
-    <!-- TAB 2: SALÓN & MESAS -->
+    <!-- SALÓN Y MESAS -->
     <section id="view-mesas" class="tab-view">
+      <div class="kpi-row" id="mesas-kpis"></div>
       <div class="panel">
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gray-200); padding-bottom: 10px;">
-          <div>
-            <h3 style="font-size: 14px; font-weight: 800; text-transform: uppercase;">Control de Salón & Mesas</h3>
-            <p style="font-size: 11px; color: var(--gray-500); font-family: var(--font-mono);">Seleccione una mesa para consultar o anexar pedidos</p>
-          </div>
-          <div style="display: flex; gap: 14px; font-size: 11px; font-family: var(--font-mono);">
-            <span>[--] Libre</span>
-            <span>[■] Ocupada</span>
-            <span>[#] Pide Cuenta</span>
-          </div>
+        <div class="panel-head">
+          <div><h3>Salón y mesas</h3><p>Toca una mesa para abrirla o ver su comanda</p></div>
+          <div style="display:flex;gap:14px;font-size:11px;font-family:var(--font-mono);flex-wrap:wrap"><span>[ - - ] Libre</span><span>[ ■ ] Ocupada</span><span>[ # ] Pide cuenta</span></div>
         </div>
-
-        <div class="tables-matrix" id="tables-container">
-          <!-- Renderizado por JS -->
-        </div>
+        <div class="tables-matrix" id="tables-container" style="margin-top:0"></div>
       </div>
     </section>
 
-    <!-- TAB 3: COCINA KDS -->
+    <!-- COCINA -->
     <section id="view-cocina" class="tab-view">
       <div class="panel">
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gray-200); padding-bottom: 10px;">
-          <div>
-            <h3 style="font-size: 14px; font-weight: 800; text-transform: uppercase;">Monitor de Pase & Cocina (KDS)</h3>
-            <p style="font-size: 11px; color: var(--gray-500); font-family: var(--font-mono);">Comandas por orden cronológico estricto</p>
-          </div>
-          <button class="btn-system outline" onclick="simulateKitchenTicket()">+ Nueva Comanda Simulada</button>
+        <div class="panel-head">
+          <div><h3>Monitor de cocina</h3><p>Comandas en orden de llegada · se marcan urgentes a los 15 minutos</p></div>
+          <button class="btn-system outline" type="button" id="btn-simular">+ Simular comanda</button>
         </div>
-
-        <div class="kds-matrix" id="kds-container">
-          <!-- Renderizado por JS -->
-        </div>
+        <div class="kds-matrix" id="kds-container" style="margin-top:0"></div>
       </div>
     </section>
 
-    <!-- TAB 4: WHATSAPP & DOMICILIOS -->
+    <!-- DOMICILIOS -->
     <section id="view-domicilios" class="tab-view">
+      <div class="kpi-row" id="dom-kpis"></div>
       <div class="panel">
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gray-200); padding-bottom: 10px; margin-bottom: 14px;">
-          <div>
-            <h3 style="font-size: 14px; font-weight: 800; text-transform: uppercase;">Canal Directo de Domicilios (WhatsApp)</h3>
-            <p style="font-size: 11px; color: var(--gray-500); font-family: var(--font-mono);">Ahorro de comisiones del 25% frente a plataformas externas</p>
-          </div>
+        <div class="panel-head">
+          <div><h3>Pedidos por WhatsApp</h3><p>Canal propio, sin comisión de plataformas</p></div>
+          <button class="btn-system solid" type="button" id="btn-nuevo-dom">+ Llega un pedido por WhatsApp</button>
         </div>
-
-        <div id="delivery-orders-list" style="display: flex; flex-direction: column; gap: 8px;">
-          <!-- Renderizado por JS -->
-        </div>
+        <div id="delivery-orders-list" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
     </section>
 
-    <!-- TAB 5: FACTURACIÓN & CIERRE DIAN -->
+    <!-- COBRO Y CIERRE -->
     <section id="view-factura" class="tab-view">
       <div class="billing-layout">
-        
-        <!-- Métodos de Pago -->
-        <div class="panel">
-          <h3 style="font-size: 14px; font-weight: 800; text-transform: uppercase; margin-bottom: 2px;">Recaudo & Medios de Pago</h3>
-          <p style="font-size: 11px; color: var(--gray-500); font-family: var(--font-mono); margin-bottom: 14px;">Emisión de Documento Equivalente Electrónico POS</p>
-
-          <div style="background: var(--gray-50); border: 1px solid var(--gray-300); padding: 14px; border-radius: 4px; text-align: center; margin-bottom: 14px;">
-            <div style="font-size: 10px; color: var(--gray-500); text-transform: uppercase; font-weight: 700; font-family: var(--font-mono);">Total Liquidado (COP)</div>
-            <div class="mono" id="billing-display-total" style="font-size: 26px; font-weight: 900; color: var(--black); margin-top: 2px;">$ 141.600</div>
-          </div>
-
-          <div class="payment-methods-grid">
-            <button class="method-btn active" id="btn-metodo-nequi" onclick="setPaymentMethod('nequi')">NEQUI</button>
-            <button class="method-btn" id="btn-metodo-bold" onclick="setPaymentMethod('bold')">DATÁFONO</button>
-            <button class="method-btn" id="btn-metodo-efectivo" onclick="setPaymentMethod('efectivo')">EFECTIVO</button>
-            <button class="method-btn" id="btn-metodo-daviplata" onclick="setPaymentMethod('daviplata')">DAVIPLATA</button>
-          </div>
-
-          <div class="method-detail-card" id="method-detail-container">
-            <!-- Dinámico por JS -->
-          </div>
-
-          <button class="btn-system solid" style="width: 100%; padding: 12px;" onclick="finalizeSaleAndPrint()">
-            Transmitir a la DIAN & Cerrar Cuenta
-          </button>
-        </div>
-
-        <!-- Ticket Térmico DIAN (80mm) -->
-        <div class="thermal-receipt">
-          <div class="receipt-header">
-            <div class="receipt-business-name">RESTAURANTE</div>
-            <div>NIT: 901.482.903-4</div>
-            <div>RESPONSABLE DE IVA / IMPOCONSUMO</div>
-            <div>CRA 6 # 119 - 24, BOGOTÁ D.C.</div>
-            <div style="font-size: 9px; margin-top: 2px; color: var(--gray-600);">DOCUMENTO EQUIVALENTE ELECTRÓNICO POS</div>
-          </div>
-
-          <div class="receipt-line-dashed"></div>
-          <div class="receipt-row">
-            <span>DOC NRO: <strong id="t-fac-num">SETP-8492</strong></span>
-            <span id="t-fac-fecha">20/11/2026 12:45 PM</span>
-          </div>
-          <div class="receipt-row">
-            <span>MESA: 04 (SALÓN)</span>
-            <span>CAJERO: CAMILO A.</span>
-          </div>
-          <div class="receipt-row">
-            <span>CLIENTE: CONSUMIDOR FINAL</span>
-            <span>CC: 222222222222</span>
-          </div>
-
-          <div class="receipt-line-dashed"></div>
-          <div class="receipt-row" style="font-weight: 800; border-bottom: 1px solid var(--black); padding-bottom: 2px; margin-bottom: 4px;">
-            <span>DESCRIPCIÓN</span>
-            <span>VALOR</span>
-          </div>
-          <div id="receipt-items-container">
-            <!-- Renderizado por JS -->
-          </div>
-
-          <div class="receipt-line-dashed"></div>
-          <div class="receipt-row">
-            <span>SUBTOTAL BASE:</span>
-            <span id="t-fac-subtotal">$ 120.000</span>
-          </div>
-          <div class="receipt-row">
-            <span>IMPOCONSUMO (8%):</span>
-            <span id="t-fac-impo">$ 9.600</span>
-          </div>
-          <div class="receipt-row">
-            <span>PROPINA VOLUNTARIA (10%):</span>
-            <span id="t-fac-propina">$ 12.000</span>
-          </div>
-
-          <div class="receipt-line-dashed" style="border-top: 2px solid var(--black);"></div>
-          <div class="receipt-row" style="font-size: 13px; font-weight: 900;">
-            <span>TOTAL PAGADO:</span>
-            <span id="t-fac-total">$ 141.600</span>
-          </div>
-          <div class="receipt-row" style="font-size: 10px; margin-top: 2px;">
-            <span>FORMA DE PAGO:</span>
-            <span id="t-fac-metodo">NEQUI (AUT: 948201)</span>
-          </div>
-
-          <div class="receipt-line-dashed"></div>
-          <div style="text-align: center;">
-            <div class="receipt-qr-box">
-              CODIGO QR<br>DIAN POS<br>VALIDADO
+        <div style="display:grid;gap:16px;align-content:start">
+          <div class="panel">
+            <div class="panel-head" style="margin-bottom:10px"><div><h3>Cobrar cuenta</h3><p>Documento equivalente electrónico POS</p></div><select id="sel-cobro" class="campo-r" style="width:auto" aria-label="Cuenta a cobrar"></select></div>
+            <div style="background:var(--gray-50);border:1px solid var(--gray-300);padding:14px;border-radius:6px;text-align:center;">
+              <div style="font-size:10px;color:var(--gray-500);text-transform:uppercase;font-weight:700;font-family:var(--font-mono);">Total a cobrar (COP)</div>
+              <div class="mono" id="billing-display-total" style="font-size:26px;font-weight:900;margin-top:2px;">$ 0</div>
+              <div style="font-size:11.5px;color:var(--gray-500);margin-top:4px" id="billing-split"></div>
             </div>
-            <div style="font-size: 8px; word-break: break-all; color: var(--gray-600); margin-top: 4px;">
-              CUFE: c7f93a18e24d852a19c608b21e04192b0c95d8291
+            <div class="payment-methods-grid" id="medios">
+              <button class="method-btn active" type="button" data-medio="Efectivo">EFECTIVO</button>
+              <button class="method-btn" type="button" data-medio="Nequi">NEQUI</button>
+              <button class="method-btn" type="button" data-medio="Datáfono">DATÁFONO</button>
+              <button class="method-btn" type="button" data-medio="Daviplata">DAVIPLATA</button>
             </div>
-            <div style="font-size: 9px; margin-top: 6px;">
-              "Propina voluntaria según Art. 1 Ley 1935 de 2018"
+            <div class="method-detail-card" id="method-detail-container"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600">Dividir entre <input type="number" id="dividir" min="1" max="20" value="1" class="campo-r" style="width:64px"> personas</label>
+              <button class="btn-system solid" type="button" id="btn-emitir">Emitir y cerrar cuenta</button>
             </div>
-            <div style="font-size: 9px; font-weight: 700; margin-top: 2px;">
-              PROVEEDOR TECNOLÓGICO: CDSISTEMAS S.A.S.
-            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head" style="margin-bottom:8px"><div><h3>Cierre del turno</h3><p id="cierre-sub"></p></div><button class="btn-system outline" type="button" id="btn-informe">Informe de cierre</button></div>
+            <table class="cierre-tabla" id="cierre-tabla"></table>
+            <div class="ventas-lista" id="ventas-lista" style="margin-top:10px"></div>
           </div>
         </div>
 
+        <div class="thermal-receipt" id="ticket-vivo"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
   <footer class="system-footer">
-    CDSISTEMAS v4.2 PRO • Terminal Gastronómica Operando en: Restaurante (Bogotá D.C., Colombia)
+    La Fonda de Cabecera es un negocio ficticio · ejemplo hecho por CD Sistemas. Los datos se guardan solo en este navegador. · <button type="button" class="link-r" id="btn-reset">Restablecer demo</button>
   </footer>
 
-  <!-- ==================== LÓGICA DE SIMULACIÓN ==================== -->
+  <div class="velo-r" id="velo" hidden><div class="modal-r" id="modal" role="dialog" aria-modal="true"></div></div>
+  <div class="aviso-r" id="aviso" role="status" hidden></div>
+
   <script>
-    // Catálogo de Productos
-    const PRODUCTOS = [
-      { id: 1, nombre: 'Punta de Anca Angus 350g', cat: 'fuertes', precio: 58000, desc: 'Parrilla con papas rústicas y chimichurri artesanal' },
-      { id: 2, nombre: 'Ajiaco Santafereño Clásico', cat: 'tipicos', precio: 38000, desc: 'Pollo campesino, 3 papas, guasca, crema y alcaparras' },
-      { id: 3, nombre: 'Posta Negra Cartagenera', cat: 'fuertes', precio: 52000, desc: 'Cocción lenta sobre arroz con coco y patacón' },
-      { id: 4, nombre: 'Costillitas BBQ Melao de Panela', cat: 'fuertes', precio: 49000, desc: 'Glaseado artesanal de uchuva con puré criollo' },
-      { id: 5, nombre: 'Cazuela de Mariscos del Pacífico', cat: 'tipicos', precio: 62000, desc: 'Langostinos, pescado y calamar en fondo de coco' },
-      { id: 6, nombre: 'Empanaditas Criollas (x6)', cat: 'entradas', precio: 18000, desc: 'Carne desmechada y papa criolla con ají casero' },
-      { id: 7, nombre: 'Chicharrón Crocante con Arepas', cat: 'entradas', precio: 26000, desc: 'Cocción lenta 8h con arepitas de choclo' },
-      { id: 8, nombre: 'Limonada de Coco Artesanal', cat: 'bebidas', precio: 14000, desc: 'Crema de coco batida fresca al instante' },
-      { id: 9, nombre: 'Jugo de Lulo en Agua/Leche', cat: 'bebidas', precio: 11000, desc: 'Pulpa 100% natural colombiana' },
-      { id: 10, nombre: 'Cerveza Club Colombia Dorada', cat: 'bebidas', precio: 9500, desc: 'Botella 330ml fría' }
+  (function () {
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    const pad = (n) => String(n).padStart(2, '0');
+    const cop = (n) => '$ ' + Math.round(n).toLocaleString('es-CO');
+    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const horaDe = (ms) => { const d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+    const minDesde = (ms) => Math.max(0, Math.floor((Date.now() - ms) / 60000));
+    function aviso(t) { const a = $('aviso'); a.textContent = t; a.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(() => { a.hidden = true; }, 2800); }
+
+    /* ---------- Carta ---------- */
+    const CATS = [['todos', 'Todo'], ['fuertes', 'Platos fuertes'], ['tipicos', 'Típicos santandereanos'], ['entradas', 'Entradas'], ['bebidas', 'Bebidas'], ['postres', 'Postres']];
+    const CARTA = [
+      { id: 1, cat: 'fuertes', nombre: 'Carne oreada', desc: 'Con yuca, papa criolla, arepa y guacamole', precio: 42000 },
+      { id: 2, cat: 'fuertes', nombre: 'Cabrito asado', desc: 'Con pepitoria, yuca y ensalada', precio: 48000 },
+      { id: 3, cat: 'fuertes', nombre: 'Punta de anca 350 g', desc: 'A la parrilla con papas rústicas y chimichurri', precio: 58000 },
+      { id: 4, cat: 'fuertes', nombre: 'Sobrebarriga criolla', desc: 'En salsa de tomate y cebolla, arroz y maduro', precio: 39000 },
+      { id: 5, cat: 'fuertes', nombre: 'Pechuga a la plancha', desc: 'Con ensalada fresca y papa al vapor', precio: 34000 },
+      { id: 6, cat: 'tipicos', nombre: 'Mute santandereano', desc: 'Sopa espesa de maíz pelado, callo y costilla', precio: 32000 },
+      { id: 7, cat: 'tipicos', nombre: 'Bandeja santandereana', desc: 'Carne oreada, pepitoria, chorizo, yuca y arepa', precio: 46000 },
+      { id: 8, cat: 'tipicos', nombre: 'Sancocho de gallina', desc: 'Gallina criolla, yuca, plátano y arroz aparte', precio: 36000 },
+      { id: 9, cat: 'tipicos', nombre: 'Tamal santandereano', desc: 'Con garbanzo, cerdo y pollo, chocolate opcional', precio: 16000 },
+      { id: 10, cat: 'entradas', nombre: 'Hormigas culonas', desc: 'Porción tostada con sal, para probar', precio: 22000 },
+      { id: 11, cat: 'entradas', nombre: 'Empanadas criollas x6', desc: 'Carne y papa con ají de la casa', precio: 18000 },
+      { id: 12, cat: 'entradas', nombre: 'Chicharrón con arepa', desc: 'Cocción lenta con arepa de maíz pelado', precio: 26000 },
+      { id: 13, cat: 'entradas', nombre: 'Arepa santandereana', desc: 'De maíz pelado con queso campesino', precio: 9000 },
+      { id: 14, cat: 'bebidas', nombre: 'Limonada de coco', desc: 'Batida al momento', precio: 14000 },
+      { id: 15, cat: 'bebidas', nombre: 'Jugo de mora', desc: 'En agua o en leche', precio: 9000 },
+      { id: 16, cat: 'bebidas', nombre: 'Guarapo de la casa', desc: 'Panela fermentada con limón', precio: 7000 },
+      { id: 17, cat: 'bebidas', nombre: 'Cerveza nacional', desc: 'Botella 330 ml fría', precio: 9500 },
+      { id: 18, cat: 'bebidas', nombre: 'Tinto', desc: 'Café de origen Santander', precio: 3000 },
+      { id: 19, cat: 'postres', nombre: 'Cortado de leche', desc: 'Dulce tradicional con panela', precio: 9000 },
+      { id: 20, cat: 'postres', nombre: 'Brevas con arepa y queso', desc: 'Brevas caladas en almíbar', precio: 12000 },
+      { id: 21, cat: 'postres', nombre: 'Bocadillo con queso', desc: 'Bocadillo veleño y queso campesino', precio: 7000 }
     ];
+    const plato = (id) => CARTA.find((p) => p.id === id);
+    const MESEROS = ['Camilo A.', 'Yuliana R.', 'Sergio P.'];
 
-    // Estado de la Comanda Activa (Mesa 04)
-    let comandaMesa = [
-      { id: 1, nombre: 'Punta de Anca Angus 350g', cant: 1, precio: 58000 },
-      { id: 2, nombre: 'Ajiaco Santafereño Clásico', cant: 1, precio: 38000 },
-      { id: 8, nombre: 'Limonada de Coco Artesanal', cant: 2, precio: 14000 }
-    ];
-
-    // Mesas del Salón
-    const MESAS = [
-      { id: 1, nombre: 'Mesa 01', zona: 'Salón', estado: 'state-free', label: 'LIBRE' },
-      { id: 2, nombre: 'Mesa 02', zona: 'Salón', estado: 'state-occupied', label: '25 MIN' },
-      { id: 3, nombre: 'Mesa 03', zona: 'Salón', estado: 'state-bill', label: 'CUENTA' },
-      { id: 4, nombre: 'Mesa 04', zona: 'Salón', estado: 'state-occupied', label: 'ACTUAL' },
-      { id: 5, nombre: 'Mesa 05', zona: 'Salón', estado: 'state-free', label: 'LIBRE' },
-      { id: 6, nombre: 'Mesa 06', zona: 'Terraza', estado: 'state-occupied', label: '14 MIN' },
-      { id: 7, nombre: 'Mesa 07', zona: 'Terraza', estado: 'state-free', label: 'LIBRE' },
-      { id: 8, nombre: 'Mesa 08', zona: 'Terraza', estado: 'state-occupied', label: '42 MIN' }
-    ];
-
-    // Comandas KDS en Cocina
-    let TICKETS_KDS = [
-      { id: 'KDS-301', mesa: 'Mesa 04 (Salón)', tiempo: 14, items: ['1x Posta Negra Cartagenera (Arroz bien tostado)', '1x Ajiaco Santafereño (Crema aparte)'] },
-      { id: 'KDS-302', mesa: 'Mesa 02 (Salón)', tiempo: 6, items: ['2x Punta de Anca Angus 350g (Término 3/4)'] }
-    ];
-
-    let categoriaFiltro = 'todos';
-    let medioSeleccionado = 'nequi';
-
-    // Formateador Estricto COP (Ej: $ 58.000)
-    function formatCOP(num) {
-      return '$ ' + new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }).format(num);
-    }
-
-    // Navegación de Pestañas
-    function navigate(tabName) {
-      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-
-      const targetView = document.getElementById('view-' + tabName);
-      if (targetView) targetView.classList.add('active');
-
-      const tabs = ['pos', 'mesas', 'cocina', 'domicilios', 'factura'];
-      const index = tabs.indexOf(tabName);
-      const navButtons = document.querySelectorAll('.nav-tab');
-      if (index !== -1 && navButtons[index]) {
-        navButtons[index].classList.add('active');
-      }
-
-      if (tabName === 'pos') renderCatalog();
-      if (tabName === 'mesas') renderTables();
-      if (tabName === 'cocina') renderKDS();
-      if (tabName === 'domicilios') renderDeliveries();
-      if (tabName === 'factura') recalculateTotals();
-    }
-
-    // Render Catálogo POS
-    function renderCatalog(searchQuery = '') {
-      const container = document.getElementById('catalog-items-container');
-      if (!container) return;
-
-      let items = PRODUCTOS;
-      if (categoriaFiltro !== 'todos') {
-        items = items.filter(p => p.cat === categoriaFiltro);
-      }
-      if (searchQuery.trim() !== '') {
-        const q = searchQuery.toLowerCase();
-        items = items.filter(p => p.nombre.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
-      }
-
-      container.innerHTML = items.map(p => `
-        <div class="product-cell" onclick="addProductToOrder(${p.id})">
-          <div class="product-cell-top">
-            <div class="product-title">${p.nombre}</div>
-            <div class="product-desc">${p.desc}</div>
-          </div>
-          <div class="product-cell-bottom">
-            <span class="product-price">${formatCOP(p.precio)}</span>
-            <button class="btn-add-item">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function setCategory(cat) {
-      categoriaFiltro = cat;
-      document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
-      event.currentTarget.classList.add('active');
-      renderCatalog();
-    }
-
-    function searchProducts(q) {
-      renderCatalog(q);
-    }
-
-    // Gestión de Comanda
-    function renderOrder() {
-      const container = document.getElementById('order-items-list');
-      if (!container) return;
-
-      if (comandaMesa.length === 0) {
-        container.innerHTML = '<div style="text-align: center; color: var(--gray-400); font-size: 11px; padding: 28px 0; font-family: var(--font-mono);">SIN ÍTEMS EN COMANDA</div>';
-        recalculateTotals();
-        return;
-      }
-
-      container.innerHTML = comandaMesa.map((it, idx) => `
-        <div class="order-row">
-          <div class="order-row-info">
-            <div class="order-row-name">${it.nombre}</div>
-            <div class="order-row-unit">${formatCOP(it.precio)} c/u</div>
-          </div>
-          <div class="order-row-tools">
-            <button class="btn-qty" onclick="modifyQty(${idx}, -1)">-</button>
-            <span class="qty-display">${it.cant}</span>
-            <button class="btn-qty" onclick="modifyQty(${idx}, 1)">+</button>
-            <span class="order-row-subtotal">${formatCOP(it.precio * it.cant)}</span>
-            <button class="btn-remove" onclick="removeOrderItem(${idx})">×</button>
-          </div>
-        </div>
-      `).join('');
-
-      recalculateTotals();
-    }
-
-    function addProductToOrder(id) {
-      const prod = PRODUCTOS.find(x => x.id === id);
-      if (!prod) return;
-      const exist = comandaMesa.find(x => x.id === id);
-      if (exist) {
-        exist.cant += 1;
-      } else {
-        comandaMesa.push({ id: prod.id, nombre: prod.nombre, cant: 1, precio: prod.precio });
-      }
-      renderOrder();
-    }
-
-    function modifyQty(idx, delta) {
-      if (!comandaMesa[idx]) return;
-      comandaMesa[idx].cant += delta;
-      if (comandaMesa[idx].cant <= 0) {
-        comandaMesa.splice(idx, 1);
-      }
-      renderOrder();
-    }
-
-    function removeOrderItem(idx) {
-      comandaMesa.splice(idx, 1);
-      renderOrder();
-    }
-
-    // Cálculos Fiscales Colombia (Impoconsumo 8% + Propina 10%)
-    function recalculateTotals() {
-      let sub = 0;
-      comandaMesa.forEach(i => sub += (i.precio * i.cant));
-      const impo = Math.round(sub * 0.08); // 8% Impoconsumo
-      const tipBox = document.getElementById('tip-checkbox');
-      const propina = (tipBox && tipBox.checked) ? Math.round(sub * 0.10) : 0; // 10% Propina sugerida
-      const total = sub + impo + propina;
-
-      // POS Display
-      document.getElementById('val-subtotal').innerText = formatCOP(sub);
-      document.getElementById('val-impoconsumo').innerText = formatCOP(impo);
-      document.getElementById('val-propina').innerText = formatCOP(propina);
-      document.getElementById('val-total').innerText = formatCOP(total);
-
-      // Pantalla de Facturación
-      const billingTotal = document.getElementById('billing-display-total');
-      if (billingTotal) billingTotal.innerText = formatCOP(total);
-
-      // Ticket Térmico DIAN
-      const tItems = document.getElementById('receipt-items-container');
-      if (tItems) {
-        tItems.innerHTML = comandaMesa.map(i => `
-          <div class="receipt-row">
-            <span>${i.cant}x ${i.nombre.substring(0, 20)}</span>
-            <span>${formatCOP(i.precio * i.cant)}</span>
-          </div>
-        `).join('');
-      }
-      const tSub = document.getElementById('t-fac-subtotal');
-      const tImpo = document.getElementById('t-fac-impo');
-      const tProp = document.getElementById('t-fac-propina');
-      const tTot = document.getElementById('t-fac-total');
-      if (tSub) tSub.innerText = formatCOP(sub);
-      if (tImpo) tImpo.innerText = formatCOP(impo);
-      if (tProp) tProp.innerText = formatCOP(propina);
-      if (tTot) tTot.innerText = formatCOP(total);
-    }
-
-    function sendOrderToKitchen() {
-      if (comandaMesa.length === 0) {
-        alert('Comanda vacía');
-        return;
-      }
-      TICKETS_KDS.unshift({
-        id: 'KDS-' + Math.floor(300 + Math.random() * 90),
-        mesa: 'Mesa 04 (Salón)',
-        tiempo: 1,
-        items: comandaMesa.map(i => `${i.cant}x ${i.nombre}`)
-      });
-      document.getElementById('kds-count-badge').innerText = TICKETS_KDS.length;
-      navigate('cocina');
-    }
-
-    function goToBilling() {
-      navigate('factura');
-    }
-
-    // Salón & Mesas
-    function renderTables() {
-      const container = document.getElementById('tables-container');
-      if (!container) return;
-
-      container.innerHTML = MESAS.map(m => `
-        <div class="table-cell ${m.estado}" onclick="selectTable(${m.id})">
-          <div class="table-top">
-            <span class="table-number">${m.nombre}</span>
-            <span class="table-zone">${m.zona}</span>
-          </div>
-          <div>
-            <span class="table-status-label">${m.label}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function selectTable(id) {
-      document.getElementById('order-current-table').innerText = `Mesa 0${id} (Salón Principal)`;
-      navigate('pos');
-    }
-
-    // Cocina KDS
-    function renderKDS() {
-      const container = document.getElementById('kds-container');
-      if (!container) return;
-
-      container.innerHTML = TICKETS_KDS.map((t, idx) => `
-        <div class="kds-card">
-          <div>
-            <div class="kds-card-head">
-              <span class="kds-card-id">${t.mesa} • ${t.id}</span>
-              <span class="kds-timer">${t.tiempo} MIN</span>
-            </div>
-            <div class="kds-items-list">
-              ${t.items.map(it => `<div class="kds-item-line"><span class="kds-item-qty">•</span>${it}</div>`).join('')}
-            </div>
-          </div>
-          <button class="btn-system solid" style="width: 100%;" onclick="dismissKDSTicket(${idx})">
-            Despachar a Salón
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function dismissKDSTicket(idx) {
-      TICKETS_KDS.splice(idx, 1);
-      document.getElementById('kds-count-badge').innerText = TICKETS_KDS.length;
-      renderKDS();
-    }
-
-    function simulateKitchenTicket() {
-      TICKETS_KDS.unshift({
-        id: 'KDS-' + Math.floor(310 + Math.random() * 80),
-        mesa: 'Mesa 0' + Math.floor(1 + Math.random() * 6) + ' (Salón)',
-        tiempo: 1,
-        items: ['2x Punta de Anca Angus 350g (Término 3/4)', '1x Limonada de Coco']
-      });
-      document.getElementById('kds-count-badge').innerText = TICKETS_KDS.length;
-      renderKDS();
-    }
-
-    // Domicilios
-    function renderDeliveries() {
-      const container = document.getElementById('delivery-orders-list');
-      if (!container) return;
-
-      const pedidos = [
-        { id: 'DOM-1092', cliente: 'Carolina Gómez', dir: 'Calle 122 # 7A - 40 Apto 301', total: 66000, estado: 'EN COCINA', items: '1x Posta Negra, 1x Limonada de Coco' },
-        { id: 'DOM-1091', cliente: 'Andrés Pastrana', dir: 'Cra 14 # 109 - 35 Apto 502', total: 94000, estado: 'EN REPARTO (MOTO 1)', items: '2x Ajiaco Santafereño, 1x Empanadas' }
+    /* ---------- Estado ---------- */
+    const KEY = 'fonda_cabecera_v1';
+    function semilla() {
+      const ahora = Date.now(); const m = (min) => ahora - min * 60000;
+      const mesas = [];
+      for (let i = 1; i <= 12; i++) mesas.push({ id: i, zona: i <= 8 ? 'Salón' : 'Terraza', pers: 0, abierta: null, mesero: '', items: [], cuenta: false });
+      const abrir = (id, min, pers, mesero, items, cuenta) => { const x = mesas[id - 1]; x.abierta = m(min); x.pers = pers; x.mesero = mesero; x.cuenta = !!cuenta; x.items = items.map((it) => ({ id: it[0], cant: it[1], env: it[2] == null ? it[1] : it[2], nota: it[3] || '' })); };
+      abrir(2, 25, 4, 'Camilo A.', [[7, 2], [6, 2], [14, 3], [17, 1]]);
+      abrir(3, 58, 2, 'Yuliana R.', [[1, 1], [2, 1], [15, 2], [19, 2]], true);
+      abrir(4, 12, 3, 'Camilo A.', [[3, 1, 1, 'Término 3/4'], [8, 1], [14, 2, 0], [11, 1, 0]]);
+      abrir(6, 14, 2, 'Sergio P.', [[12, 1], [9, 2], [18, 2]]);
+      abrir(9, 42, 5, 'Yuliana R.', [[7, 3], [4, 2], [16, 5], [10, 1]]);
+      abrir(11, 6, 2, 'Sergio P.', [[13, 2], [18, 2]]);
+      const kds = [
+        { id: 'C-301', origen: 'Mesa 09', t0: m(18), estado: 'prep', items: [{ n: 'Bandeja santandereana', c: 3, nota: '' }, { n: 'Sobrebarriga criolla', c: 2, nota: 'Una sin cebolla' }] },
+        { id: 'C-302', origen: 'Mesa 04', t0: m(11), estado: 'nuevo', items: [{ n: 'Punta de anca 350 g', c: 1, nota: 'Término 3/4' }, { n: 'Sancocho de gallina', c: 1, nota: '' }] },
+        { id: 'C-303', origen: 'DOM-1092', t0: m(7), estado: 'nuevo', items: [{ n: 'Mute santandereano', c: 2, nota: '' }, { n: 'Limonada de coco', c: 2, nota: '' }] }
       ];
-
-      container.innerHTML = pedidos.map(p => `
-        <div style="background: var(--white); border: 1px solid var(--gray-300); border-radius: 4px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
-          <div>
-            <div style="display: flex; gap: 8px; align-items: center; font-family: var(--font-mono);">
-              <strong>${p.id}</strong>
-              <span class="dian-status-tag" style="background: var(--black); color: var(--white); border: none;">${p.estado}</span>
-            </div>
-            <div style="font-weight: 700; margin-top: 3px;">${p.cliente} • <span style="font-weight: normal; color: var(--gray-500);">${p.dir}</span></div>
-            <div style="font-size: 11px; color: var(--gray-600);">${p.items}</div>
-          </div>
-          <div style="text-align: right;">
-            <div class="mono" style="font-weight: 800; font-size: 14px;">${formatCOP(p.total)}</div>
-            <span style="font-size: 10px; color: var(--gray-500); font-family: var(--font-mono);">CANAL PROPIO</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // Métodos de Pago
-    function setPaymentMethod(method) {
-      medioSeleccionado = method;
-      ['nequi', 'bold', 'efectivo', 'daviplata'].forEach(m => {
-        const btn = document.getElementById('btn-metodo-' + m);
-        if (btn) btn.classList.toggle('active', m === method);
+      const dom = [
+        { id: 'DOM-1091', cliente: 'Andrea Pinzón', tel: '3001112233', dir: 'Cl. 52 #35-18, apto 402', barrio: 'Cabecera', items: [[6, 2], [11, 1]], estado: 2, t0: m(34), medio: 'Nequi' },
+        { id: 'DOM-1092', cliente: 'Julián Mantilla', tel: '3002223344', dir: 'Cra. 27 #45-90', barrio: 'Sotomayor', items: [[6, 2], [14, 2]], estado: 1, t0: m(9), medio: 'Efectivo' }
+      ];
+      const ventas = [];
+      const medios = ['Efectivo', 'Nequi', 'Datáfono', 'Datáfono', 'Nequi', 'Efectivo', 'Daviplata', 'Datáfono'];
+      const pedidos = [[[1, 2], [14, 2]], [[7, 1], [17, 2]], [[6, 3], [15, 3], [19, 1]], [[2, 2], [16, 2]], [[9, 4], [18, 4]], [[3, 1], [12, 1], [17, 2]], [[11, 2], [14, 1]], [[8, 2], [20, 2]]];
+      pedidos.forEach((p, i) => {
+        const sub = p.reduce((s, x) => s + plato(x[0]).precio * x[1], 0); const impo = Math.round(sub * 0.08); const prop = i % 3 === 1 ? 0 : Math.round(sub * 0.1);
+        ventas.push({ doc: 'POS-' + (8401 + i), hora: horaDe(m(190 - i * 18)), origen: i === 6 ? 'DOM-1089' : 'Mesa ' + pad((i * 5) % 12 + 1), sub, impo, prop, total: sub + impo + prop, medio: medios[i], items: p.map((x) => x[1] + 'x ' + plato(x[0]).nombre).join(', ') });
       });
+      return { v: 1, creado: ahora, mesas, kds, dom, ventas, mesaSel: 4, seq: { doc: 8409, kds: 304, dom: 1093 } };
+    }
+    let DB = (() => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1 && Date.now() - d.creado < 8 * 3600000) return d; } catch (e) { /* sin almacenamiento */ } return semilla(); })();
+    function guardar() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* sin almacenamiento */ } }
 
-      const container = document.getElementById('method-detail-container');
-      const ticketMethod = document.getElementById('t-fac-metodo');
+    const mesa = (id) => DB.mesas.find((x) => x.id === Number(id));
+    const nomMesa = (m) => 'Mesa ' + pad(m.id);
+    function totales(items, propina) {
+      const sub = items.reduce((s, it) => s + plato(it.id).precio * it.cant, 0); const impo = Math.round(sub * 0.08); const prop = propina ? Math.round(sub * 0.1) : 0;
+      return { sub, impo, prop, total: sub + impo + prop };
+    }
+    const estadoMesa = (m) => !m.abierta ? 'free' : m.cuenta ? 'bill' : 'occupied';
 
-      if (method === 'nequi') {
-        container.innerHTML = '<div><strong>NEQUI COMERCIAL:</strong> Restaurante</div><div>NÚMERO RECEPTOR: 314 892 4410</div><div style="color: var(--gray-600); margin-top: 3px;">✓ Conciliación automática de transferencia activada</div>';
-        if (ticketMethod) ticketMethod.innerText = 'NEQUI (AUT: ' + Math.floor(100000 + Math.random() * 899999) + ')';
-      } else if (method === 'bold') {
-        container.innerHTML = '<div><strong>DATÁFONO BOLD / REDEBAN:</strong> CONECTADO</div><div>Acerque tarjeta chip o contactless para confirmación inmediata.</div>';
-        if (ticketMethod) ticketMethod.innerText = 'DATÁFONO BOLD (VISA TERM 904)';
-      } else if (method === 'efectivo') {
-        container.innerHTML = '<div><strong>EFECTIVO EN CAJA 01:</strong></div><div>Cálculo de cambio: Con $150.000 COP entregue $8.400 de vueltas.</div>';
-        if (ticketMethod) ticketMethod.innerText = 'EFECTIVO CAJA 01';
-      } else if (method === 'daviplata') {
-        container.innerHTML = '<div><strong>DAVIPLATA COMERCIAL:</strong> Restaurante</div><div>NÚMERO RECEPTOR: 314 892 4410</div>';
-        if (ticketMethod) ticketMethod.innerText = 'DAVIPLATA DIRECTO';
+    /* ---------- Navegación ---------- */
+    let tab = 'pos';
+    function navigate(t) {
+      tab = t;
+      document.querySelectorAll('.tab-view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + t));
+      document.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === t));
+      render();
+      window.scrollTo(0, 0);
+    }
+    document.querySelector('.system-nav').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) navigate(b.dataset.tab); });
+
+    function render() {
+      cabecera();
+      if (tab === 'pos') { renderCatalog(); renderOrder(); }
+      if (tab === 'mesas') renderTables();
+      if (tab === 'cocina') renderKDS();
+      if (tab === 'domicilios') renderDom();
+      if (tab === 'factura') renderFactura();
+    }
+    function cabecera() {
+      const activas = DB.mesas.filter((m) => m.abierta).length;
+      $('kpi-ventas').textContent = cop(DB.ventas.reduce((s, v) => s + v.total, 0));
+      $('kpi-propinas').textContent = cop(DB.ventas.reduce((s, v) => s + v.prop, 0));
+      $('kpi-mesas').textContent = activas + ' / ' + DB.mesas.length;
+      $('badge-mesas').textContent = activas;
+      $('badge-cocina').textContent = DB.kds.length;
+      $('badge-dom').textContent = DB.dom.filter((d) => d.estado < 3).length;
+    }
+
+    /* ---------- Punto de venta ---------- */
+    let cat = 'todos'; let notaAbierta = null;
+    $('filtros').innerHTML = CATS.map((c) => '<button type="button" class="filter-pill' + (c[0] === cat ? ' active' : '') + '" data-cat="' + c[0] + '">' + c[1] + '</button>').join('');
+    $('filtros').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; document.querySelectorAll('.filter-pill').forEach((x) => x.classList.toggle('active', x === b)); renderCatalog(); });
+    $('catalog-search').addEventListener('input', renderCatalog);
+    function renderCatalog() {
+      const q = norm($('catalog-search').value.trim());
+      const l = CARTA.filter((p) => (cat === 'todos' || p.cat === cat) && (!q || norm(p.nombre + ' ' + p.desc).includes(q)));
+      $('catalog-items-container').innerHTML = l.length ? l.map((p) => '<button type="button" class="product-cell" data-add="' + p.id + '" style="text-align:left;font:inherit"><div class="product-cell-top"><div class="product-title">' + p.nombre + '</div><div class="product-desc">' + p.desc + '</div></div><div class="product-cell-bottom"><span class="product-price">' + cop(p.precio) + '</span><span class="btn-add-item">+</span></div></button>').join('') : '<div class="vacio-r" style="grid-column:1/-1">Sin resultados en la carta.</div>';
+    }
+    $('catalog-items-container').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) agregar(Number(b.dataset.add)); });
+    function agregar(id) {
+      const m = mesa(DB.mesaSel);
+      if (!m.abierta) { m.abierta = Date.now(); m.pers = 2; m.mesero = MESEROS[0]; }
+      m.cuenta = false;
+      const it = m.items.find((x) => x.id === id && x.cant > x.env && !x.nota);
+      if (it) it.cant++; else m.items.push({ id, cant: 1, env: 0, nota: '' });
+      guardar(); renderOrder(); cabecera();
+    }
+    function renderMesaSel() {
+      $('sel-mesa').innerHTML = DB.mesas.map((m) => '<option value="' + m.id + '"' + (m.id === DB.mesaSel ? ' selected' : '') + '>' + nomMesa(m) + ' · ' + m.zona + (m.abierta ? ' (' + (m.cuenta ? 'cuenta' : 'ocupada') + ')' : '') + '</option>').join('');
+    }
+    function renderOrder() {
+      renderMesaSel();
+      const m = mesa(DB.mesaSel); const est = estadoMesa(m);
+      $('estado-mesa').textContent = est === 'free' ? 'LIBRE' : est === 'bill' ? 'PIDE CUENTA' : 'ABIERTA';
+      $('meta-mesa').innerHTML = m.abierta ? 'Atiende: ' + esc(m.mesero) + ' • ' + m.pers + ' personas • abierta hace ' + minDesde(m.abierta) + ' min' : 'Toca un plato para abrir la mesa.';
+      $('order-items-list').innerHTML = m.items.length ? m.items.map((it, i) => {
+        const p = plato(it.id); const pend = it.cant - it.env;
+        return '<div class="order-row"><div class="order-row-info"><div class="order-row-name">' + p.nombre + (it.env > 0 ? '<span class="order-row-flag">' + (pend > 0 ? it.env + ' EN COCINA' : 'EN COCINA') + '</span>' : '') + '</div>' +
+          '<div class="order-row-unit">' + cop(p.precio) + ' c/u' + (pend > 0 ? ' · ' + pend + ' por marchar' : '') + '</div>' +
+          (notaAbierta === i ? '<input class="campo-r" data-nota-in="' + i + '" value="' + esc(it.nota) + '" placeholder="Nota para cocina (Enter para guardar)" maxlength="60" style="margin-top:4px;height:30px">' : it.nota ? '<div class="order-row-nota">“' + esc(it.nota) + '”</div>' : '') +
+          (notaAbierta !== i && it.env < it.cant ? '<button type="button" class="btn-nota" data-nota="' + i + '">' + (it.nota ? 'Cambiar nota' : 'Agregar nota') + '</button>' : '') + '</div>' +
+          '<div class="order-row-tools"><button class="btn-qty" type="button" data-q="' + i + '" data-d="-1" aria-label="Quitar uno">-</button><span class="qty-display">' + it.cant + '</span><button class="btn-qty" type="button" data-q="' + i + '" data-d="1" aria-label="Agregar uno">+</button><span class="order-row-subtotal">' + cop(p.precio * it.cant) + '</span></div></div>';
+      }).join('') : '<div class="vacio-r">SIN ÍTEMS EN LA COMANDA</div>';
+      const t = totales(m.items, $('tip-checkbox').checked);
+      $('val-subtotal').textContent = cop(t.sub); $('val-impoconsumo').textContent = cop(t.impo); $('val-propina').textContent = cop(t.prop); $('val-total').textContent = cop(t.total);
+      const pendientes = m.items.some((it) => it.cant > it.env);
+      $('btn-marchar').disabled = !pendientes; $('btn-cuenta').disabled = !m.items.length || m.cuenta; $('btn-cobrar').disabled = !m.items.length;
+      const ni = document.querySelector('[data-nota-in]'); if (ni) ni.focus();
+    }
+    $('sel-mesa').addEventListener('change', function () { DB.mesaSel = Number(this.value); notaAbierta = null; guardar(); renderOrder(); });
+    $('tip-checkbox').addEventListener('change', renderOrder);
+    $('order-items-list').addEventListener('click', (e) => {
+      const m = mesa(DB.mesaSel);
+      const q = e.target.closest('[data-q]');
+      if (q) {
+        const it = m.items[Number(q.dataset.q)]; const d = Number(q.dataset.d);
+        if (d < 0 && it.cant <= it.env) { aviso('Ese plato ya está en cocina. Para anularlo, habla con el jefe de cocina.'); return; }
+        it.cant += d; if (it.cant <= 0) m.items.splice(Number(q.dataset.q), 1);
+        if (!m.items.length) { m.abierta = null; m.pers = 0; m.cuenta = false; }
+        guardar(); renderOrder(); cabecera(); return;
       }
-    }
-
-    function finalizeSaleAndPrint() {
-      document.getElementById('t-fac-num').innerText = 'SETP-' + Math.floor(8400 + Math.random() * 600);
-      document.getElementById('t-fac-fecha').innerText = new Date().toLocaleDateString('es-CO') + ' ' + new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
-      alert('Documento Equivalente POS Electrónico transmitido con éxito a la DIAN. Mesa 04 cerrada en CDSISTEMAS.');
-      comandaMesa = [];
-      renderOrder();
-    }
-
-    // Inicialización del Sistema
-    document.addEventListener('DOMContentLoaded', () => {
-      renderCatalog();
-      renderOrder();
-      setPaymentMethod('nequi');
+      const n = e.target.closest('[data-nota]'); if (n) { notaAbierta = Number(n.dataset.nota); renderOrder(); }
     });
+    $('order-items-list').addEventListener('keydown', (e) => {
+      const i = e.target.closest('[data-nota-in]'); if (!i) return;
+      if (e.key === 'Enter' || e.key === 'Escape') {
+        const m = mesa(DB.mesaSel); const it = m.items[Number(i.dataset.notaIn)];
+        if (e.key === 'Enter') {
+          const nota = i.value.trim();
+          if (it.env > 0) { const nuevo = { id: it.id, cant: it.cant - it.env, env: 0, nota }; it.cant = it.env; m.items.push(nuevo); } else it.nota = nota;
+        }
+        notaAbierta = null; guardar(); renderOrder();
+      }
+    });
+    $('btn-marchar').addEventListener('click', () => {
+      const m = mesa(DB.mesaSel); const items = [];
+      m.items.forEach((it) => { const p = it.cant - it.env; if (p > 0) { items.push({ n: plato(it.id).nombre, c: p, nota: it.nota }); it.env = it.cant; } });
+      if (!items.length) return;
+      DB.kds.push({ id: 'C-' + DB.seq.kds++, origen: nomMesa(m), t0: Date.now(), estado: 'nuevo', items });
+      guardar(); renderOrder(); cabecera(); aviso('Comanda enviada a cocina · ' + nomMesa(m));
+    });
+    $('btn-cuenta').addEventListener('click', () => { const m = mesa(DB.mesaSel); m.cuenta = true; guardar(); renderOrder(); cabecera(); aviso(nomMesa(m) + ' pidió la cuenta'); });
+    $('btn-cobrar').addEventListener('click', () => { cobroSel = 'M' + DB.mesaSel; navigate('factura'); });
+
+    /* ---------- Mesas ---------- */
+    function renderTables() {
+      const act = DB.mesas.filter((m) => m.abierta); const pers = act.reduce((s, m) => s + m.pers, 0);
+      const abierto = act.reduce((s, m) => s + totales(m.items, false).sub, 0);
+      $('mesas-kpis').innerHTML = '<div class="kpi-r"><small>Ocupación</small><b>' + Math.round(act.length / DB.mesas.length * 100) + ' %</b><span>' + act.length + ' de ' + DB.mesas.length + ' mesas</span></div>' +
+        '<div class="kpi-r"><small>Comensales</small><b>' + pers + '</b><span>En salón y terraza</span></div>' +
+        '<div class="kpi-r"><small>Consumo abierto</small><b>' + cop(abierto) + '</b><span>Por cobrar</span></div>' +
+        '<div class="kpi-r"><small>Piden cuenta</small><b>' + DB.mesas.filter((m) => m.cuenta).length + '</b><span>Atender primero</span></div>';
+      $('tables-container').innerHTML = DB.mesas.map((m) => {
+        const est = estadoMesa(m);
+        const lab = est === 'free' ? 'LIBRE' : est === 'bill' ? 'CUENTA · ' + minDesde(m.abierta) + ' MIN' : minDesde(m.abierta) + ' MIN';
+        return '<button type="button" class="table-cell state-' + (est === 'free' ? 'free' : est === 'bill' ? 'bill' : 'occupied') + (m.id === DB.mesaSel ? ' sel' : '') + '" data-mesa="' + m.id + '" style="text-align:left;font:inherit">' +
+          '<div class="table-top"><span class="table-number">' + nomMesa(m) + '</span><span class="table-zone">' + m.zona + '</span></div>' +
+          '<div><span class="table-status-label">' + lab + '</span>' + (m.abierta ? '<div class="table-meta">' + m.pers + ' pers. · ' + esc(m.mesero) + '<br>' + cop(totales(m.items, false).sub) + '</div>' : '') + '</div></button>';
+      }).join('');
+    }
+    $('tables-container').addEventListener('click', (e) => { const b = e.target.closest('[data-mesa]'); if (!b) return; DB.mesaSel = Number(b.dataset.mesa); guardar(); navigate('pos'); });
+
+    /* ---------- Cocina ---------- */
+    function renderKDS() {
+      $('kds-container').innerHTML = DB.kds.length ? DB.kds.map((t) => {
+        const min = minDesde(t.t0);
+        return '<div class="kds-card' + (min >= 15 ? ' urgente' : '') + (t.estado === 'prep' ? ' prep' : '') + '"><div><div class="kds-card-head"><span class="kds-card-id">' + esc(t.origen) + ' • ' + t.id + '</span><span class="kds-timer">' + min + ' MIN</span></div>' +
+          '<div style="font:700 10.5px var(--font-mono);color:var(--gray-500);margin-bottom:8px">' + (t.estado === 'prep' ? 'EN PREPARACIÓN' : 'NUEVA') + ' · LLEGÓ ' + horaDe(t.t0) + '</div>' +
+          '<div class="kds-items-list">' + t.items.map((it) => '<div class="kds-item-line"><span class="kds-item-qty">' + it.c + 'x</span>' + esc(it.n) + (it.nota ? '<div class="kds-item-note">' + esc(it.nota) + '</div>' : '') + '</div>').join('') + '</div></div>' +
+          '<div class="kds-acc">' + (t.estado === 'nuevo' ? '<button class="btn-system outline" type="button" data-prep="' + t.id + '">Empezar</button>' : '<span></span>') + '<button class="btn-system solid" type="button" data-listo="' + t.id + '">Listo para servir</button></div></div>';
+      }).join('') : '<div class="vacio-r" style="grid-column:1/-1">COCINA AL DÍA · SIN COMANDAS PENDIENTES</div>';
+    }
+    $('kds-container').addEventListener('click', (e) => {
+      const p = e.target.closest('[data-prep]'); const l = e.target.closest('[data-listo]');
+      if (p) { DB.kds.find((t) => t.id === p.dataset.prep).estado = 'prep'; }
+      if (l) {
+        const t = DB.kds.find((x) => x.id === l.dataset.listo); DB.kds = DB.kds.filter((x) => x !== t);
+        const d = DB.dom.find((x) => x.id === t.origen); if (d && d.estado < 2) d.estado = 2;
+        aviso(t.origen + (d ? ': pedido listo para el domiciliario' : ': platos listos para servir'));
+      }
+      if (p || l) { guardar(); renderKDS(); cabecera(); }
+    });
+    $('btn-simular').addEventListener('click', () => {
+      const libres = DB.mesas.filter((m) => !m.abierta); const m = libres[Math.floor(Math.random() * libres.length)] || DB.mesas[0];
+      const items = [CARTA[Math.floor(Math.random() * 9)], CARTA[13 + Math.floor(Math.random() * 5)]];
+      if (!m.abierta) { m.abierta = Date.now(); m.pers = 2; m.mesero = MESEROS[Math.floor(Math.random() * 3)]; }
+      items.forEach((p) => m.items.push({ id: p.id, cant: 1, env: 1, nota: '' }));
+      DB.kds.push({ id: 'C-' + DB.seq.kds++, origen: nomMesa(m), t0: Date.now(), estado: 'nuevo', items: items.map((p) => ({ n: p.nombre, c: 1, nota: '' })) });
+      guardar(); renderKDS(); cabecera(); aviso('Nueva comanda de ' + nomMesa(m));
+    });
+
+    /* ---------- Domicilios ---------- */
+    const PASOS = ['Recibido', 'En cocina', 'Listo', 'En camino', 'Entregado'];
+    const totalDom = (d) => d.items.reduce((s, x) => s + plato(x[0]).precio * x[1], 0) + 4000;
+    const CLIENTES = [['Laura Gómez', 'Cl. 48 #31-20, casa 3', 'Cabecera'], ['Fabio Serrano', 'Cra. 33 #56-12, apto 1101', 'Mejoras Públicas'], ['Mónica Ardila', 'Cl. 41 #27-05', 'Antonia Santos'], ['Óscar Rueda', 'Cra. 29 #34-70', 'Bolarquí']];
+    function renderDom() {
+      const hoy = DB.dom; const entregados = hoy.filter((d) => d.estado >= 4); const vend = hoy.reduce((s, d) => s + totalDom(d), 0);
+      $('dom-kpis').innerHTML = '<div class="kpi-r"><small>Pedidos de hoy</small><b>' + hoy.length + '</b><span>' + entregados.length + ' entregados</span></div>' +
+        '<div class="kpi-r"><small>Ventas por WhatsApp</small><b>' + cop(vend) + '</b><span>Incluye domicilio de $ 4.000</span></div>' +
+        '<div class="kpi-r"><small>Comisión ahorrada</small><b>' + cop(vend * 0.25) + '</b><span>Frente a una app al 25 %</span></div>';
+      $('delivery-orders-list').innerHTML = hoy.slice().reverse().map((d) => {
+        const sig = d.estado < 4 ? ['Enviar a cocina', '—', 'Despachar', 'Marcar entregado'][d.estado] : '';
+        const msg = d.estado === 3 ? 'Hola ' + d.cliente.split(' ')[0] + ', tu pedido ' + d.id + ' de La Fonda de Cabecera va en camino. Total ' + cop(totalDom(d)) + ' (' + d.medio + ').' : 'Hola ' + d.cliente.split(' ')[0] + ', recibimos tu pedido ' + d.id + ': ' + d.items.map((x) => x[1] + 'x ' + plato(x[0]).nombre).join(', ') + '. Total ' + cop(totalDom(d)) + '. Llega en unos 40 minutos.';
+        return '<div class="dom-card"><div><div style="display:flex;gap:8px;align-items:center;font-family:var(--font-mono);flex-wrap:wrap"><strong>' + d.id + '</strong><span class="dian-status-tag" style="background:var(--black);color:var(--white);border:none">' + PASOS[d.estado].toUpperCase() + '</span><span style="font-size:11px;color:var(--gray-500)">hace ' + minDesde(d.t0) + ' min · ' + d.medio + '</span></div>' +
+          '<div style="font-weight:700;margin-top:4px">' + esc(d.cliente) + ' • <span style="font-weight:normal;color:var(--gray-500)">' + esc(d.dir) + ', ' + esc(d.barrio) + '</span></div>' +
+          '<div style="font-size:12px;color:var(--gray-600)">' + d.items.map((x) => x[1] + 'x ' + plato(x[0]).nombre).join(', ') + '</div>' +
+          '<div class="dom-pasos">' + PASOS.map((p, i) => '<i class="' + (i <= d.estado ? 'on' : '') + '" title="' + p + '"></i>').join('') + '</div>' +
+          '<div class="acc">' + (sig && d.estado !== 1 ? '<button class="btn-system solid" type="button" data-dom="' + d.id + '">' + sig + '</button>' : '') + (d.estado === 1 ? '<span style="font-size:12px;color:var(--gray-500)">Esperando a cocina…</span>' : '') +
+          (d.estado < 4 ? '<a class="btn-system outline" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/57' + d.tel + '?text=' + encodeURIComponent(msg) + '">' + (d.estado === 3 ? 'Avisar que va en camino' : 'Confirmar por WhatsApp') + '</a>' : '') + '</div></div>' +
+          '<div style="text-align:right"><div class="mono" style="font-weight:800;font-size:15px">' + cop(totalDom(d)) + '</div><span style="font-size:10px;color:var(--gray-500);font-family:var(--font-mono)">CANAL PROPIO</span></div></div>';
+      }).join('');
+    }
+    $('delivery-orders-list').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-dom]'); if (!b) return; const d = DB.dom.find((x) => x.id === b.dataset.dom);
+      if (d.estado === 0) { DB.kds.push({ id: 'C-' + DB.seq.kds++, origen: d.id, t0: Date.now(), estado: 'nuevo', items: d.items.map((x) => ({ n: plato(x[0]).nombre, c: x[1], nota: '' })) }); d.estado = 1; aviso(d.id + ' enviado a cocina'); }
+      else if (d.estado === 2) { d.estado = 3; aviso(d.id + ' salió con el domiciliario'); }
+      else if (d.estado === 3) {
+        d.estado = 4; const tot = totalDom(d); const sub = Math.round(tot / 1.08);
+        DB.ventas.push({ doc: 'POS-' + DB.seq.doc++, hora: horaDe(Date.now()), origen: d.id, sub, impo: tot - sub, prop: 0, total: tot, medio: d.medio, items: d.items.map((x) => x[1] + 'x ' + plato(x[0]).nombre).join(', ') });
+        aviso(d.id + ' entregado y registrado en caja');
+      }
+      guardar(); renderDom(); cabecera();
+    });
+    $('btn-nuevo-dom').addEventListener('click', () => {
+      const c = CLIENTES[DB.seq.dom % CLIENTES.length]; const a = CARTA[Math.floor(Math.random() * 9)]; const b = CARTA[13 + Math.floor(Math.random() * 4)];
+      DB.dom.push({ id: 'DOM-' + DB.seq.dom++, cliente: c[0], tel: '300' + String(1000000 + DB.seq.dom * 137).slice(0, 7), dir: c[1], barrio: c[2], items: [[a.id, 1 + Math.floor(Math.random() * 2)], [b.id, 2]], estado: 0, t0: Date.now(), medio: Math.random() < .5 ? 'Nequi' : 'Efectivo' });
+      guardar(); renderDom(); cabecera(); aviso('Llegó un pedido nuevo por WhatsApp');
+    });
+
+    /* ---------- Cobro y cierre ---------- */
+    let cobroSel = ''; let medio = 'Efectivo';
+    function cuentas() { return DB.mesas.filter((m) => m.items.length).map((m) => ({ k: 'M' + m.id, n: nomMesa(m) + (m.cuenta ? ' · pide cuenta' : ''), m })); }
+    function renderFactura() {
+      const cs = cuentas();
+      if (!cs.some((c) => c.k === cobroSel)) cobroSel = (cs.find((c) => c.m.cuenta) || cs[0] || { k: '' }).k;
+      $('sel-cobro').innerHTML = cs.length ? cs.map((c) => '<option value="' + c.k + '"' + (c.k === cobroSel ? ' selected' : '') + '>' + c.n + '</option>').join('') : '<option value="">Sin cuentas abiertas</option>';
+      document.querySelectorAll('#medios [data-medio]').forEach((b) => b.classList.toggle('active', b.dataset.medio === medio));
+      pintarCobro(); renderCierre();
+    }
+    function cuentaActual() { const c = cuentas().find((x) => x.k === cobroSel); return c ? c.m : null; }
+    function pintarCobro() {
+      const m = cuentaActual(); const t = m ? totales(m.items, $('tip-checkbox').checked) : { sub: 0, impo: 0, prop: 0, total: 0 };
+      const n = Math.max(1, Number($('dividir').value) || 1);
+      $('billing-display-total').textContent = cop(t.total);
+      $('billing-split').textContent = n > 1 ? n + ' personas · ' + cop(Math.ceil(t.total / n / 100) * 100) + ' cada una' : (m ? nomMesa(m) + ' · ' + esc(m.mesero) : '');
+      const det = $('method-detail-container');
+      if (medio === 'Efectivo') {
+        const val = det.querySelector('#recibido') ? det.querySelector('#recibido').value : '';
+        det.innerHTML = '<div><strong>EFECTIVO · CAJA 01</strong></div><div class="cambio-box"><label>Recibido<input class="campo-r mono" id="recibido" type="number" min="0" step="1000" value="' + val + '" placeholder="' + Math.ceil(t.total / 10000) * 10000 + '"></label><div><div style="font-size:11px;font-weight:700;color:var(--gray-600);text-align:right">Vueltas</div><div class="cambio-res" id="vueltas">—</div></div></div>';
+        calcVueltas();
+      } else if (medio === 'Nequi' || medio === 'Daviplata') det.innerHTML = '<div><strong>' + medio.toUpperCase() + ' NEGOCIOS:</strong> La Fonda de Cabecera</div><div>El cliente escanea el QR de la caja. Confirma el pago en la app antes de emitir.</div>';
+      else det.innerHTML = '<div><strong>DATÁFONO · TERMINAL 01</strong></div><div>Tarjeta débito o crédito, con chip o sin contacto.</div>';
+      ticketVivo(m, t, null);
+    }
+    function calcVueltas() {
+      const m = cuentaActual(); const t = m ? totales(m.items, $('tip-checkbox').checked) : { total: 0 }; const r = $('recibido'); const v = $('vueltas'); if (!r || !v) return;
+      const x = Number(r.value || 0) - t.total; v.textContent = !r.value ? '—' : x < 0 ? 'Faltan ' + cop(-x) : cop(x);
+      v.style.color = r.value && x < 0 ? '#b91c1c' : 'var(--black)';
+    }
+    function ticketVivo(m, t, venta, destino) {
+      const html = '<div class="receipt-header"><div class="receipt-business-name">LA FONDA DE CABECERA</div><div>NIT 901.482.903-4</div><div>RESPONSABLE DE IMPOCONSUMO</div><div>CRA. 33 #48-15 · BUCARAMANGA</div><div style="font-size:9px;margin-top:2px;color:var(--gray-600)">DOCUMENTO EQUIVALENTE ELECTRÓNICO POS</div></div>' +
+        '<div class="receipt-line-dashed"></div><div class="receipt-row"><span>DOC: <strong>' + (venta ? venta.doc : 'POS-' + DB.seq.doc) + '</strong></span><span>' + new Date().toLocaleDateString('es-CO') + ' ' + (venta ? venta.hora : horaDe(Date.now())) + '</span></div>' +
+        '<div class="receipt-row"><span>' + (m ? nomMesa(m).toUpperCase() + ' · ' + m.zona.toUpperCase() : '—') + '</span><span>' + (m ? esc(m.mesero).toUpperCase() : '') + '</span></div><div class="receipt-row"><span>CONSUMIDOR FINAL</span><span>222222222222</span></div>' +
+        '<div class="receipt-line-dashed"></div><div class="receipt-row" style="font-weight:800;border-bottom:1px solid var(--black);padding-bottom:2px;margin-bottom:4px"><span>DESCRIPCIÓN</span><span>VALOR</span></div>' +
+        (m ? m.items.map((it) => '<div class="receipt-row"><span>' + it.cant + 'x ' + plato(it.id).nombre + '</span><span>' + cop(plato(it.id).precio * it.cant) + '</span></div>').join('') : '<div class="receipt-row"><span>Sin consumo</span><span></span></div>') +
+        '<div class="receipt-line-dashed"></div><div class="receipt-row"><span>SUBTOTAL:</span><span>' + cop(t.sub) + '</span></div><div class="receipt-row"><span>IMPOCONSUMO 8 %:</span><span>' + cop(t.impo) + '</span></div><div class="receipt-row"><span>PROPINA VOLUNTARIA:</span><span>' + cop(t.prop) + '</span></div>' +
+        '<div class="receipt-line-dashed" style="border-top:2px solid var(--black)"></div><div class="receipt-row" style="font-size:13px;font-weight:900"><span>TOTAL:</span><span>' + cop(t.total) + '</span></div><div class="receipt-row" style="font-size:10px"><span>FORMA DE PAGO:</span><span>' + (venta ? venta.medio : medio).toUpperCase() + '</span></div>' +
+        (venta && venta.recibido ? '<div class="receipt-row" style="font-size:10px"><span>RECIBIDO / VUELTAS:</span><span>' + cop(venta.recibido) + ' / ' + cop(venta.recibido - venta.total) + '</span></div>' : '') +
+        '<div class="receipt-line-dashed"></div><div style="text-align:center"><div class="receipt-qr-box">QR<br>VALIDACIÓN<br>DIAN</div><div style="font-size:8px;word-break:break-all;color:var(--gray-600);margin-top:4px">CUFE: ' + (venta ? venta.cufe : 'se genera al emitir') + '</div>' +
+        '<div style="font-size:9px;margin-top:6px">Propina voluntaria · Ley 1935 de 2018</div><div style="font-size:9px;margin-top:2px">Documento de demostración · sin validez fiscal</div><div style="font-size:9px;font-weight:700;margin-top:2px">SOFTWARE: CDSISTEMAS</div></div>';
+      (destino || $('ticket-vivo')).innerHTML = html;
+    }
+    $('sel-cobro').addEventListener('change', function () { cobroSel = this.value; $('method-detail-container').innerHTML = ''; pintarCobro(); });
+    $('dividir').addEventListener('input', pintarCobro);
+    $('medios').addEventListener('click', (e) => { const b = e.target.closest('[data-medio]'); if (!b) return; medio = b.dataset.medio; document.querySelectorAll('#medios [data-medio]').forEach((x) => x.classList.toggle('active', x === b)); pintarCobro(); });
+    $('method-detail-container').addEventListener('input', (e) => { if (e.target.id === 'recibido') calcVueltas(); });
+    $('btn-emitir').addEventListener('click', () => {
+      const m = cuentaActual(); if (!m) { aviso('No hay cuentas abiertas para cobrar.'); return; }
+      const t = totales(m.items, $('tip-checkbox').checked);
+      let recibido = 0;
+      if (medio === 'Efectivo') { recibido = Number(($('recibido') || {}).value || 0); if (recibido && recibido < t.total) { aviso('El efectivo recibido no alcanza para el total.'); return; } }
+      let cufe = ''; for (let i = 0; i < 48; i++) cufe += '0123456789abcdef'[Math.floor(Math.random() * 16)];
+      const venta = { doc: 'POS-' + DB.seq.doc++, hora: horaDe(Date.now()), origen: nomMesa(m), sub: t.sub, impo: t.impo, prop: t.prop, total: t.total, medio, recibido, cufe, items: m.items.map((it) => it.cant + 'x ' + plato(it.id).nombre).join(', ') };
+      DB.ventas.push(venta);
+      $('modal').innerHTML = '<div class="thermal-receipt" id="ticket-modal"></div><div class="pie"><button class="btn-system outline" type="button" id="m-imprimir">Imprimir</button><button class="btn-system solid" type="button" id="m-cerrar">Listo</button></div>';
+      ticketVivo(m, t, venta, $('ticket-modal'));
+      DB.kds = DB.kds.filter((k) => k.origen !== nomMesa(m));
+      m.items = []; m.abierta = null; m.pers = 0; m.cuenta = false; m.mesero = '';
+      $('dividir').value = 1; $('method-detail-container').innerHTML = ''; guardar(); $('velo').hidden = false; $('m-cerrar').focus();
+      renderFactura(); cabecera();
+    });
+    $('velo').addEventListener('click', (e) => {
+      if (e.target.id === 'velo' || e.target.id === 'm-cerrar') $('velo').hidden = true;
+      if (e.target.id === 'm-imprimir') window.print();
+      if (e.target.id === 'm-reset') { DB = semilla(); guardar(); $('velo').hidden = true; navigate('pos'); aviso('Demo restablecida'); }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('velo').hidden = true; });
+    function porMedio() { const o = {}; DB.ventas.forEach((v) => { o[v.medio] = (o[v.medio] || 0) + v.total; }); return o; }
+    function renderCierre() {
+      const tot = DB.ventas.reduce((s, v) => s + v.total, 0); const pm = porMedio();
+      $('cierre-sub').textContent = DB.ventas.length + ' documentos · ticket promedio ' + cop(DB.ventas.length ? tot / DB.ventas.length : 0);
+      $('cierre-tabla').innerHTML = ['Efectivo', 'Nequi', 'Datáfono', 'Daviplata'].map((x) => '<tr><td>' + x + '</td><td>' + cop(pm[x] || 0) + '</td></tr>').join('') +
+        '<tr><td>Impoconsumo recaudado</td><td>' + cop(DB.ventas.reduce((s, v) => s + v.impo, 0)) + '</td></tr><tr><td>Propinas (para el equipo)</td><td>' + cop(DB.ventas.reduce((s, v) => s + v.prop, 0)) + '</td></tr><tr><td><strong>Total del turno</strong></td><td>' + cop(tot) + '</td></tr>';
+      $('ventas-lista').innerHTML = DB.ventas.slice().reverse().map((v) => '<div><span class="mono">' + v.hora + ' · ' + v.doc + '</span><span>' + esc(v.origen) + ' · ' + v.medio + '</span><span class="mono" style="font-weight:700">' + cop(v.total) + '</span></div>').join('');
+    }
+    $('btn-informe').addEventListener('click', () => {
+      const tot = DB.ventas.reduce((s, v) => s + v.total, 0); const pm = porMedio();
+      $('modal').innerHTML = '<div class="thermal-receipt"><div class="receipt-header"><div class="receipt-business-name">LA FONDA DE CABECERA</div><div>INFORME DE CIERRE DE TURNO</div><div>' + new Date().toLocaleDateString('es-CO') + ' ' + horaDe(Date.now()) + '</div></div><div class="receipt-line-dashed"></div>' +
+        '<div class="receipt-row"><span>Documentos</span><span>' + DB.ventas.length + '</span></div>' + (DB.ventas.length ? '<div class="receipt-row"><span>Rango</span><span>' + DB.ventas[0].doc + ' a ' + DB.ventas[DB.ventas.length - 1].doc + '</span></div>' : '') + '<div class="receipt-line-dashed"></div>' +
+        Object.keys(pm).map((x) => '<div class="receipt-row"><span>' + x.toUpperCase() + '</span><span>' + cop(pm[x]) + '</span></div>').join('') + '<div class="receipt-line-dashed"></div>' +
+        '<div class="receipt-row"><span>SUBTOTAL</span><span>' + cop(DB.ventas.reduce((s, v) => s + v.sub, 0)) + '</span></div><div class="receipt-row"><span>IMPOCONSUMO</span><span>' + cop(DB.ventas.reduce((s, v) => s + v.impo, 0)) + '</span></div><div class="receipt-row"><span>PROPINAS</span><span>' + cop(DB.ventas.reduce((s, v) => s + v.prop, 0)) + '</span></div>' +
+        '<div class="receipt-line-dashed" style="border-top:2px solid var(--black)"></div><div class="receipt-row" style="font-weight:900;font-size:13px"><span>TOTAL TURNO</span><span>' + cop(tot) + '</span></div><div class="receipt-line-dashed"></div><div style="text-align:center;font-size:9px">Firma cajero ______  Firma administrador ______</div></div>' +
+        '<div class="pie"><button class="btn-system outline" type="button" id="m-imprimir">Imprimir</button><button class="btn-system solid" type="button" id="m-cerrar">Cerrar</button></div>';
+      $('velo').hidden = false; $('m-cerrar').focus();
+    });
+    $('btn-reset').addEventListener('click', () => {
+      $('modal').innerHTML = '<div style="padding:18px"><strong>Restablecer la demo</strong><p style="margin-top:6px;color:var(--gray-600);font-size:13px">Se borran las ventas y comandas que hiciste en este navegador y vuelven los datos de ejemplo.</p></div><div class="pie"><button class="btn-system outline" type="button" id="m-cerrar">Cancelar</button><button class="btn-system solid" type="button" id="m-reset">Restablecer</button></div>';
+      $('velo').hidden = false;
+    });
+
+    /* Relojes de mesas, cocina y domicilios */
+    setInterval(() => { if (tab === 'cocina') renderKDS(); if (tab === 'mesas') renderTables(); if (tab === 'domicilios') renderDom(); if (tab === 'pos') { const m = mesa(DB.mesaSel); if (m.abierta) $('meta-mesa').innerHTML = 'Atiende: ' + esc(m.mesero) + ' • ' + m.pers + ' personas • abierta hace ' + minDesde(m.abierta) + ' min'; } }, 30000);
+
+    guardar(); render();
+  })();
   </script>
+<script src="cta-demo.js" defer></script>
 </body>
 </html>

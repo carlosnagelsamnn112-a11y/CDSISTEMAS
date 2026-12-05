@@ -1,8 +1,11 @@
+// Ejemplos del catálogo. "destacado: true" muestra la ficha a lo ancho como sistema completo.
 const ejemplosData = [
   {
-    titulo: "OpenGiron",
-    descripcion: "Club de tenis en Girón. Los jugadores ven qué canchas están libres, reservan y pagan desde el celular; el club maneja reservas, clases y caja en su propio panel.",
-    archivo: "Ejemplo-Open-Tennis.html"
+    titulo: "Ferretería del Norte · ERP",
+    descripcion: "Distribuidora con CEDI y tres sedes: tablero gerencial, punto de venta con listas de precios, existencias por bodega con kardex y ABC, traslados, órdenes de compra, cotizaciones, despachos a obra, cartera y cierre de caja.",
+    archivo: "Ejemplo-sistema-inventarios-ferreteria.html",
+    destacado: true,
+    modulos: ["Tablero gerencial", "Punto de venta", "Kardex por bodega", "Traslados", "Compras", "Cartera"]
   },
   {
     titulo: "Sonríe Cabecera · Odontología",
@@ -15,6 +18,13 @@ const ejemplosData = [
     archivo: "Ejemplo-panel-hotel.html"
   },
   {
+    titulo: "OpenGiron",
+    descripcion: "Club de tenis en Girón. Los jugadores ven qué canchas están libres, reservan y pagan desde el celular; el club maneja reservas, clases y caja en su propio panel.",
+    archivo: "Ejemplo-Open-Tennis.html",
+    destacado: true,
+    modulos: ["Reservas en línea", "Canchas en vivo", "Clases y planes", "Tienda", "Panel del club", "Caja"]
+  },
+  {
     titulo: "UrbanFit",
     descripcion: "Tienda de ropa con fichas por talla y color, guía de medidas y bolsa de compras. Detrás: pedidos con número de guía, inventario por talla y ventas de la semana.",
     archivo: "Ejemplo-tienda-ropa.html"
@@ -25,14 +35,11 @@ const ejemplosData = [
     archivo: "Ejemplo-app-movil-barberia.html"
   },
   {
-    titulo: "Ferretería del Norte · ERP",
-    descripcion: "Distribuidora con CEDI y tres sedes: tablero gerencial, punto de venta con listas de precios, existencias por bodega con kardex y ABC, traslados, órdenes de compra, cotizaciones, despachos a obra, cartera y cierre de caja.",
-    archivo: "Ejemplo-sistema-inventarios-ferreteria.html"
-  },
-  {
-    titulo: "Terminal Gastronómica",
-    descripcion: "Punto de venta para restaurante: comandas por mesa, plano del salón, monitor de cocina, pedidos por WhatsApp y domicilios, y cierre con factura electrónica.",
-    archivo: "Ejemplo-Sistema-Restaurante.html"
+    titulo: "La Fonda de Cabecera · Restaurante",
+    descripcion: "Punto de venta para restaurante: comandas por mesa con notas, plano del salón, monitor de cocina con tiempos, domicilios por WhatsApp y cobro con división de cuenta y factura electrónica.",
+    archivo: "Ejemplo-Sistema-Restaurante.html",
+    destacado: true,
+    modulos: ["Comandas por mesa", "Plano del salón", "Monitor de cocina", "Domicilios", "División de cuenta", "Cierre de caja"]
   },
   {
     titulo: "FacTurApp",
@@ -45,6 +52,13 @@ const ejemplosData = [
     archivo: "Ejemplo-tienda-celulares.html"
   },
   {
+    titulo: "Capa 3D",
+    descripcion: "Taller de impresión 3D en Cali con catálogo, cotizador a partir de una idea o un archivo y panel para pedidos, cotizaciones, inventario y finanzas.",
+    archivo: "Ejemplo-Impresora-3D.html",
+    destacado: true,
+    modulos: ["Catálogo", "Cotizador", "Pedidos", "Inventario de filamento", "Finanzas"]
+  },
+  {
     titulo: "Café & Aroma",
     descripcion: "Menú con código QR por mesa: el cliente pide, llama al mesero o pide la cuenta. La barra recibe las comandas, cobra cada mesa y ve las ventas por hora.",
     archivo: "Ejemplo-menu-restaurante-whatsapp.html"
@@ -53,10 +67,5 @@ const ejemplosData = [
     titulo: "Panadería El Trigal",
     descripcion: "Página de una panadería con encargos por día y hora de recogida. En el obrador: encargos, cuánto hornear, venta de mostrador y productos agotados.",
     archivo: "Ejemplo-pagina-web-panaderia.html"
-  },
-  {
-    titulo: "Capa 3D",
-    descripcion: "Taller de impresión 3D en Cali con catálogo, cotizador a partir de una idea o un archivo y panel para pedidos, cotizaciones, inventario y finanzas.",
-    archivo: "Ejemplo-Impresora-3D.html"
   }
 ];

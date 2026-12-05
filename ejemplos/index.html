@@ -146,12 +146,131 @@
       font-size: 14px;
     }
 
+    /* Vista previa en vivo de cada demo */
+    .example-preview {
+      display: block;
+      position: relative;
+      margin: -36px -30px 28px;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0d0d0f;
+      border-bottom: 1px solid var(--line);
+    }
+    .example-preview .preview-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .5s ease;
+    }
+    .example-preview .preview-frame.is-loaded { opacity: 1; }
+    .example-preview::after {
+      content: 'Cargando vista previa…';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--ink-soft);
+      z-index: 0;
+    }
+    .example-preview.is-ready::after { content: ''; }
+    .example-preview .preview-frame { z-index: 1; }
+    .example-preview .preview-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: #0b0b0c;
+      background: var(--ink);
+      padding: 6px 10px;
+      border-radius: 3px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .example-card:hover .preview-hint,
+    .example-preview:focus-visible .preview-hint { opacity: 1; transform: none; }
+
+    /* Sistemas completos: ficha a lo ancho */
+    .example-card.is-featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 0 36px;
+      padding: 0;
+      border-color: var(--line-strong);
+    }
+    .is-featured .example-preview {
+      margin: 0;
+      aspect-ratio: auto;
+      min-height: 360px;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+    .is-featured .featured-body {
+      padding: 36px 34px 36px 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .is-featured .example-info h3 { font-size: 28px; }
+    .featured-badge {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: #0b0b0c;
+      background: #25D366;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+    .module-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: -12px 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+    .module-list li {
+      font-size: 12px;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
     /* Responsive */
     @media (max-width: 850px) {
       .examples-grid {
         grid-template-columns: 1fr;
         gap: 20px;
       }
+      .example-card.is-featured {
+        grid-template-columns: 1fr;
+      }
+      .is-featured .example-preview {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .is-featured .featured-body { padding: 28px 24px 32px; }
+      .is-featured .example-info h3 { font-size: 23px; }
+    }
+    @media (max-width: 560px) {
+      .example-card { padding: 30px 22px 32px; }
+      .example-preview { margin: -30px -22px 24px; aspect-ratio: 4 / 5; }
+      .is-featured .example-preview { margin: 0; }
     }
 
     /* Navegación del encabezado: en celular solo quedan el logo y el botón */
@@ -269,29 +388,76 @@
     examplesGrid.innerHTML = '';
     ejemplosData.forEach((ejemplo, index) => {
       const card = document.createElement('article');
-      card.className = 'example-card reveal';
+      card.className = 'example-card reveal' + (ejemplo.destacado ? ' is-featured' : '');
       const numStr = String(index + 1).padStart(2, '0');
-      card.innerHTML = `
+      const modulos = (ejemplo.modulos || []).map(m => `<li>${m}</li>`).join('');
+      const vista = `
+        <a class="example-preview" href="${ejemplo.archivo}" target="_blank" rel="noopener" data-src="${ejemplo.archivo}" aria-label="Abrir la demo de ${ejemplo.titulo}">
+          <span class="preview-hint">PROBAR DEMO →</span>
+        </a>`;
+      const cuerpo = `
         <div class="card-header-meta">
           <span class="example-tag">${numStr}</span>
-          <div class="status-badge">
-            <span class="status-dot"></span>
-            <span>DEMO ACTIVA</span>
-          </div>
+          ${ejemplo.destacado
+            ? '<span class="featured-badge">SISTEMA COMPLETO</span>'
+            : '<div class="status-badge"><span class="status-dot"></span><span>DEMO ACTIVA</span></div>'}
         </div>
         <div class="example-info">
           <h3>${ejemplo.titulo}</h3>
           <p>${ejemplo.descripcion}</p>
         </div>
+        ${modulos ? `<ul class="module-list" aria-label="Módulos">${modulos}</ul>` : ''}
         <div class="example-action">
           <a class="btn btn-outline" href="${ejemplo.archivo}" target="_blank" rel="noopener">
             Abrir demo <span class="btn-arrow">→</span>
           </a>
-        </div>
-      `;
+        </div>`;
+      card.innerHTML = ejemplo.destacado
+        ? `${vista}<div class="featured-body">${cuerpo}</div>`
+        : `${vista}${cuerpo}`;
       examplesGrid.appendChild(card);
     });
     initScrollReveal();
+    initPreviews();
+  }
+
+  // Vistas previas: cada demo se carga en un iframe escalado solo cuando la ficha está cerca de la pantalla.
+  function initPreviews() {
+    const cajas = [...document.querySelectorAll('.example-preview')];
+    const ajustar = (caja) => {
+      const frame = caja.querySelector('iframe');
+      if (!frame) return;
+      const anchoCaja = caja.clientWidth;
+      const anchoVirtual = anchoCaja < 420 ? 390 : 1280;
+      const escala = anchoCaja / anchoVirtual;
+      frame.style.width = anchoVirtual + 'px';
+      frame.style.height = Math.ceil(caja.clientHeight / escala) + 'px';
+      frame.style.transform = `scale(${escala})`;
+    };
+    const cargar = (caja) => {
+      const frame = document.createElement('iframe');
+      frame.className = 'preview-frame';
+      frame.src = caja.dataset.src;
+      frame.title = 'Vista previa';
+      frame.tabIndex = -1;
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('loading', 'lazy');
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      frame.addEventListener('load', () => {
+        frame.classList.add('is-loaded');
+        caja.classList.add('is-ready');
+      });
+      caja.prepend(frame);
+      ajustar(caja);
+    };
+    const vigia = new IntersectionObserver((entradas) => {
+      entradas.forEach(e => {
+        if (e.isIntersecting) { cargar(e.target); vigia.unobserve(e.target); }
+      });
+    }, { rootMargin: '300px 0px' });
+    cajas.forEach(c => vigia.observe(c));
+    const ro = new ResizeObserver(regs => regs.forEach(r => ajustar(r.target)));
+    cajas.forEach(c => ro.observe(c));
   }
 
   // Scroll Reveal para las tarjetas
